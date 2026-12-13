@@ -131,7 +131,8 @@
     ['chiyu_cs','chiyu','timid',{hp:4,spa:252,spe:252},'イーユイ（H4 CS）'],
     ['eternatus_h','eternatus','timid',{hp:252,spe:252},'ムゲンダイナ（H252 S252）'],
     ['clodsire_hb','clodsire','impish',{hp:252,def:252},'ドオー（HB特化）'],
-    ['sylveon_hc','sylveon','modest',{hp:252,spa:252},'ニンフィア（H252 C252）']
+    ['sylveon_hc','sylveon','modest',{hp:252,spa:252},'ニンフィア（H252 C252）'],
+    ['glaceon_hc','glaceon','modest',{hp:252,spa:252},'グレイシア（H252 C252）']
   ].map(([key, sp, nat, ev, label, extra]) => Object.assign({key, sp, nat, ev, label, st: stats(sp, nat, ev)}, extra || {}));
 
   const ATTACKS = [
@@ -156,13 +157,16 @@
     ['ursr_ss_band','B','連撃ウーラオス｜意地 A252・こだわりハチマキ｜すいりゅうれんだ（急所×3）','urshifur','adamant',{atk:252,spe:252},{cat:'phys',bp:25,type:'Water',stab:6144,atkMods:[6144],crit:true,hits:3}],
     ['tinglu_eq','S','ディンルー｜わんぱく H252 B252｜じしん','tinglu','impish',{hp:252,def:252},{cat:'phys',bp:100,type:'Ground',stab:6144}],
     ['lando_eq','S','霊獣ランドロス｜意地 A252｜じしん','landot','adamant',{atk:252,spe:252},{cat:'phys',bp:100,type:'Ground',stab:6144}],
+    ['lando_eq_hb','S','霊獣ランドロス｜わんぱく H252 B252｜じしん','landot','impish',{hp:252,def:252},{cat:'phys',bp:100,type:'Ground',stab:6144}],
     ['hooh_bb','S','ホウオウ｜意地 H252 A252｜ブレイブバード','hooh','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Flying',stab:6144}],
+    ['dnite_outrage','S','カイリュー｜意地 A252・こだわりハチマキ｜げきりん','dragonite','adamant',{atk:252,spe:252},{cat:'phys',bp:120,type:'Dragon',stab:6144,atkMods:[6144]}],
     ['dnite_es','S','カイリュー｜意地 A252・こだわりハチマキ・テラスノーマル｜しんそく','dragonite','adamant',{atk:252,spe:252},{cat:'phys',bp:80,type:'Normal',stab:6144,atkMods:[6144]}],
     ['ursb_bm','S','アカツキガチグマ｜控えめ H252 C252｜ブラッドムーン','ursalunab','modest',{hp:252,spa:252},{cat:'spec',bp:140,type:'Normal',stab:6144}],
     ['kyo_icebeam','B','カイオーガ｜控えめ C252｜れいとうビーム','kyogre','modest',{spa:252,spe:252},{cat:'spec',bp:90,type:'Ice'}],
     ['kyo_spout','S','カイオーガ｜控えめ C252・こだわりメガネ・雨｜しおふき','kyogre','modest',{spa:252,spe:252},{cat:'spec',bp:150,type:'Water',stab:6144,atkMods:[6144],weather:6144}],
     ['mimi_pr','S','ミミッキュ｜陽気 A252｜じゃれつく','mimikyu','jolly',{atk:252,spe:252},{cat:'phys',bp:90,type:'Fairy',stab:6144}],
     ['glim_gem','S','キラフロル｜控えめ C252｜パワージェム','glimmora','modest',{spa:252,spe:252},{cat:'spec',bp:80,type:'Rock',stab:6144}],
+    ['mir_gleam_tf_d','D','ミライドン｜控えめ C252・EF・こだわりメガネ・テラスフェアリー｜マジカルシャイン（全体）','miraidon','modest',{spa:252,spe:252},{cat:'spec',bp:80,type:'Fairy',stab:6144,atkMods:[6144,5461],spread:true}],
     ['mir_gleam_specs_d','D','ミライドン｜控えめ C252・EF・こだわりメガネ｜マジカルシャイン（全体）','miraidon','modest',{spa:252,spe:252},{cat:'spec',bp:80,type:'Fairy',atkMods:[6144,5461],spread:true}],
     ['fm_gleam_d','D','ハバタクカミ｜臆病 C252｜マジカルシャイン（全体）','fluttermane','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Fairy',stab:6144,spread:true}],
     ['fm_icywind_d','D','ハバタクカミ｜臆病 C252｜こごえるかぜ（全体）','fluttermane','timid',{spa:252,spe:252},{cat:'spec',bp:55,type:'Ice',spread:true}],

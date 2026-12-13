@@ -48,6 +48,7 @@
     irontreads:{jp:'テツノワダチ', b:[90,112,120,72,70,106], t:['Ground','Steel']},
     clodsire:  {jp:'ドオー', b:[130,75,60,45,100,20], t:['Poison','Ground']},
     sylveon:   {jp:'ニンフィア', b:[95,65,65,110,130,60], t:['Fairy']},
+    glaceon:   {jp:'グレイシア', b:[65,60,110,130,95,65], t:['Ice']},
     archaludon:{jp:'ブリジュラス', b:[90,105,130,125,65,85], t:['Steel','Dragon']},
     palkiao:   {jp:'オリジンパルキア', b:[90,100,100,150,120,120], t:['Water','Dragon']}
   };

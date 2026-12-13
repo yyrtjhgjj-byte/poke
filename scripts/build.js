@@ -234,7 +234,7 @@ function cheer() {
     h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>${pc(E.rolls(base), t.st.hp)}${pc(E.rolls(Object.assign({}, base, {crit: true})), t.st.hp)}</tr>`;
   }
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-2</b>　コライドン意地A252、晴れ（ひひいろのこどう）。抜群時のアクセルブレイク補正込み。急所はいかくの-1を無視する。</p>';
-  h += '<p class="prose small" style="margin-top:12px">1発目はメガネとほぼ同じ火力で、2発目以降はメガネ型の約2倍になる。拘りがないため、まもるとイナズマドライブを打ち分けられる。タケルライコのりゅうせいぐんも同じ理屈で毎ターン急所になり、急所判定の高い技を持つオリジンパルキア（あくうせつだん）はエールだけで確定急所になる。</p>';
+  h += '<p class="prose small" style="margin-top:12px">1発目はメガネとほぼ同じ火力で、2発目以降はメガネ型の約2倍になる。拘りがないため、まもるとイナズマドライブを打ち分けられる。タケルライコのりゅうせいぐんも同じ理屈で毎ターン急所になり、急所判定の高い技を持つオリジンパルキア（あくうせつだん）はエールだけで確定急所になる。</p><p class="prose small" style="margin-top:6px">ただしエールは優先度0で、ドラフィア（いかく型はS{{stat D1 spe}}）は最速のミライドン（{{spe miraidon timid 252}}）より遅い。1ターン目のミライドンの攻撃には間に合わないため、急所の1発目は2ターン目になる（§3.4 D-2）。</p>';
   return h;
 }
 
@@ -322,10 +322,10 @@ function training() {
       D('S4', 'kor_cc'), D('S4', 'ursr_cc_band'), D('S4', 'ursr_ss_band', null, '急所でいかく無視'), D('S4', 'lando_eq'), D('S4', 'hooh_bb')]],
      ['被ダメージ（特殊・参考）', [D('S4', 'cs_barrage'), D('S4', 'fm_moon_timid'), D('S4', 'kyo_icebeam')]]]);
   h += trainCard('4.5', 'D-1・D-2', 'いかくロンド／竜の加護', 'D1', [['持ち物', 'オボン／マント／ハバン／メンタルハーブ']],
-    '<p>Bはいかく込みで白バドレックスのブリザードランス（全体）を耐えるライン（{{hit D1 ci_lance_d surv}}）、残りをDに回した。ダブルの環境は特殊の全体技が多く、いかくで補えない側を厚くしている。</p><p>パオジアンの珠つららおとしはいかく込みでも{{hit D1 pao_icicle_lo full}}。パオジアンにはテラスはがね・みずで対応する。</p>',
-    [['被ダメージ（特殊）', [D('D1', 'fm_moon_timid'), D('D1', 'fm_gleam_d'), D('D1', 'mir_gleam_specs_d'), D('D1', 'cs_barrage_specs_d'), D('D1', 'kyo_spout_d'), D('D1', 'kyo_icebeam'),
+    '<p>Dはハバタクカミのムーンフォース（{{hit D1 fm_moon_timid surv}}）を耐えるライン。ダブルの環境は特殊の全体技が多く、いかくで補えない側を厚くしている。残りのBで、いかく込みのタスキのパオジアンのつららおとし（{{hit D1 pao_icicle_none surv}}）、ハチマキのウーラオスのインファイト（{{hit D1 ursr_cc_band surv}}）、ザマゼンタ(王)のボディプレス（いかくは効かない、{{hit D1 zama_bp_d surv}}）を耐える。白バドレックスのブリザードランス（全体）も、いかく込みなら{{hit D1 ci_lance_d surv}}。</p><p>クリアチャームの白バドレックスにはいかくが効かず、ランスは{{hit D1 ci_lance_d nointim ko}}。テラスフェアリーのメガネミライドンのマジカルシャイン（全体）も{{hit D1 mir_gleam_tf_d ko}}で、特防に振り切っても耐えられない。どちらもテラスはがねなら、ランスは{{hit D1 ci_lance_d nointim tera=Steel pct}}、マジカルシャインは{{hit D1 mir_gleam_tf_d tera=Steel pct}}に下がる。</p><p>パオジアンの珠つららおとしはいかく込みでも{{hit D1 pao_icicle_lo full}}。パオジアンにはテラスはがね・みずで対応する。</p>',
+    [['被ダメージ（特殊）', [D('D1', 'fm_moon_timid'), D('D1', 'fm_gleam_d'), D('D1', 'mir_gleam_specs_d'), D('D1', 'mir_gleam_tf_d'), D('D1', 'cs_barrage_specs_d'), D('D1', 'kyo_spout_d'), D('D1', 'kyo_icebeam'),
       D('D1', 'mir_draco', {haban: true}, 'ハバンのみ'), D('D1', 'bolt_draco_d', {haban: true}, 'ハバンのみ'), D('D1', 'lunala_mg_d')]],
-     ['被ダメージ（物理・いかく込み）', [D('D1', 'ci_lance_d'), D('D1', 'zama_bp_d', null, 'いかく無効'), D('D1', 'ursr_cc_band'), D('D1', 'kor_cc'),
+     ['被ダメージ（物理・いかく込み）', [D('D1', 'ci_lance_d'), D('D1', 'ci_lance_d', {intim: false}, 'クリアチャーム'), D('D1', 'pao_icicle_none'), D('D1', 'zama_bp_d', null, 'いかく無効'), D('D1', 'ursr_cc_band'), D('D1', 'kor_cc'),
       D('D1', 'incin_knock_d'), D('D1', 'ursaluna_facade_d'), D('D1', 'pao_icicle_lo')]]]);
   const hh = (mv, k) => L('D3', mv, k, null, {hh: true}, 'てだすけ');
   h += trainCard('4.6', 'D-3', '竜皮アタッカー', 'D3', [['持ち物', 'クリアチャーム']],
@@ -368,7 +368,8 @@ function expSyl() {
   h += '<div class="panel stack" style="gap:8px"><h4 style="margin:0">ロンドがブイズに渡す能力上昇</h4><ul class="points small">' +
     '<li><b>スキン版</b>：攻撃が成功するたびに、隣のイーブイ系のA・C・S+2。優先度+' + C.DM.rondo.pri + 'で先に動くため、同じターンの味方の技から乗る。</li>' +
     '<li><b>いかく版</b>：隣のイーブイ系のA・C・S+2（変化技なので防がれにくい）。ドラフィアは退き、後から出るイーブイ系はA+1・C+1・S+2。</li>' +
-    '<li><b>シングル</b>：隣がいないため、いかく版で後から出るイーブイ系のA+1・C+1・S+2だけが残る。</li></ul></div></div>';
+    '<li><b>シングル</b>：隣がいないため、いかく版で後から出るイーブイ系のA+1・C+1・S+2だけが残る。</li>' +
+    '<li><b>バトンタッチ</b>：イーブイ系はバトンタッチを覚えるので、受け取った上昇を控えに引き継げる。</li></ul></div></div>';
   const tg = ['koraidon_as', 'urshifur_as', 'chienpao_as', 'miraidon_cs', 'ironhands_ha', 'ogerpon_as', 'rilla_ha', 'tornadus_h', 'calyrexs_cs', 'farigiraf_hb', 'incin_hd', 'calyrexi_ha', 'kingambit_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];
   const cols = [['±0', 0, 'ロンドなし'], ['+1', 1, 'いかく版で後から着地'], ['+2', 2, 'ロンド1回'], ['+4', 4, 'ロンド2回']];
   const ko1 = {}; cols.forEach(([, st]) => { ko1[st] = []; });
@@ -386,7 +387,7 @@ function expSyl() {
   const newly = ko1[2].filter(n => !ko1[0].includes(n));
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-3</b>　フェアリースキン（威力×1.2）・タイプ一致・ダブルの全体技補正（×0.75）込み。「抜ける相手」は使用率上位の一般的な最速・準速のうち、+2後の素早さより遅い最も速い相手。</p>';
   h += `<p class="prose small" style="margin-top:10px">ロンド1回（+2）で、確定1発の相手に${newly.join('・')}が加わる。持ち物なしでもこの火力で、+2のすばやさ（無補正S252で${E.boost(s1, 2)}）は一覧のすべてを抜く。ロンド2回（+4）では${ko1[4].filter(n => !ko1[2].includes(n)).join('・') || '新たな確定1発はない'}${ko1[4].filter(n => !ko1[2].includes(n)).length ? 'も確定1発になる' : ''}。残る壁は鋼と炎（ガオガエン・ザマゼンタ・ザシアン・サーフゴー）で、ここはドラフィアのロンドも通りにくい。</p>`;
-  h += '<p class="prose small" style="margin-top:6px">止め方は4つある。①サイコフィールド（イエッサン♀）・しっぽアーマー（リキキリン）・まもるで攻撃版ロンドを防ぐ。接地した相手にはロンドが当たらず、上昇も起きない。最も分かりやすい止め方で、いかく版なら止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。ロンドはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
+  h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・しっぽアーマー（リキキリン）・まもるで攻撃版ロンドを防ぐ。接地した相手にはロンドが当たらず、上昇も起きない。最も分かりやすい止め方で、いかく版なら止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。ロンドはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
   return h;
 }
 function expES() {
