@@ -3,7 +3,7 @@
 
 使い方: python3 scripts/look.py [--chrome /usr/bin/google-chrome]
 """
-import argparse, asyncio, json, pathlib
+import argparse, asyncio, json, pathlib, sys
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,7 +23,7 @@ def wrap(src: str) -> str:
 async def main(chrome):
     SHOTS.mkdir(exist_ok=True)
     preview = SHOTS / 'preview.html'
-    preview.write_text(wrap((ROOT / 'dist' / 'draffia.html').read_text()))
+    preview.write_text(wrap((ROOT / 'dist' / 'draffia.html').read_text(encoding='utf-8')), encoding='utf-8')
     report = {}
     async with async_playwright() as p:
         kw = {'args': ['--no-sandbox']}
@@ -60,6 +60,7 @@ async def main(chrome):
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')  # Windows の既定（cp932）では出せない文字がある
     ap = argparse.ArgumentParser()
     ap.add_argument('--chrome', default=None, help='Chrome実行ファイル（省略時はPlaywright同梱のChromium）')
     asyncio.run(main(ap.parse_args().chrome))

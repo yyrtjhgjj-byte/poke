@@ -19,6 +19,7 @@
 - アーティファクト：https://claude.ai/artifact/CrWJSfd9tuna8bhrywcEku（非公開、所有者は依頼者）
 - 更新するときは Artifact ツールで先に `action: "read"` してから、`url` を指定して `dist/draffia.html` を publish する。`url` なしで publish すると別のアーティファクトになる。
 - タイトル「ドラフィア徹底考察レポート」、アイコン `report` は変えない。
+- `templates/head.html` の `<meta name="claude:search">` は、アーティファクトの検索用の説明（画面には出ない）。章立てや中身が大きく変わったら合わせて直す。制作の内幕は書かない。
 
 ## Git とアーティファクトの運用（依頼者の指示：確認不要）
 
@@ -31,8 +32,11 @@
 
 - クラウドの Claude Code と、PC（Windows）の Antigravity に写したフォルダの2か所で作業する。どちらでも、始める前に `git pull` で最新にし、終わったら `main` への push まで済ませる（片方に push していない変更を残さない）。
 - PC では Claude Code と Gemini が同じフォルダで動く。同じファイルを2体で同時に直さない（直す前に、どちらが直すかを依頼者に確かめる）。コミット・push・マージ・アーティファクトの更新は Claude Code が行う。Gemini 向けの入口は `AGENTS.md`。
-- アーティファクトの更新：PC の Claude Code でもできる（2026-12-13 に、中身を変えない置き換えで書き込めることを確認）。PC ではクラウドの Artifact ツールではなく claude-artifacts の MCP を使う。`get_artifact`（スラッグ `5ffe06f7-1da6-4621-aef6-d9345f021ede`、上の URL でも可）で live の版を見て、それを `base_version` に渡して `publish_files`（`dist/draffia.html` を `index.html` として送る）か `edit_version` で公開する。`dist/draffia.html` を丸ごと送る `publish_files` はまだ試していない。
-- PC の道具：Playwright（Node 用・Python 用）と Chromium は `package.json` に入れていない。クラウドに最初から入っているブラウザと版をずらさないため。PC では `package.json` を変えずに入れ、`npm install` をやり直して消えたら入れ直す。
+- アーティファクトの更新：PC の Claude Code でもできる（2026-12-13 に、中身を変えない置き換えで書き込めることを確認）。PC ではクラウドの Artifact ツールではなく claude-artifacts の MCP を使う。`get_artifact`（スラッグ `5ffe06f7-1da6-4621-aef6-d9345f021ede`、上の URL でも可）で live の版を見て、それを `base_version` に渡して `publish_files`（`dist/draffia.html` を `index.html` として送る）か `edit_version` で公開する。`dist/draffia.html` を丸ごと送る `publish_files` はまだ試していない。生成物の差分が小さいときは、`git diff dist/draffia.html` で変わった部分を `edit_version` で送れば足りる（公開中の文書は、サーバーが付ける枠の1行に `dist/draffia.html` が続く形）。
+- PC の道具：Playwright（Node 用・Python 用）と Chromium は `package.json` に入れていない。クラウドに最初から入っているブラウザと版をずらさないため。PC では `package.json` を変えずに入れ、`npm install` をやり直して消えたら入れ直す。版はクラウドの Chromium 153（クラウドで作った PDF の生成元が `Skia/PDF m153`）に合わせて 1.63.0：`npm install --no-save playwright@1.63.0`、`python3 -m pip install playwright==1.63.0`、`npx playwright install chromium`。
+- PC の Python は 3.13。Windows の既定では `python3` が Microsoft Store の入口で動かないので、Python 3.13 のフォルダに `python.exe` の写しを `python3.exe` として置いてある（Python を入れ直したら置き直す）。`python` は 3.10 のまま。
+- PC の clone は `git config core.autocrlf input`（このリポジトリだけの設定）。Windows の既定（true）だと手元のファイルが CRLF になり、`dist/` の生成物がクラウドと一致しない。clone し直したら設定し、手元のファイルを取り出し直す。
+- PC で作る PDF は、指定のフォントに無い数文字だけ MS ゴシック・メイリオで代わりに出る（クラウドは IPA ゴシック）。
 - `npm run all` は中身を変えていなくても `pdf/` の PDF に差分を出す（作成日時が埋め込まれるため）。レポートの中身を変えていない作業では、PDF をコミットせず `git restore pdf` で戻す。
 
 ## 性能変更の手順
