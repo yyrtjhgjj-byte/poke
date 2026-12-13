@@ -60,7 +60,7 @@
   }
 
   // ---------- opponent attacking Draffia ----------
-  // p: attack preset with st; drf: {st, tera, intim, haban, av, screen('single'|'double'|null)}
+  // p: attack preset with st (seBoost: 抜群時の威力修正あり); drf: {st, tera, intim, haban, av, screen('single'|'double'|null)}
   function vsDrf(p, drf) {
     const defTypes = drf.tera ? [drf.tera] : SP.draffia.t;
     const ef = E.eff(p.type, defTypes);
@@ -76,8 +76,11 @@
     if (drf.av && !phys) defMods.push(6144);
     const atkStat = p.bodyPress ? p.st.def : (phys ? p.st.atk : p.st.spa);
     let stab = p.stab === undefined ? 4096 : p.stab;
+    // アクセルブレイク・イナズマドライブは抜群のとき威力修正 5461
+    const bpMods = (p.bpMods || []).slice();
+    if (p.seBoost && ef > 1) bpMods.push(5461);
     const r = E.rolls({
-      bp: p.bp, bpMods: p.bpMods || [], atk: atkStat, atkStage, atkMods: p.atkMods || [],
+      bp: p.bp, bpMods, atk: atkStat, atkStage, atkMods: p.atkMods || [],
       def: phys ? drf.st.def : drf.st.spd, defStage: 0, defMods,
       stab, eff: ef, spread: !!p.spread, weatherMod: p.weather || 4096, crit: !!p.crit, finalMods
     });
@@ -140,11 +143,11 @@
     ['fm_moon_specs','S','ハバタクカミ｜臆病 C252・こだわりメガネ｜ムーンフォース','fluttermane','timid',{spa:252,spe:252},{cat:'spec',bp:95,type:'Fairy',stab:6144,atkMods:[6144]}],
     ['kor_outrage','S','コライドン｜意地 A252・晴れ（ひひいろ）｜げきりん','koraidon','adamant',{atk:252,spe:252},{cat:'phys',bp:120,type:'Dragon',stab:6144,atkMods:[5461]}],
     ['kor_scale','S','コライドン｜意地 A252・晴れ・いかさまダイス｜スケイルショット4発','koraidon','adamant',{atk:252,spe:252},{cat:'phys',bp:25,type:'Dragon',stab:6144,atkMods:[5461],hits:4}],
-    ['kor_cc','B','コライドン｜意地 A252・晴れ｜アクセルブレイク','koraidon','adamant',{atk:252,spe:252},{cat:'phys',bp:100,type:'Fighting',stab:6144,atkMods:[5461]}],
+    ['kor_cc','B','コライドン｜意地 A252・晴れ｜アクセルブレイク','koraidon','adamant',{atk:252,spe:252},{cat:'phys',bp:100,type:'Fighting',stab:6144,atkMods:[5461],seBoost:true}],
     ['kor_flare','S','コライドン｜意地 A252・晴れ・テラス炎｜フレアドライブ','koraidon','adamant',{atk:252,spe:252},{cat:'phys',bp:120,type:'Fire',stab:6144,atkMods:[5461],weather:6144}],
     ['mir_draco','B','ミライドン｜控えめ C252・EF（ハドロン）｜りゅうせいぐん','miraidon','modest',{spa:252,spe:252},{cat:'spec',bp:130,type:'Dragon',stab:6144,atkMods:[5461]}],
     ['mir_draco_specs','B','ミライドン｜控えめ C252・EF・こだわりメガネ｜りゅうせいぐん','miraidon','modest',{spa:252,spe:252},{cat:'spec',bp:130,type:'Dragon',stab:6144,atkMods:[6144,5461]}],
-    ['mir_drift_specs','B','ミライドン｜控えめ C252・EF・こだわりメガネ｜イナズマドライブ','miraidon','modest',{spa:252,spe:252},{cat:'spec',bp:100,type:'Electric',stab:6144,bpMods:[5325],atkMods:[6144,5461]}],
+    ['mir_drift_specs','B','ミライドン｜控えめ C252・EF・こだわりメガネ｜イナズマドライブ','miraidon','modest',{spa:252,spe:252},{cat:'spec',bp:100,type:'Electric',stab:6144,bpMods:[5325],atkMods:[6144,5461],seBoost:true}],
     ['cs_barrage','S','黒バドレックス｜臆病 C252｜アストラルビット','calyrexs','timid',{spa:252,spe:252},{cat:'spec',bp:120,type:'Ghost',stab:6144}],
     ['cs_barrage_specs','S','黒バドレックス｜臆病 C252・こだわりメガネ｜アストラルビット','calyrexs','timid',{spa:252,spe:252},{cat:'spec',bp:120,type:'Ghost',stab:6144,atkMods:[6144]}],
     ['zac_pr','S','ザシアン(王)｜陽気 A252・ふとうのけん+1｜じゃれつく','zacianc','jolly',{atk:252,spe:252},{cat:'phys',bp:90,type:'Fairy',stab:6144,atkStage:1}],
@@ -154,7 +157,7 @@
     ['tinglu_eq','S','ディンルー｜わんぱく H252 B252｜じしん','tinglu','impish',{hp:252,def:252},{cat:'phys',bp:100,type:'Ground',stab:6144}],
     ['lando_eq','S','霊獣ランドロス｜意地 A252｜じしん','landot','adamant',{atk:252,spe:252},{cat:'phys',bp:100,type:'Ground',stab:6144}],
     ['hooh_bb','S','ホウオウ｜意地 H252 A252｜ブレイブバード','hooh','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Flying',stab:6144}],
-    ['dnite_es','S','カイリュー｜意地 A252・こだわりハチマキ｜しんそく','dragonite','adamant',{atk:252,spe:252},{cat:'phys',bp:80,type:'Normal',stab:6144,atkMods:[6144]}],
+    ['dnite_es','S','カイリュー｜意地 A252・こだわりハチマキ・テラスノーマル｜しんそく','dragonite','adamant',{atk:252,spe:252},{cat:'phys',bp:80,type:'Normal',stab:6144,atkMods:[6144]}],
     ['ursb_bm','S','アカツキガチグマ｜控えめ H252 C252｜ブラッドムーン','ursalunab','modest',{hp:252,spa:252},{cat:'spec',bp:140,type:'Normal',stab:6144}],
     ['kyo_icebeam','B','カイオーガ｜控えめ C252｜れいとうビーム','kyogre','modest',{spa:252,spe:252},{cat:'spec',bp:90,type:'Ice'}],
     ['kyo_spout','S','カイオーガ｜控えめ C252・こだわりメガネ・雨｜しおふき','kyogre','modest',{spa:252,spe:252},{cat:'spec',bp:150,type:'Water',stab:6144,atkMods:[6144],weather:6144}],
@@ -169,7 +172,7 @@
     ['kyo_spout_d','D','カイオーガ｜控えめ C252・こだわりメガネ・雨｜しおふき（全体）','kyogre','modest',{spa:252,spe:252},{cat:'spec',bp:150,type:'Water',stab:6144,atkMods:[6144],weather:6144,spread:true}],
     ['bolt_draco_d','D','タケルライコ｜控えめ H252 C252｜りゅうせいぐん','ragingbolt','modest',{hp:252,spa:252},{cat:'spec',bp:130,type:'Dragon',stab:6144}],
     ['incin_knock_d','D','ガオガエン｜意地 H252 A252｜はたきおとす（道具あり）','incineroar','adamant',{hp:252,atk:252},{cat:'phys',bp:65,type:'Dark',stab:6144,bpMods:[6144]}],
-    ['tornadus_bleak_d','D','トルネロス｜臆病 C252｜ぼうふざん（全体）','tornadus','timid',{spa:252,spe:252},{cat:'spec',bp:100,type:'Flying',stab:6144,spread:true}],
+    ['tornadus_bleak_d','D','トルネロス｜臆病 C252｜こがらしあらし（全体）','tornadus','timid',{spa:252,spe:252},{cat:'spec',bp:100,type:'Flying',stab:6144,spread:true}],
     ['ursaluna_facade_d','D','ガチグマ｜意地 H252 A252・こんじょう｜からげんき','ursaluna','adamant',{hp:252,atk:252},{cat:'phys',bp:140,type:'Normal',stab:6144,atkMods:[6144]}],
     ['lunala_mg_d','D','ルナアーラ｜控えめ H252 C252｜シャドーレイ','lunala','modest',{hp:252,spa:252},{cat:'spec',bp:100,type:'Ghost',stab:6144}],
     ['chiyu_dp_d','D','イーユイ｜臆病 C252｜あくのはどう','chiyu','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Dark',stab:6144,beads:true}]

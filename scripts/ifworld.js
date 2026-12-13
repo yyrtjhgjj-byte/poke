@@ -10,10 +10,10 @@ const P = (...a) => path.join(ROOT, ...a);
 const T = require('./tokens.js');
 
 let html = fs.readFileSync(P('templates/ifworld.html'), 'utf8');
-/* §6 の型の表は、シングルの3型（S1・S2・S3）とダブルの2型（D1）の性格・努力値を見出し行で共通にしている */
+/* §8 の型の表は、シングルの3型（S1・S2・S3）とダブルの2型（D1）の性格・努力値を見出し行で共通にしている */
 const {SETS} = require('../src/sets.js');
 const same = (a, b) => SETS[a].nat === SETS[b].nat && JSON.stringify(SETS[a].ev) === JSON.stringify(SETS[b].ev);
-if (!same('S1', 'S2') || !same('S1', 'S3')) throw new Error('S1・S2・S3 の性格・努力値が揃っていない（templates/ifworld.html §6 の見出し行を直す）');
+if (!same('S1', 'S2') || !same('S1', 'S3')) throw new Error('S1・S2・S3 の性格・努力値が揃っていない（templates/ifworld.html §8 の見出し行を直す）');
 const body = fs.readFileSync(P('templates/body.html'), 'utf8');
 
 /* ロンドありの対面判定（Web版 §2.1） */

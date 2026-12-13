@@ -366,7 +366,7 @@ function expSyl() {
   h += `<tr><td>おくびょうS252</td><td class="num">${s2}</td><td class="num">${E.boost(s2, 2)}</td><td>${beat(E.boost(s2, 2))}</td></tr>`;
   h += '</tbody></table></div>';
   h += '<div class="panel stack" style="gap:8px"><h4 style="margin:0">ロンドがブイズに渡す能力上昇</h4><ul class="points small">' +
-    '<li><b>スキン版</b>：攻撃が当たるたびに、隣のイーブイ系のA・C・S+2。優先度+' + C.DM.rondo.pri + 'で先に動くため、同じターンの味方の技から乗る。</li>' +
+    '<li><b>スキン版</b>：攻撃が成功するたびに、隣のイーブイ系のA・C・S+2。優先度+' + C.DM.rondo.pri + 'で先に動くため、同じターンの味方の技から乗る。</li>' +
     '<li><b>いかく版</b>：隣のイーブイ系のA・C・S+2（変化技なので防がれにくい）。ドラフィアは退き、後から出るイーブイ系はA+1・C+1・S+2。</li>' +
     '<li><b>シングル</b>：隣がいないため、いかく版で後から出るイーブイ系のA+1・C+1・S+2だけが残る。</li></ul></div></div>';
   const tg = ['koraidon_as', 'urshifur_as', 'chienpao_as', 'miraidon_cs', 'ironhands_ha', 'ogerpon_as', 'rilla_ha', 'tornadus_h', 'calyrexs_cs', 'farigiraf_hb', 'incin_hd', 'calyrexi_ha', 'kingambit_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];

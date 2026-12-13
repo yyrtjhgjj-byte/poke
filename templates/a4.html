@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=block">
 <style>
-/* A4縦2枚の資料。npm run pdf で pdf/draffia-battle.pdf に書き出す。数値はWeb版と同じトークン。紙面には他の資料への言及を入れない。 */
+/* A4縦3枚の資料。npm run pdf で pdf/draffia-battle.pdf に書き出す。数値はWeb版と同じトークン。紙面には他の資料への言及を入れない。 */
 :root{
   --paper:#FFFFFF; --ink:#191C23; --ink2:#4E5565; --ink3:#7A8292; --rule:#D3D8E1; --rule2:#E6E9EF;
   --gold:#D9A520; --goldInk:#7E5E00; --goldWash:#FBF1D2; --indigo:#4A4CB0; --stamp:#BE3328;
@@ -216,14 +216,14 @@ table.dmg tbody th{font-weight:700;white-space:normal}
       <table class="dmg">
         <thead><tr><th>相手の攻撃</th><th>S-1 H4</th><th>S-4 HB</th><th>D-1 HD</th></tr></thead>
         <tbody>
-          <tr><th>パオジアン 珠つらら</th><td>{{hit S1 pao_icicle_lo ko}}</td><td>{{hit S4 pao_icicle_lo ko}}</td><td>{{hit D1 pao_icicle_lo ko}}</td></tr>
-          <tr><th>ハバカミ ムーンフォース</th><td>{{hit S1 fm_moon_timid ko}}</td><td>{{hit S4 fm_moon_timid ko}}</td><td>{{hit D1 fm_moon_timid ko}}</td></tr>
-          <tr><th>ミライドン 流星群</th><td>{{hit S1 mir_draco ko}}</td><td>{{hit S4 mir_draco ko}}</td><td>{{hit D1 mir_draco ko}}</td></tr>
-          <tr><th>コライドン 逆鱗（晴れ）</th><td>{{hit S1 kor_outrage ko}}</td><td>{{hit S4 kor_outrage ko}}</td><td>{{hit D1 kor_outrage ko}}</td></tr>
+          <tr><th>パオジアン つららおとし（珠）</th><td>{{hit S1 pao_icicle_lo ko}}</td><td>{{hit S4 pao_icicle_lo ko}}</td><td>{{hit D1 pao_icicle_lo ko}}</td></tr>
+          <tr><th>ハバタクカミ ムーンフォース</th><td>{{hit S1 fm_moon_timid ko}}</td><td>{{hit S4 fm_moon_timid ko}}</td><td>{{hit D1 fm_moon_timid ko}}</td></tr>
+          <tr><th>ミライドン りゅうせいぐん</th><td>{{hit S1 mir_draco ko}}</td><td>{{hit S4 mir_draco ko}}</td><td>{{hit D1 mir_draco ko}}</td></tr>
+          <tr><th>コライドン げきりん（晴れ）</th><td>{{hit S1 kor_outrage ko}}</td><td>{{hit S4 kor_outrage ko}}</td><td>{{hit D1 kor_outrage ko}}</td></tr>
           <tr><th>ザシアン +1じゃれつく</th><td>{{hit S1 zac_pr ko}}</td><td>{{hit S4 zac_pr ko}}</td><td>{{hit D1 zac_pr ko}}</td></tr>
           <tr><th>黒バド アストラルビット</th><td>{{hit S1 cs_barrage ko}}</td><td>{{hit S4 cs_barrage ko}}</td><td>{{hit D1 cs_barrage ko}}</td></tr>
-          <tr><th>カイオーガ 冷凍ビーム</th><td>{{hit S1 kyo_icebeam ko}}</td><td>{{hit S4 kyo_icebeam ko}}</td><td>{{hit D1 kyo_icebeam ko}}</td></tr>
-          <tr><th>ウーラオス 鉢巻インファ</th><td>{{hit S1 ursr_cc_band ko}}</td><td>{{hit S4 ursr_cc_band ko}}</td><td>{{hit D1 ursr_cc_band ko}}</td></tr>
+          <tr><th>カイオーガ れいとうビーム</th><td>{{hit S1 kyo_icebeam ko}}</td><td>{{hit S4 kyo_icebeam ko}}</td><td>{{hit D1 kyo_icebeam ko}}</td></tr>
+          <tr><th>ウーラオス 鉢巻インファイト</th><td>{{hit S1 ursr_cc_band ko}}</td><td>{{hit S4 ursr_cc_band ko}}</td><td>{{hit D1 ursr_cc_band ko}}</td></tr>
         </tbody>
       </table>
       <p class="note" style="margin-top:.8mm">S-4・D-1は物理技をいかく込みで計算。相手は性格補正ありの252振り。</p>

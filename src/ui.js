@@ -165,12 +165,14 @@
     var notes = [];
     notes.push(JP[r.type] + (r.skinned ? '（スキン変換・×1.2）' : ''));
     notes.push('物理');
-    notes.push('相性 ×' + r.eff + (m.rondo && r.eff > 0 ? '（輪舞補正込み）' : ''));
+    var tTypes = tgt.tera ? [tgt.tera] : C.SP[t0.sp].t;
+    var rondoBoost = m.rondo && r.eff > 0 && tTypes.some(function (t) { return t === 'Fairy' || t === 'Ice'; });
+    notes.push('相性 ×' + r.eff + (rondoBoost ? '（輪舞補正込み）' : ''));
     notes.push('タイプ一致 ×' + (r.stab / 4096).toFixed(2).replace(/0$/, ''));
     if (m.pri) notes.push('優先度' + (m.pri > 0 ? '+' : '') + m.pri);
     if (m.rondo) notes.push('踊り技・非接触');
-    if (mv === 'doubleedge' && r.max > 0) notes.push('反動 ' + Math.round(r.min / 3) + '〜' + Math.round(r.max / 3));
-    if (mv === 'facade' && o.statused) notes.push('威力140→スキン168');
+    if (mv === 'doubleedge' && r.max > 0) notes.push('反動 ' + Math.round(Math.min(r.min, t0.st.hp) / 3) + '〜' + Math.round(Math.min(r.max, t0.st.hp) / 3));
+    if (mv === 'facade' && o.statused) notes.push(skin ? '威力140→スキン168' : '威力140');
     if (t0.final) notes.push('満タン特性で半減');
     renderOut(head, r, t0.st.hp, notes);
   }
@@ -180,7 +182,11 @@
     var nat = $('cd-nat').value, st = C.stats('draffia', nat, {hp: hp, def: df, spd: sd});
     var p = C.attack(atSel.value);
     var drf = {st: st, tera: $('cd-tera').value || null, intim: $('cd-intim').checked, haban: $('cd-haban').checked,
-      av: $('cd-av').checked, screen: $('cd-scr').checked ? (p.group === 'D' ? 'double' : 'single') : null};
+      av: $('cd-av').checked, screen: null};
+    var dblBox = $('cd-dbl');
+    if (p.group !== 'B') dblBox.checked = p.group === 'D';
+    dblBox.disabled = p.group !== 'B';
+    if ($('cd-scr').checked) drf.screen = dblBox.checked ? 'double' : 'single';
     var r = C.vsDrf(p, drf);
     var head = p.label.split('｜')[0] + ' → ドラフィア（' + C.NAT[nat].jp + ' H' + hp + ' B' + df + ' D' + sd + '：' + st.hp + '-' + st.def + '-' + st.spd + '）';
     var notes = [JP[p.type] + '・' + (p.cat === 'phys' ? '物理' : '特殊'), '相性 ×' + r.eff];
