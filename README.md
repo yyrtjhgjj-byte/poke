@@ -10,6 +10,8 @@
 ## 構成
 
 ```
+CLAUDE.md    作業の決まり（仕様・書き方・手順・公開）。作業の前に最後まで読む
+AGENTS.md    Gemini など Claude 以外のエージェント向けの入口（CLAUDE.md を読むよう案内）
 spec/        性能仕様（原文・改訂履歴）、依頼者の画像（sprite/ ドット絵、art/ イラスト）、記録庫の原文（lore.md）
 assets/      ページに埋め込む画像（scripts/assets.py で生成）
 src/
