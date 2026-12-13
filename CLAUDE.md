@@ -31,7 +31,7 @@
 
 - クラウドの Claude Code と、PC（Windows）の Antigravity に写したフォルダの2か所で作業する。どちらでも、始める前に `git pull` で最新にし、終わったら `main` への push まで済ませる（片方に push していない変更を残さない）。
 - PC では Claude Code と Gemini が同じフォルダで動く。同じファイルを2体で同時に直さない（直す前に、どちらが直すかを依頼者に確かめる）。コミット・push・マージ・アーティファクトの更新は Claude Code が行う。Gemini 向けの入口は `AGENTS.md`。
-- アーティファクトの更新：PC の Claude Code で更新できるかは未確認（確認したら、この行を結果に書き換える。できなければ「アーティファクトの更新はクラウドのセッションで行う」）。
+- アーティファクトの更新：PC の Claude Code でもできる（2026-12-13 に、中身を変えない置き換えで書き込めることを確認）。PC ではクラウドの Artifact ツールではなく claude-artifacts の MCP を使う。`get_artifact`（スラッグ `5ffe06f7-1da6-4621-aef6-d9345f021ede`、上の URL でも可）で live の版を見て、それを `base_version` に渡して `publish_files`（`dist/draffia.html` を `index.html` として送る）か `edit_version` で公開する。`dist/draffia.html` を丸ごと送る `publish_files` はまだ試していない。
 - PC の道具：Playwright（Node 用・Python 用）と Chromium は `package.json` に入れていない。クラウドに最初から入っているブラウザと版をずらさないため。PC では `package.json` を変えずに入れ、`npm install` をやり直して消えたら入れ直す。
 - `npm run all` は中身を変えていなくても `pdf/` の PDF に差分を出す（作成日時が埋め込まれるため）。レポートの中身を変えていない作業では、PDF をコミットせず `git restore pdf` で戻す。
 
