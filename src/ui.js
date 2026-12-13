@@ -149,18 +149,19 @@
   var lastTarget = null;
   function runAtk() {
     var ev = clampEv($('ca-ev').value); $('ca-evv').textContent = ev;
-    var nat = $('ca-nat').value, st = C.stats('draffia', nat, {hp: 4, atk: ev, spe: 252});
+    var iv = +$('ca-iv').value;
+    var nat = $('ca-nat').value, st = C.stats('draffia', nat, {hp: 4, atk: ev, spe: 252}, {atk: iv});
     var t0 = C.target(tgSel.value);
     if (lastTarget !== t0.key) { $('ca-dstage').value = t0.defStage || 0; lastTarget = t0.key; }
-    var tgt = {sp: t0.sp, st: t0.st, tera: ttSel.value || null, defStage: +$('ca-dstage').value, final: t0.final,
-      ruin: $('ca-ruin').checked, reflect: $('ca-ref').checked ? ($('ca-dbl').checked ? 'double' : 'single') : null};
+    var tgt = {sp: t0.sp, st: t0.st, tera: ttSel.value || null, defStage: +$('ca-dstage').value, final: $('ca-nofinal').checked ? null : t0.final,
+      ruin: $('ca-ruin').checked, snow: $('ca-snow').checked, reflect: $('ca-ref').checked ? ($('ca-dbl').checked ? 'double' : 'single') : null};
     var skin = $('ca-ab').value === 'skin';
     var mv = mvSel.value, m = C.DM[mv];
     var o = {st: st, skin: skin, move: mv, item: $('ca-item').value, tera: $('ca-tera').value || null, stellar: true,
       atkStage: +$('ca-stage').value, crit: $('ca-crit').checked, hh: $('ca-hh').checked, burn: $('ca-burn').checked,
       statused: $('ca-st').checked || $('ca-burn').checked, doubles: $('ca-dbl').checked, target: tgt};
     var r = C.drfAtk(o);
-    var head = 'ドラフィア（' + C.NAT[nat].jp + ' A' + ev + '・実数値' + st.atk + '）→ ' + t0.label;
+    var head = 'ドラフィア（' + C.NAT[nat].jp + ' A' + ev + (iv < 31 ? '・個体値' + iv : '') + '・実数値' + st.atk + '）→ ' + t0.label;
     if (!r) { renderOut(head, null, t0.st.hp, ['いかくのときロンドは変化技（優先度+' + C.DM.rondo.priIntim + 'の交代）']); return; }
     var notes = [];
     notes.push(JP[r.type] + (r.skinned ? '（スキン変換・×1.2）' : ''));
@@ -173,7 +174,8 @@
     if (m.rondo) notes.push('踊り技・非接触');
     if (mv === 'doubleedge' && r.max > 0) notes.push('反動 ' + Math.round(Math.min(r.min, t0.st.hp) / 3) + '〜' + Math.round(Math.min(r.max, t0.st.hp) / 3));
     if (mv === 'facade' && o.statused) notes.push(skin ? '威力140→スキン168' : '威力140');
-    if (t0.final) notes.push('満タン特性で半減');
+    if (tgt.final) notes.push('満タン特性で半減');
+    if (tgt.snow && tTypes.indexOf('Ice') >= 0) notes.push('ゆきで防御×1.5');
     renderOut(head, r, t0.st.hp, notes);
   }
   function runDef() {

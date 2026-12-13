@@ -47,7 +47,7 @@
 3. 型の配分を変えるなら `src/sets.js`。ダブル耐久型は `scripts/analysis/opt.js` で探索できる。
 4. `npm run all`：照合 13/13 → `dist/draffia.html` と `notes/claims.md` → `notes/calc-snapshot.md` → `pdf/` の PDF 3点。
 5. `git diff notes/claims.md` で、本文中のどの数値が変わったかを見る。値の前後の判定（有利・不利、「耐える」「抜ける」などの言い回し）が数値と食い違っていないかを確認し、`templates/body.html` を直す。
-6. 主観の値（総合評価、予想順位、レーダー、採用率）は `src/report.config.js` で見直す。
+6. 主観の値（総合評価、予想順位、レーダー、採用率）は `src/report.config.js` で見直す。採用率は項目ごとに多い順に並べる（「その他」は末尾。崩れるとビルドが止まる）。特性の割合は型の内訳と矛盾させない（例：スキンの型の合計がスキンの割合を超えない）。
 7. `python3 scripts/look.py` は1回だけ。エラーとはみ出しがなければ公開する。Python の playwright が無い環境では `pip install playwright` のうえ `--chrome /opt/pw-browsers/chromium` を付ける。
 8. PDF は手順4の `npm run all` で `pdf/` に作り直される（PDF だけなら `npm run pdf`）。はみ出しが 0 でなければ直す。
 9. コミット・push・`main` へのマージまで確認なしで行う（上の「Git とアーティファクトの運用」）。
@@ -124,7 +124,7 @@
 | `{{grade S}}` / `{{rank D settled}}` | B+ / 10〜20位 | `report.config.js` の値 |
 | `{{tally tbl-s-match}}` | 有利9・五分5・不利6 | 指定 id の表の判定ラベルを数える |
 
-- `dmg` のオプション：`nofinal`（相手のマルチスケイルなど満タン特性を外す）、`tt=タイプ`（相手のテラス）、`stage=N`（攻撃ランク）、`item=band|lo`、`tera=タイプ`、`unaware`、`hh`、`burn`、`st`、`crit`、`dbl`、`ruin`。
+- `dmg` のオプション：`nofinal`（相手のマルチスケイルなど満タン特性を外す）、`snow`（相手がこおりタイプならゆきで防御1.5倍）、`tt=タイプ`（相手のテラス）、`stage=N`（攻撃ランク）、`item=band|lo`、`tera=タイプ`、`unaware`、`hh`、`burn`、`st`、`crit`、`dbl`、`ruin`。
 - `hit` のオプション：`intim` / `nointim`、`haban`、`av`、`tera=タイプ`。
 - 書式：`pct`（96〜116%、既定）、`ko`（乱数1発（87.5%））、`full`（両方）、`p1`（1発の確率）、`surv`（耐える確率）、`range`（ダメージ値）。割合は下限切り捨て・上限切り上げ。
 - `{{!…}}` は値だけ入れて claims に載せない（計算機の初期値など）。タグの属性内のトークンも載せない。

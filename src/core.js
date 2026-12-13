@@ -21,7 +21,7 @@
 
   // ---------- Draffia attacking ----------
   // o: {st, skin, move, item('band'|'lo'|'belt'|''), tera, stellar, atkStage, crit, hh, burn, statused, doubles,
-  //     target:{sp, st, tera, defStage, final[], ruin, reflect('single'|'double'|null)}}
+  //     target:{sp, st, tera, defStage, final[], ruin, snow, reflect('single'|'double'|null)}}
   function drfAtk(o) {
     const mv = DM[o.move];
     if (mv.rondo && !o.skin) return null;
@@ -50,6 +50,7 @@
     if (o.tera === 'Stellar' && o.stellar) stab = own.includes(type) ? 8192 : 4915;
     const defMods = [];
     if (tgt.ruin && cat === 'phys' && tgt.sp !== 'chienpao') defMods.push(3072);
+    if (tgt.snow && cat === 'phys' && defTypes.includes('Ice')) defMods.push(6144);  // ゆき：こおりタイプの防御1.5倍
     const r = E.rolls({
       bp, bpMods, atk: atkStat, atkStage, atkMods,
       def: cat === 'phys' ? tgt.st.def : tgt.st.spd, defStage: tgt.defStage || 0, defMods,

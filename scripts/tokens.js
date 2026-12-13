@@ -80,6 +80,7 @@ function dmg(args) {
     else if (a === 'dbl') o.doubles = true;
     else if (a === 'ruin') tgt.ruin = true;
     else if (a === 'nofinal') tgt.final = null;
+    else if (a === 'snow') tgt.snow = true;
     else fail('dmg の指定 ' + a);
   }
   o.target = tgt;

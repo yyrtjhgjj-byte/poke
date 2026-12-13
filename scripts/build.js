@@ -164,7 +164,7 @@ function singlesAtk() {
   const cols = [
     ['陽気ハチマキ<br><span class="muted">S-1</span>', 'S1'],
     ['意地ハチマキ<br><span class="muted">S-1 変形</span>', 'S1A'],
-    ['陽気・持ち物なし<br><span class="muted">S-2 スカーフ</span>', 'S2'],
+    ['陽気・持ち物なし<br><span class="muted">S-2 スカーフ・S-5 タスキ</span>', 'S2'],
     ['陽気珠 +1 テラス竜<br><span class="muted">S-3 竜舞後</span>', 'S3'],
   ];
   const groups = [
@@ -174,6 +174,7 @@ function singlesAtk() {
     [`すてみタックル（スキン・威力${skinBp('doubleedge')}）`, 'doubleedge', [
       ['koraidon_as'], ['miraidon_h'], ['urshifur_as'], ['kyogre_cs'], ['calyrexs_cs'], ['dragonite_h'], ['ogerpon_as'], ['glimmora_cs', null, 'タスキ除く'],
       ['ursalunab_h'], ['landot_hb', null, 'いかく後', {atkDelta: -1}], ['hooh_hb'], ['gliscor_hb'], ['garganacl_hb'], ['tinglu_hb'], ['dondozo_hb', null, '竜舞後列はてんねんで±0', {unaware: true}]]],
+    [`のしかかり（スキン・威力${skinBp('bodyslam')}・反動なし）`, 'bodyslam', [['koraidon_as'], ['miraidon_cs'], ['urshifur_as'], ['kyogre_cs'], ['glimmora_cs', null, 'タスキ除く'], ['ogerpon_as']]],
     ['かみくだく', 'crunch', [['calyrexs_cs'], ['gholdengo_h'], ['lunala_hb']]],
   ];
   let h = '<div class="scroll"><table class="tbl"><thead><tr><th>技 → 相手</th>' + cols.map(c => `<th class="num">${c[0]}</th>`).join('') + '</tr></thead><tbody>';
@@ -321,18 +322,31 @@ function training() {
     [['被ダメージ（物理はいかく込み）', [D('S4', 'zac_pr'), D('S4', 'zac_bb'), D('S4', 'pao_icicle_lo'), D('S4', 'kor_outrage'), D('S4', 'kor_scale'),
       D('S4', 'kor_cc'), D('S4', 'ursr_cc_band'), D('S4', 'ursr_ss_band', null, '急所でいかく無視'), D('S4', 'lando_eq'), D('S4', 'hooh_bb')]],
      ['被ダメージ（特殊・参考）', [D('S4', 'cs_barrage'), D('S4', 'fm_moon_timid'), D('S4', 'kyo_icebeam')]]]);
-  h += trainCard('4.5', 'D-1・D-2', 'いかくロンド／竜の加護', 'D1', [['持ち物', 'オボン／マント／ハバン／メンタルハーブ']],
+  h += trainCard('4.5', 'S-5', '竜皮タスキ', 'S5', [['持ち物', 'きあいのタスキ']],
+    '<p>配分はS-1と同じ陽気AS。タスキは満タンのときだけ働くので、先発に置き、相手の1発を耐えてから優先度+2のロンドで返す。</p><p>すてみタックルは入れない。こちらが先に動いてすてみの反動を受けると、HPが減ってタスキが働かなくなるためである。代わりに反動のないのしかかり（威力{{bp bodyslam skin}}）を使う。</p><p>連続技とステルスロックには弱い。コライドンのスケイルショットは{{hit S5 kor_scale ko}}で、タスキの上から倒される。</p>',
+    [['与ダメージ（陽気・持ち物補正なし）', [
+      L('S5', 'rondo', 'flutter_cs'), L('S5', 'rondo', 'chienpao_as'), L('S5', 'rondo', 'mimikyu_as'), L('S5', 'rondo', 'dragonite_h'), L('S5', 'rondo', 'dragonite_h', {final: null}, null, '2発目（マルチスケイルなし）'),
+      L('S5', 'rondo', 'koraidon_as'), L('S5', 'rondo', 'miraidon_cs'), L('S5', 'crunch', 'calyrexs_cs'), L('S5', 'bodyslam', 'miraidon_cs'), L('S5', 'bodyslam', 'koraidon_as'), L('S5', 'bodyslam', 'kyogre_cs')]],
+     [`被ダメージ（${evStr('S5', ['hp', 'def', 'spd'])}・タスキで耐えて返す相手）`, [D('S5', 'pao_icicle_none'), D('S5', 'cs_barrage'), D('S5', 'dnite_outrage'), D('S5', 'mimi_pr')]],
+     ['タスキの上から倒される技', [D('S5', 'kor_scale')]]]);
+  h += trainCard('4.6', 'D-1・D-2', 'いかくロンド／竜の加護', 'D1', [['持ち物', 'オボン／マント／ハバン／メンタルハーブ']],
     '<p>Dはハバタクカミのムーンフォース（{{hit D1 fm_moon_timid surv}}）を耐えるライン。ダブルの環境は特殊の全体技が多く、いかくで補えない側を厚くしている。残りのBで、いかく込みのタスキのパオジアンのつららおとし（{{hit D1 pao_icicle_none surv}}）、ハチマキのウーラオスのインファイト（{{hit D1 ursr_cc_band surv}}）、ザマゼンタ(王)のボディプレス（いかくは効かない、{{hit D1 zama_bp_d surv}}）を耐える。白バドレックスのブリザードランス（全体）も、いかく込みなら{{hit D1 ci_lance_d surv}}。</p><p>クリアチャームの白バドレックスにはいかくが効かず、ランスは{{hit D1 ci_lance_d nointim ko}}。テラスフェアリーのメガネミライドンのマジカルシャイン（全体）も{{hit D1 mir_gleam_tf_d ko}}で、特防に振り切っても耐えられない。どちらもテラスはがねなら、ランスは{{hit D1 ci_lance_d nointim tera=Steel pct}}、マジカルシャインは{{hit D1 mir_gleam_tf_d tera=Steel pct}}に下がる。</p><p>パオジアンの珠つららおとしはいかく込みでも{{hit D1 pao_icicle_lo full}}。パオジアンにはテラスはがね・みずで対応する。</p>',
     [['被ダメージ（特殊）', [D('D1', 'fm_moon_timid'), D('D1', 'fm_gleam_d'), D('D1', 'mir_gleam_specs_d'), D('D1', 'mir_gleam_tf_d'), D('D1', 'cs_barrage_specs_d'), D('D1', 'kyo_spout_d'), D('D1', 'kyo_icebeam'),
       D('D1', 'mir_draco', {haban: true}, 'ハバンのみ'), D('D1', 'bolt_draco_d', {haban: true}, 'ハバンのみ'), D('D1', 'lunala_mg_d')]],
      ['被ダメージ（物理・いかく込み）', [D('D1', 'ci_lance_d'), D('D1', 'ci_lance_d', {intim: false}, 'クリアチャーム'), D('D1', 'pao_icicle_none'), D('D1', 'zama_bp_d', null, 'いかく無効'), D('D1', 'ursr_cc_band'), D('D1', 'kor_cc'),
       D('D1', 'incin_knock_d'), D('D1', 'ursaluna_facade_d'), D('D1', 'pao_icicle_lo')]]]);
   const hh = (mv, k) => L('D3', mv, k, null, {hh: true}, 'てだすけ');
-  h += trainCard('4.6', 'D-3', '竜皮アタッカー', 'D3', [['持ち物', 'クリアチャーム']],
+  h += trainCard('4.7', 'D-3', '竜皮アタッカー', 'D3', [['持ち物', 'クリアチャーム']],
     '<p>クリアチャームは火力が上がらない代わりに、ガオガエンとランドロスのいかくを無効化する。いかく1回で火力は2/3になるため、ダブルでは珠より安定する。</p><p>てだすけを受けたロンドは、{{kolist D3 rondo miraidon_cs whims_h koraidon_as hh}}。</p>',
     [['与ダメージ（陽気・補正なし）', [L('D3', 'rondo', 'flutter_cs'), L('D3', 'rondo', 'chienpao_as'), L('D3', 'rondo', 'whims_h'), L('D3', 'rondo', 'grimmsnarl_hb'), L('D3', 'doubleedge', 'incin_hb'), L('D3', 'doubleedge', 'incin_hb', null, {atkStage: -1}, 'いかく後'),
       L('D3', 'doubleedge', 'rilla_ha'), L('D3', 'doubleedge', 'urshifur_as'), L('D3', 'doubleedge', 'tornadus_h'), L('D3', 'doubleedge', 'amoong_hb'), L('D3', 'crunch', 'calyrexs_cs'), L('D3', 'crunch', 'lunala_hb')]],
      ['てだすけ込み', [hh('rondo', 'miraidon_cs'), hh('rondo', 'koraidon_as'), hh('rondo', 'whims_h'), hh('rondo', 'bolt_h'), hh('rondo', 'calyrexi_ha')]]]);
+  const SUP = C.stats('draffia', 'calm', {hp: 252, spd: 252}, {atk: 0});
+  h += trainCard('4.8', 'D-4', '輪舞ブイズ', 'D4', [['持ち物', 'おんみつマント']],
+    '<p>D-3と同じ陽気AS。持ち物はおんみつマントで、ねこだましでロンド（と隣のイーブイ系への上昇）を止められないことを優先した。</p><p>ロンドで隣の味方を撃っても上昇は起きる。じゃくてんほけんを持ったニンフィアかグレイシアを撃てば、ほけんと合わせてA・C+4・S+2になる。この型のロンドはニンフィア（H252 C252）に{{dmg D4 rondo sylveon_hc pct}}なので、味方撃ちを主に使うなら、こうげきを下げた補助型（おだやか・こうげきの個体値0）にする。グレイシアは防御が高く、ゆきの下ではさらに1.5倍になる。</p>',
+    [['与ダメージ（陽気・補正なし）', [L('D4', 'rondo', 'flutter_cs'), L('D4', 'rondo', 'chienpao_as'), L('D4', 'rondo', 'whims_h'), L('D4', 'rondo', 'grimmsnarl_hb'), L('D4', 'rondo', 'miraidon_cs'), L('D4', 'rondo', 'calyrexi_ha')]],
+     ['味方へのロンド（じゃくてんほけん）', [L('D4', 'rondo', 'sylveon_hc'), L('D4', 'rondo', 'sylveon_hc', null, {st: SUP}, '補助型（おだやか・こうげきの個体値0）'),
+      L('D4', 'rondo', 'glaceon_hc'), L('D4', 'rondo', 'glaceon_hc', {snow: true}, null, 'ゆき'), L('D4', 'rondo', 'glaceon_hc', {snow: true}, {st: SUP}, '補助型・ゆき')]]]);
   return h;
 }
 
@@ -429,6 +443,9 @@ function rankAxis() {
 function adopt(groups, dbl) {
   let h = '<div class="stack" style="gap:16px">';
   for (const [title, items] of groups) {
+    // 降順に並んでいるか（「その他」は末尾に置ける）
+    const vals = items.filter(([n]) => n !== 'その他').map(([, p]) => p);
+    if (vals.some((v, i) => i > 0 && v > vals[i - 1])) throw new Error(`採用率「${title}」が降順になっていない（report.config.js）`);
     h += `<div><div class="cap" style="margin-bottom:6px"><b>${title}</b></div><div class="adopt">`;
     for (const [n, p] of items) h += `<div class="ad${dbl ? ' d' : ''}"><span class="nm">${n}</span><span class="tr"><span class="fl" style="width:${p}%"></span></span><span class="pc">${p}%</span></div>`;
     h += '</div></div>';

@@ -167,7 +167,7 @@
     <li><div><b>ドラゴンスキン時のロンドは「優先度+2・威力{{bp rondo}}・フェアリーとこおりに抜群」。</b> こおりのつぶて・ふいうちなど優先度+1の先制技より必ず先に動き、使用率上位のコライドン・ミライドン（竜）、ハバタクカミ（妖）、パオジアン・白バドレックス（氷）を先に削れる。陽気ハチマキなら（パオジアンのタスキを除き）{{kolist S1 rondo flutter_cs chienpao_as koraidon_as}}。テラスタルフェアリーでも抜群のまま逃げられない。</div></li>
     <li><div><b>スキン化したすてみタックルは実質威力{{bp doubleedge skin}}のタイプ一致技。</b> ハチマキならH4の{{kolist S1 doubleedge koraidon_as miraidon_cs urshifur_as kyogre_cs calyrexs_cs}}。ただしフェアリーには無効、鋼には半減なので、ザシアン(王)・ザマゼンタ(王)・ドドゲザンには打点がない。</div></li>
     <li><div><b>いかく時のロンドは優先度+1の交代技。</b> 退いたあと次に出るポケモンのすばやさを1段階上げ、イーブイ系ならこうげき・とくこう+1、すばやさ+2で着地させる。</div></li>
-    <li><div><b>ダブルでは「ドラゴンエール＋ピントレンズ」で竜の味方が確定急所になる。</b> メガネのミライドンと1発目の火力はほぼ同じで、技を自由に選べ、りゅうせいぐんの特攻低下も急所で無視される。2発目以降はメガネ型の約2倍の打点になる。</div></li>
+    <li><div><b>ダブルでは「ドラゴンエール＋ピントレンズ」で竜の味方が確定急所になる。</b> メガネのミライドンと1発目の火力はほぼ同じで、技を自由に選べ、りゅうせいぐんの特攻低下も急所で無視される。2発目以降はメガネ型の約2倍の打点になる。ただしエールは優先度0で、1ターン目は相方のまもるに合わせて入れるため、急所の攻撃は2ターン目から始まる。</div></li>
     <li><div><b>最大の弱点はH{{base hp}}・B{{base def}}・D{{base spd}}の薄さ。</b> 無振り（S-1）だと、パオジアンの珠つららおとしは{{hit S1 pao_icicle_lo ko}}、ミライドンのりゅうせいぐんは{{hit S1 mir_draco ko}}、ハバタクカミのムーンフォースは{{hit S1 fm_moon_timid ko}}。ねこだまし以外の先制技では止まらないが、上から殴られれば1発で落ちる。</div></li>
     <li><div><b>ダブルでは隣のイーブイ系をA・C・S+2にする。</b> ロンドは優先度が高く、同じターンの味方の技から上昇が乗る。ニンフィアのすばやさは1回で{{spe sylveon modest 252 +2}}（最速の黒バドレックスより速い）になり、全体技のハイパーボイスで上位のアタッカーをまとめて落とす（§6 実験記録③）。</div></li>
   </ol>
@@ -448,7 +448,7 @@
         <li>優先度+2のため、こおりのつぶて・ふいうち・アクアジェットなど優先度+1の先制技より必ず先に動く。同じ+2のしんそくにも素早さで勝つ。</li>
         <li>ロンドは非接触なので、ゴツゴツメットやほのおのからだを気にせず連打できる。</li>
         <li>テラスタルフェアリーでの「竜技透かし」が通じない。ミライドンとハバタクカミのテラスで最も多いのはフェアリー。</li>
-        <li>水・炎・電気・草を半減し、カイオーガ以外の主力技を受けやすい。</li>
+        <li>水・炎・電気・草を半減する。物理の炎技はいかく型（S-4）なら受けられ、コライドンのテラス炎フレアドライブも{{hit S4 kor_flare pct}}。無振りのS-1は半減でも、フレアドライブで{{hit S1 kor_flare ko}}、メガネミライドンのイナズマドライブで{{hit S1 mir_drift_specs ko}}になる。</li>
         <li>スキン型といかく型が見せ合いで区別できず、相手の選出を迷わせる。</li>
       </ul>
     </div>
@@ -586,7 +586,7 @@
       </div>
     </article>
   </div>
-  <p class="cap" style="margin-top:10px"><b>表2-2</b>　実数値の「×」は特攻（未使用）。詳しい調整意図は§4 育成論（S-5の配分はS-1と同じ）。</p>
+  <p class="cap" style="margin-top:10px"><b>表2-2</b>　実数値の「×」は特攻（未使用）。詳しい調整意図は§4 育成論。</p>
 
   <h3 class="sub"><span class="n">2.4</span>主要な与ダメージ</h3>
   <!--@SINGLES_ATK-->
@@ -639,11 +639,11 @@
     <table class="tbl stackable">
       <thead><tr><th class="num">順位</th><th>ポケモン</th><th>関係</th><th>要点</th></tr></thead>
       <tbody>
-        <tr><td class="num">1</td><th class="rowh">ミライドン</th><td><span class="v v-mid">相方／警戒</span></td><td>イナズマドライブ半減、メガネのマジカルシャイン（全体）は{{hit D1 mir_gleam_specs_d pct}}（{{hit D1 mir_gleam_specs_d surv}}）。非メガネのりゅうせいぐんは{{hit D1 mir_draco full}}、ハバンのみなら{{hit D1 mir_draco haban full}}。味方ならエールの最良の相手。</td></tr>
+        <tr><td class="num">1</td><th class="rowh">ミライドン</th><td><span class="v v-mid">相方／警戒</span></td><td>イナズマドライブ半減、メガネのマジカルシャイン（全体）は{{hit D1 mir_gleam_specs_d pct}}（{{hit D1 mir_gleam_specs_d surv}}）だが、テラスフェアリーなら{{hit D1 mir_gleam_tf_d ko}}で、テラスはがねで受ける。非メガネのりゅうせいぐんは{{hit D1 mir_draco full}}、ハバンのみなら{{hit D1 mir_draco haban full}}。味方ならエールの最良の相手。</td></tr>
         <tr><td class="num">2</td><th class="rowh">ガオガエン</th><td><span class="v v-mid">競合／併用</span></td><td>いかく役同士。ねこだましはおんみつマントで無効にできる。併用すると二重いかくサイクルになる（3.3）。</td></tr>
         <tr><td class="num">3</td><th class="rowh">黒バドレックス</th><td><span class="v v-good">有利</span></td><td>メガネのアストラルビット（全体）は{{hit D1 cs_barrage_specs_d pct}}（{{hit D1 cs_barrage_specs_d surv}}）。スキン型（D-3）のかみくだくは{{dmg D3 crunch calyrexs_cs ko}}。</td></tr>
         <tr><td class="num">4</td><th class="rowh">連撃ウーラオス</th><td><span class="v v-good">有利</span></td><td>すいりゅうれんだ半減。ハチマキインファイトはいかく込みで{{hit D1 ursr_cc_band pct}}（{{hit D1 ursr_cc_band surv}}）。急所技にいかくが効かない点は注意。</td></tr>
-        <tr><td class="num">5</td><th class="rowh">白バドレックス</th><td><span class="v v-bad">不利</span></td><td>ブリザードランス（全体）が最大の脅威。いかく込みで{{hit D1 ci_lance_d full}}。トリル下ではロンドの素早さ上昇が逆効果。</td></tr>
+        <tr><td class="num">5</td><th class="rowh">白バドレックス</th><td><span class="v v-bad">不利</span></td><td>ブリザードランス（全体）が最大の脅威。いかく込みで{{hit D1 ci_lance_d full}}。クリアチャームならいかくが効かず{{hit D1 ci_lance_d nointim ko}}で、テラスはがねなら{{hit D1 ci_lance_d nointim tera=Steel pct}}。トリル下ではロンドの素早さ上昇が逆効果。</td></tr>
         <tr><td class="num">6</td><th class="rowh">ザマゼンタ(王)</th><td><span class="v v-bad">不利</span></td><td>ボディプレスにいかくが効かない（{{hit D1 zama_bp_d pct}}）。こちらの技はすべて半減以下。</td></tr>
         <tr><td class="num">7</td><th class="rowh">エルフーン</th><td><span class="v v-mid">五分</span></td><td>いたずらごころのちょうはつ・アンコールでいかく版ロンドが止まる。スキン型（D-3）のロンドは{{dmg D3 rondo whims_h ko}}、てだすけ込みで{{dmg D3 rondo whims_h hh ko}}。</td></tr>
         <tr><td class="num">8</td><th class="rowh">ゴリランダー</th><td><span class="v v-good">有利</span></td><td>草技を半減し、いかくで物理を削ぐ。ねこだましはマントで無効。</td></tr>
@@ -661,7 +661,7 @@
   <h3 class="sub"><span class="n">3.2</span>役割</h3>
   <div class="cols-3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
     <div class="panel stack" style="gap:6px"><h4 style="margin:0">いかくサイクル</h4><p class="small">いかくを入れ、次のターンにロンドで先制交代し、後続の素早さを上げる。物理禁止級（白バド・コライドン・ウーラオス）の圧力を毎回削ぐ。</p></div>
-    <div class="panel stack" style="gap:6px"><h4 style="margin:0">竜の加護</h4><p class="small">ドラゴンエールで竜タイプの味方の急所ランクを+2。ピントレンズかきょううんで確定急所になり、いかく・壁・能力低下を無視して殴れる。</p></div>
+    <div class="panel stack" style="gap:6px"><h4 style="margin:0">竜の加護</h4><p class="small">ドラゴンエールで竜タイプの味方の急所ランクを+2。ピントレンズかきょううんで確定急所になり、いかく・壁・能力低下を無視して殴れる。エールは優先度0なので、1ターン目は相方がまもる間に入れ、急所の攻撃は2ターン目から。</p></div>
     <div class="panel stack" style="gap:6px"><h4 style="margin:0">妖・氷の先制処理</h4><p class="small">スキン型はロンドでハバタクカミ、パオジアン、エルフーン、オーロンゲを先に削る。このゆびとまれ・いかりのこなも優先度+2だが、同じ優先度の中は素早さ順なので、ドラフィアより遅いモロバレルなどの誘導には吸われない。サイコフィールドの下では接地した相手への攻撃が失敗し、ブイズへの上昇も起きない（しっぽアーマーも同じ）。</p></div>
     <div class="panel stack" style="gap:6px"><h4 style="margin:0">ブイズの強化</h4><p class="small">隣のイーブイ系をA・C・S+2にする。スキン版は攻撃しながら毎ターン、いかく版は退く前に1回、防がれにくい形で渡す。相方の本命はニンフィア（§3.4 D-4、§6 実験記録③）。</p></div>
   </div>
@@ -705,7 +705,7 @@
           <div class="mv"><span>まもる</span><small>守</small></div>
         </div>
         <ul class="points">
-          <li>特殊の全体技とハバタクカミのムーンフォースを耐え、物理はいかく込みで受ける配分（§4.5）。クリアチャームの白バドレックスのブリザードランス（{{hit D1 ci_lance_d nointim ko}}）と、テラスフェアリーのメガネミライドンのマジカルシャイン（{{hit D1 mir_gleam_tf_d ko}}）は耐えられないので、テラスはがねで受ける。</li>
+          <li>特殊の全体技とハバタクカミのムーンフォースを耐え、物理はいかく込みで受ける配分（§4.6）。クリアチャームの白バドレックスのブリザードランス（{{hit D1 ci_lance_d nointim ko}}）と、テラスフェアリーのメガネミライドンのマジカルシャイン（{{hit D1 mir_gleam_tf_d ko}}）は耐えられないので、テラスはがねで受ける。</li>
           <li>おんみつマントでねこだましの怯みとこごえるかぜの素早さ低下を防げる。</li>
           <li>こだわりスカーフならS{{spe draffia careful 0 x1.5}}で、最速のエルフーン（{{spe whimsicott timid 252}}）・トルネロス（{{spe tornadus timid 252}}）より速い。同じ優先度+1のいたずらごころのちょうはつより先に、ロンドで退ける。ロンドで交代するのでこだわりの縛りも残らないが、ねこだましには弱い。</li>
           <li>倒れた味方の代わりに出れば、そのターンは攻撃を受けずにいかくが入り、次のターンはロンドで先に退ける。HPが残りわずかでも、いかくを何度も入れ直せる（ねこだまし、優先度+2の技、ドラフィアより速い相手の優先度+1の技は先に当たる）。</li>
@@ -786,7 +786,7 @@
           <li>まもる・サイコフィールドを避けたいときは、D-1（いかく版）で組む。変化技なので、まもる・サイコフィールド・しっぽアーマーに防がれず、退く前に隣のイーブイ系へ+2を渡せる。後から出るイーブイ系もA+1・C+1・S+2で着地する。</li>
           <li>ニンフィアがまもるを使っていても上昇は届く。1ターン目にニンフィアはまもる、ドラフィアはロンドとすれば、ニンフィアは無傷のまま+2になる。</li>
           <li>ロンドで隣のニンフィアを撃っても上がる。じゃくてんほけんを持たせれば、ほけんと合わせてA・C+4・S+2になる。ただしこの型のロンドはH252 C252のニンフィアに{{dmg D4 rondo sylveon_hc full}}なので、こうげきを下げた補助専用のドラフィア（こうげきの個体値0など）と組むか、ニンフィアの防御に振る。上がったニンフィアは、単体技のドレインキッスならワイドガードに止められず、削れたHPも回復できる。</li>
-          <li>グレイシアでも同じことができる。こおりタイプなのでロンドは抜群で入り、ほけんが発動する。防御{{base glaceon def}}で、この型のままでもH252 C252のグレイシアには{{dmg D4 rondo glaceon_hc full}}。雪の下では防御が1.5倍になる。</li>
+          <li>グレイシアでも同じことができる。こおりタイプなのでロンドは抜群で入り、ほけんが発動する。防御{{base glaceon def}}で、この型のままでもH252 C252のグレイシアには{{dmg D4 rondo glaceon_hc full}}。ゆきの下では防御が1.5倍になり、{{dmg D4 rondo glaceon_hc snow pct}}まで下がる。</li>
           <li>相手のものまねハーブには、ほけんの分も含めたA・C+4・S+2をまとめて写される。</li>
         </ul>
       </div>
@@ -828,7 +828,7 @@
   </div>
   <!--@TRAINING-->
 
-  <h3 class="sub"><span class="n">4.7</span>持ち物の比較</h3>
+  <h3 class="sub"><span class="n">4.9</span>持ち物の比較</h3>
   <div class="scroll">
     <table class="tbl">
       <thead><tr><th>持ち物</th><th>向く型</th><th>評価</th></tr></thead>
@@ -838,6 +838,7 @@
         <tr><th class="rowh">いのちのたま</th><td>S-3・D-3・D-4</td><td>技を選べる火力。すてみの反動と重なり消耗が速い。</td></tr>
         <tr><th class="rowh">クリアチャーム</th><td>D-3</td><td>ダブルのいかく被り対策。シングルでもランドロス相手に有効。</td></tr>
         <tr><th class="rowh">ラムのみ</th><td>S-3</td><td>あくび・でんじは・せいなるほのおのやけどを1回解除。</td></tr>
+        <tr><th class="rowh">きあいのタスキ</th><td>S-5</td><td>満タンから1発を耐える。先に動いてすてみの反動を受けると働かないため、反動のないのしかかりと組む。連続技とステルスロックで潰れる。</td></tr>
         <tr><th class="rowh">オボンのみ</th><td>D-1</td><td>汎用。2回目のいかく交代まで場持ちを伸ばす。</td></tr>
         <tr><th class="rowh">おんみつマント</th><td>D-1・D-4</td><td>ねこだまし、こごえるかぜ、こがらしあらしの追加効果を防ぐ。D-4では、ねこだましでロンド（とブイズへの上昇）を止められないための第一候補。</td></tr>
         <tr><th class="rowh">ハバンのみ</th><td>D-1</td><td>抜群の竜技を半減。D-1なら、非メガネのミライドンのりゅうせいぐんは{{hit D1 mir_draco haban pct}}（{{hit D1 mir_draco haban surv}}）、タケルライコのりゅうせいぐんは{{hit D1 bolt_draco_d haban pct}}（{{hit D1 bolt_draco_d haban surv}}）。</td></tr>
@@ -848,7 +849,7 @@
     </table>
   </div>
 
-  <h3 class="sub"><span class="n">4.8</span>すばやさの目安</h3>
+  <h3 class="sub"><span class="n">4.10</span>すばやさの目安</h3>
   <!--@SPEEDTBL-->
 </section>
 
@@ -970,7 +971,8 @@
           <div class="ctrl-grid">
             <div class="field"><label for="ca-ab">特性</label><select id="ca-ab"><option value="skin">ドラゴンスキン</option><option value="intim">いかく</option></select></div>
             <div class="field span2"><label for="ca-move">技</label><select id="ca-move"></select></div>
-            <div class="field"><label for="ca-nat">性格</label><select id="ca-nat"><option value="jolly" selected>ようき（A無補正）</option><option value="adamant">いじっぱり（A↑）</option><option value="careful">しんちょう（A無補正）</option><option value="impish">わんぱく（A無補正）</option></select></div>
+            <div class="field"><label for="ca-nat">性格</label><select id="ca-nat"><option value="jolly" selected>ようき（A無補正）</option><option value="adamant">いじっぱり（A↑）</option><option value="careful">しんちょう（A無補正）</option><option value="impish">わんぱく（A無補正）</option><option value="calm">おだやか（A↓）</option><option value="bold">ずぶとい（A↓）</option></select></div>
+            <div class="field"><label for="ca-iv">A 個体値</label><select id="ca-iv"><option value="31" selected>31</option><option value="0">0</option></select></div>
             <div class="field"><label for="ca-ev">A 努力値 <span class="mono" id="ca-evv">252</span></label><input id="ca-ev" type="range" min="0" max="252" step="4" value="252"></div>
             <div class="field"><label for="ca-item">持ち物</label><select id="ca-item"><option value="band" selected>こだわりハチマキ</option><option value="lo">いのちのたま</option><option value="belt">たつじんのおび</option><option value="">なし・その他</option></select></div>
             <div class="field"><label for="ca-tera">テラスタル</label><select id="ca-tera"><option value="">なし</option><option value="Dragon">ドラゴン</option><option value="Normal">ノーマル</option><option value="Steel">はがね</option><option value="Fairy">フェアリー</option><option value="Stellar">ステラ（初回）</option></select></div>
@@ -987,6 +989,8 @@
             <label class="check" for="ca-dbl"><input id="ca-dbl" type="checkbox">ダブル（全体技補正）</label>
             <label class="check" for="ca-ref"><input id="ca-ref" type="checkbox">相手側リフレクター</label>
             <label class="check" for="ca-ruin"><input id="ca-ruin" type="checkbox">わざわいのつるぎ</label>
+            <label class="check" for="ca-snow"><input id="ca-snow" type="checkbox">ゆき（こおりタイプの防御×1.5）</label>
+            <label class="check" for="ca-nofinal"><input id="ca-nofinal" type="checkbox">相手の満タン特性なし（2発目以降）</label>
           </div>
         </div>
         <div class="mode-pane" data-pane="def" hidden>
@@ -1017,7 +1021,7 @@
         <div class="rolls" id="o-rolls"></div>
       </div>
     </div>
-    <p class="cap" style="margin-top:12px"><b>注</b>　相手の配分は表示の通り。ハバタクカミ等の「ブースト」「タスキ」は計算に含めない。ザマゼンタ(王)は防御+1、カイリューとルナアーラは満タン時の半減特性込み。</p>
+    <p class="cap" style="margin-top:12px"><b>注</b>　相手の配分は表示の通り。ハバタクカミ等の「ブースト」「タスキ」は計算に含めない。ザマゼンタ(王)は防御+1、カイリューとルナアーラは満タン時の半減特性込み（「相手の満タン特性なし」で2発目以降を計算できる）。</p>
   </div>
 
   <h3 class="sub"><span class="n">6.2</span>実験記録① とっておき</h3>
