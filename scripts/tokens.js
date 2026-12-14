@@ -101,6 +101,7 @@ function hit(args) {
     else if (a === 'haban') d.haban = true;
     else if (a === 'av') d.av = true;
     else if (a.startsWith('tera=')) d.tera = a.slice(5) || null;
+    else if (a === 'syl') { d.st = C.PARTNER.st; d.tera = 'Fairy'; d.intim = false; }  // 受けるのは隣のニンフィア（控えめ H4 C252 S252）
     else fail('hit の指定 ' + a);
   }
   return fmt(C.vsDrf(p, d), f);
@@ -181,6 +182,29 @@ function kolist(args) {
   const names = (n) => n.length === 2 ? n.join('と') : n.join('、');
   return groups.map(g => `${names(g.n)}は${g.k}`).join('、');
 }
+/* ダブルの並び（ドラフィア＋ニンフィア）で1ターン目に倒せるか。
+   {{pair D1 相手 [intim] [norondo] [dk] [screen] [stage=N] [書式]}}
+   ロンド（型の配分）→ ステップエールで+2のニンフィアのハイパーボイス（全体・フェアリースキン）。dk はワイドガードを見てドレインキッス。
+   norondo はロンドが相手に届かない（サイコフィールド・テイルアーマー）。書式：p（既定。確定／乱数 x%／倒せない）、hv（ハイパーボイスの割合）、sum（合計の割合） */
+function pair(args) {
+  const [id, tk, ...rest] = args;
+  const s = setOf(id), t0 = C.target(tk);
+  if (!t0) fail('相手 ' + tk + ' がない（TARGETS）');
+  const o = {stage: 2}; let f = 'p';
+  for (const a of rest) {
+    if (['p', 'hv', 'sum'].includes(a)) f = a;
+    else if (['intim', 'norondo', 'dk', 'screen'].includes(a)) o[a] = true;
+    else if (a.startsWith('stage=')) o.stage = +a.slice(6);
+    else fail('pair の指定 ' + a);
+  }
+  const r = C.pair({st: setStats(id), skin: s.skin, item: s.item || ''}, t0, o);
+  const pc = (x) => x / r.hp * 100;
+  if (f === 'hv') return range(r.hv);
+  if (f === 'sum') return `${Math.floor(pc(r.sumMin))}〜${Math.ceil(pc(r.sumMax))}%`;
+  if (r.p >= 0.9999) return '確定';
+  if (r.p <= 0) return '倒せない';
+  return `乱数 ${pctStr(r.p)}`;
+}
 function tally(args, html) {
   const id = args[0];
   const i = html.indexOf(`id="${id}"`); if (i < 0) fail('表 ' + id + ' がない');
@@ -215,6 +239,7 @@ function evalToken(src, html) {
     case 'grade': return CFG.grade[args[0]] || fail('grade ' + args[0]);
     case 'rank': { const r = (CFG.rank[args[0]] || {})[args[1]]; if (!r) fail('rank ' + args.join(' ')); return `${r[0]}〜${r[1]}位`; }
     case 'tally': return tally(args, html);
+    case 'pair': return pair(args);
   }
   fail('未知の種類 ' + kind);
 }

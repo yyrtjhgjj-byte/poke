@@ -48,6 +48,7 @@
     irontreads:{jp:'テツノワダチ', b:[90,112,120,72,70,106], t:['Ground','Steel']},
     clodsire:  {jp:'ドオー', b:[130,75,60,45,100,20], t:['Poison','Ground']},
     sylveon:   {jp:'ニンフィア', b:[95,65,65,110,130,60], t:['Fairy']},
+    terapagos: {jp:'テラパゴス', b:[95,95,110,105,110,85], t:['Normal']},
     glaceon:   {jp:'グレイシア', b:[65,60,110,130,95,65], t:['Ice']},
     archaludon:{jp:'ブリジュラス', b:[90,105,130,125,65,85], t:['Steel','Dragon']},
     palkiao:   {jp:'オリジンパルキア', b:[90,100,100,150,120,120], t:['Water','Dragon']},
@@ -60,7 +61,7 @@
 
   // Draffia move list (user-specified learnset)
   const DM = {
-    rondo:       {jp:'ドラゴニックロンド', bp:75, type:'Dragon', rondo:true, pri:2, priIntim:1, dance:true, contact:false, note:'専用・踊り技・非接触・優先度+2（いかく版は+1の変化技）'},
+    rondo:       {jp:'ドラゴニックロンド', bp:80, type:'Dragon', rondo:true, pri:2, dance:true, contact:false, note:'専用・踊り技・非接触・優先度+2'},
     doubleedge:  {jp:'すてみタックル', bp:120, type:'Normal', skin:true, recoil:'1/3'},
     bodyslam:    {jp:'のしかかり', bp:85, type:'Normal', skin:true, note:'まひ30%'},
     facade:      {jp:'からげんき', bp:70, type:'Normal', skin:true, facade:true},

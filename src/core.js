@@ -24,7 +24,6 @@
   //     target:{sp, st, tera, defStage, final[], ruin, snow, reflect('single'|'double'|null)}}
   function drfAtk(o) {
     const mv = DM[o.move];
-    if (mv.rondo && !o.skin) return null;
     let type = mv.type, bp = mv.bp; const bpMods = [];
     if (o.hh) bpMods.push(6144);
     const skinned = !!(mv.skin && o.skin && type === 'Normal');
@@ -149,7 +148,17 @@
     ['lugia_hb','lugia','bold',{hp:252,def:252},'ルギア（HB特化・マルチスケイル）',{final:[2048]}],
     ['scizor_ha','scizor','adamant',{hp:252,atk:252},'ハッサム（H252 A252）'],
     ['eternatus_hc','eternatus','modest',{hp:252,spa:252},'ムゲンダイナ（H252 C252）'],
-    ['ironbundle_cs','ironbundle','timid',{hp:4,spa:252,spe:252},'テツノツツミ（H4 CS）']
+    ['ironbundle_cs','ironbundle','timid',{hp:4,spa:252,spe:252},'テツノツツミ（H4 CS）'],
+    // v8 ダブル関係表（§3.1）用
+    ['dragonite_hn','dragonite','adamant',{hp:252,atk:252,def:4},'カイリュー（H252・せいしんりょく）'],
+    ['ursaluna_ha','ursaluna','brave',{hp:252,atk:252},'ガチグマ（H252 A252）'],
+    ['landoi_cs','landoi','modest',{hp:4,spa:252,spe:252},'化身ランドロス（H4 CS）'],
+    ['smeargle_s','smeargle','jolly',{hp:4,spe:252},'ドーブル（H4 S252）'],
+    ['volcarona_hb','volcarona','bold',{hp:252,def:252},'ウルガモス（HB特化）'],
+    ['volcarona_cs','volcarona','timid',{hp:4,spa:252,spe:252},'ウルガモス（H4 CS）'],
+    ['urshifus_as','urshifus','adamant',{hp:4,atk:252,spe:252},'一撃ウーラオス（H4 AS）'],
+    ['groudon_ha','groudon','adamant',{hp:252,atk:252},'グラードン（H252 A252）'],
+    ['terapagos_hc','terapagos','modest',{hp:252,spa:252},'テラパゴス（H252 C252・テラスシェル）',{final:[2048]}]
   ].map(([key, sp, nat, ev, label, extra]) => Object.assign({key, sp, nat, ev, label, st: stats(sp, nat, ev)}, extra || {}));
 
   const ATTACKS = [
@@ -191,6 +200,7 @@
     ['fm_gleam_d','D','ハバタクカミ｜臆病 C252｜マジカルシャイン（全体）','fluttermane','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Fairy',stab:6144,spread:true}],
     ['fm_icywind_d','D','ハバタクカミ｜臆病 C252｜こごえるかぜ（全体）','fluttermane','timid',{spa:252,spe:252},{cat:'spec',bp:55,type:'Ice',spread:true}],
     ['cs_barrage_specs_d','D','黒バドレックス｜臆病 C252・こだわりメガネ｜アストラルビット（全体）','calyrexs','timid',{spa:252,spe:252},{cat:'spec',bp:120,type:'Ghost',stab:6144,spread:true,atkMods:[6144]}],
+    ['cs_barrage_sash_d','D','黒バドレックス｜臆病 C252・きあいのタスキ｜アストラルビット（全体）','calyrexs','timid',{spa:252,spe:252},{cat:'spec',bp:120,type:'Ghost',stab:6144,spread:true}],
     ['cs_barrage_lo_d','D','黒バドレックス｜臆病 C252・いのちのたま｜アストラルビット（全体）','calyrexs','timid',{spa:252,spe:252},{cat:'spec',bp:120,type:'Ghost',stab:6144,spread:true,finalMods:[5324]}],
     ['ci_lance_d','D','白バドレックス｜勇敢 H252 A252｜ブリザードランス（全体）','calyrexi','brave',{hp:252,atk:252},{cat:'phys',bp:120,type:'Ice',stab:6144,spread:true}],
     ['zama_bp_d','D','ザマゼンタ(王)｜わんぱく H252 B252・B+1｜ボディプレス','zamazentac','impish',{hp:252,def:252},{cat:'phys',bp:80,type:'Fighting',stab:6144,bodyPress:true,atkStage:1}],
@@ -218,13 +228,51 @@
     ['ghold_mir_hb','S','サーフゴー｜図太い H252 B252｜ゴールドラッシュ','gholdengo','bold',{hp:252,def:252},{cat:'spec',bp:120,type:'Steel',stab:6144}],
     ['ghold_mir_specs','S','サーフゴー｜控えめ H252 C252・こだわりメガネ｜ゴールドラッシュ','gholdengo','modest',{hp:252,spa:252},{cat:'spec',bp:120,type:'Steel',stab:6144,atkMods:[6144]}],
     ['oger_cudgel_rock','S','オーガポン（いしずえ）｜意地 A252・いしずえのめん｜ツタこんぼう（岩）','ogerpon','adamant',{atk:252,spe:252},{cat:'phys',bp:100,type:'Rock',stab:6144,bpMods:[4915]}],
+    ['ditto_rondo','S','メタモン（S-1を写した姿）｜陽気 A252（写した値）・こだわりスカーフ｜ドラゴニックロンド','draffia','jolly',{hp:4,atk:252,spe:252},{cat:'phys',bp:DM.rondo.bp,type:'Dragon',stab:6144}],
     ['oger_playrough','S','オーガポン（いしずえ）｜意地 A252・いしずえのめん｜じゃれつく','ogerpon','adamant',{atk:252,spe:252},{cat:'phys',bp:90,type:'Fairy',bpMods:[4915]}],
     ['urss_wb_band_d','D','一撃ウーラオス｜意地 A252・こだわりハチマキ｜あんこくきょうだ（急所）','urshifus','adamant',{atk:252,spe:252},{cat:'phys',bp:75,type:'Dark',stab:6144,atkMods:[6144],crit:true}],
     ['groudon_pb_d','D','グラードン｜意地 H252 A252｜だんがいのつるぎ（全体）','groudon','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Ground',stab:6144,spread:true}],
+    // v8 ダブル関係表（§3.1）用。ニンフィア（{{hit … syl}}）への値にも使う
+    ['incin_flare_d','D','ガオガエン｜意地 H252 A252｜フレアドライブ','incineroar','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Fire',stab:6144}],
+    ['whims_moon_d','D','エルフーン｜臆病 H252 S252｜ムーンフォース','whimsicott','timid',{hp:252,spe:252},{cat:'spec',bp:95,type:'Fairy',stab:6144}],
+    ['rilla_wh_d','D','ゴリランダー｜意地 H252 A252・グラスフィールド｜ウッドハンマー','rillaboom','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Grass',stab:6144,bpMods:[5325]}],
+    ['fm_shadow_d','D','ハバタクカミ｜臆病 C252｜シャドーボール','fluttermane','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Ghost',stab:6144}],
+    ['kor_flare_d','D','コライドン｜意地 A252・晴れ｜フレアドライブ（テラスなし）','koraidon','adamant',{atk:252,spe:252},{cat:'phys',bp:120,type:'Fire',stab:4096,atkMods:[5461],weather:6144}],
+    ['landoi_ep_d','D','化身ランドロス｜控えめ C252・ちからずく・いのちのたま｜だいちのちから','landoi','modest',{spa:252,spe:252},{cat:'spec',bp:90,type:'Ground',stab:6144,bpMods:[5325],finalMods:[5324]}],
+    ['landoi_sb_d','D','化身ランドロス｜控えめ C252・ちからずく・いのちのたま｜ヘドロばくだん','landoi','modest',{spa:252,spe:252},{cat:'spec',bp:90,type:'Poison',stab:4096,bpMods:[5325],finalMods:[5324]}],
+    ['chiyu_oh_d','D','イーユイ｜臆病 C252｜オーバーヒート','chiyu','timid',{spa:252,spe:252},{cat:'spec',bp:130,type:'Fire',stab:6144,beads:true}],
+    ['urss_pj_d','D','一撃ウーラオス｜意地 A252・こだわりハチマキ｜どくづき','urshifus','adamant',{atk:252,spe:252},{cat:'phys',bp:80,type:'Poison',atkMods:[6144]}],
+    ['groudon_hs_d','D','グラードン｜意地 H252 A252・晴れ｜ヒートスタンプ（テラスなし）','groudon','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Fire',weather:6144}],
+    ['zama_hslam_d','D','ザマゼンタ(王)｜わんぱく H252 B252｜ヘビーボンバー','zamazentac','impish',{hp:252,def:252},{cat:'phys',bp:120,type:'Steel',stab:6144}],
+    ['oger_cudgel_d','D','オーガポン（かまど・いど）｜意地 A252｜ツタこんぼう（炎・水）','ogerpon','adamant',{atk:252,spe:252},{cat:'phys',bp:100,type:'Fire',stab:6144,bpMods:[4915]}],
+    ['terap_cluster_d','D','テラパゴス｜控えめ H252 C252｜テラクラスター（テラスタル前はノーマル）','terapagos','modest',{hp:252,spa:252},{cat:'spec',bp:120,type:'Normal',stab:6144}],
+    ['grimm_spirit_d','D','オーロンゲ｜慎重 H252 D252｜ソウルクラッシュ','grimmsnarl','careful',{hp:252,spd:252},{cat:'phys',bp:75,type:'Fairy',stab:6144}],
+    ['hands_dp_d','D','テツノカイナ｜意地 H252 A252｜ドレインパンチ','ironhands','adamant',{hp:252,atk:252},{cat:'phys',bp:75,type:'Fighting',stab:6144}],
+    ['hands_wc_d','D','テツノカイナ｜意地 H252 A252｜ワイルドボルト','ironhands','adamant',{hp:252,atk:252},{cat:'phys',bp:90,type:'Electric',stab:6144}],
+    ['volc_fd_d','D','ウルガモス｜臆病 C252｜ほのおのまい','volcarona','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Fire',stab:6144}],
     ['gambit_kowtow_def_d','D','ドドゲザン｜意地 H252 A252・まけんき（いかくでA+2）｜ドゲザン','kingambit','adamant',{hp:252,atk:252},{cat:'phys',bp:85,type:'Dark',stab:6144,atkStage:2}]
   ].map(([key, group, label, sp, nat, ev, mv]) => Object.assign({key, group, label, sp, nat, ev, st: stats(sp, nat, ev)}, mv));
 
-  const api = {E, SP, DM, NAT, stats, drfAtk, vsDrf, TARGETS, ATTACKS,
+  // ダブル関係表（§3.1）の並び：D-1 の隣のニンフィア（控えめ H4 C252 S252、持ち物なし）
+  const PARTNER = {sp: 'sylveon', nat: 'modest', ev: {hp: 4, spa: 252, spe: 252}};
+  PARTNER.st = stats(PARTNER.sp, PARTNER.nat, PARTNER.ev);
+  function vsPartner(p) { return vsDrf(p, {st: PARTNER.st, tera: 'Fairy'}); }
+  // ロンド（型 id）と、ステップエールで+2になったニンフィアのハイパーボイス（全体）・ドレインキッス。o: {intim, norondo, dk, screen}
+  function pair(id, tgt, o) {
+    o = o || {};
+    const fin = tgt.final || [];
+    const r1 = o.norondo ? null : drfAtk(Object.assign({move: 'rondo', target: {sp: tgt.sp, st: tgt.st, final: fin, defStage: tgt.defStage || 0}}, id, {atkStage: o.intim ? -1 : 0}));
+    const fm = (r1 ? [] : fin).slice(); if (o.screen) fm.push(2732);
+    const t = SP[tgt.sp].t;
+    const hv = o.dk ? E.rolls({bp: 50, atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, stab: 6144, eff: E.eff('Fairy', t), finalMods: fm})
+      : E.rolls({bp: 90, bpMods: [4915], atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, stab: 6144, eff: E.eff('Fairy', t), spread: true, finalMods: fm});
+    const a = r1 ? r1.rolls : [0];
+    let n = 0; for (const x of a) for (const y of hv) if (x + y >= tgt.st.hp) n++;
+    const s2 = E.summarize(hv, tgt.st.hp);
+    return {rondo: r1, hv: s2, p: n / (a.length * hv.length), sumMin: (r1 ? r1.min : 0) + s2.min, sumMax: (r1 ? r1.max : 0) + s2.max, hp: tgt.st.hp};
+  }
+
+  const api = {E, SP, DM, NAT, stats, drfAtk, vsDrf, TARGETS, ATTACKS, PARTNER, vsPartner, pair,
     target: (k) => TARGETS.find(t => t.key === k), attack: (k) => ATTACKS.find(a => a.key === k)};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RondoCore = api;

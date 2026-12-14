@@ -11,7 +11,7 @@ const sp = C.SP.draffia;
 /* 型は src/sets.js から取る（本文・生成表と同じ定義） */
 const {SETS} = require('../src/sets.js');
 const OFF = ['S1', 'S1A', 'AS', 'S3'];   // 与ダメージを並べる型
-const DEF = ['S1', 'S4', 'D1'];          // 被ダメージを並べる型
+const DEF = ['S1', 'D2'];                // 被ダメージを並べる型（S-1 は D-1・D-3 と同じ配分）
 const LETTER = {hp: 'H', atk: 'A', def: 'B', spa: 'C', spd: 'D', spe: 'S'};
 const evStr = (ev) => ['hp', 'atk', 'def', 'spa', 'spd', 'spe'].filter(k => ev[k]).map(k => LETTER[k] + ev[k]).join(' ');
 const atkOf = (id) => { const s = SETS[id]; return {skin: s.skin, item: s.item || '', tera: s.tera || null, atkStage: s.atkStage || 0}; };
