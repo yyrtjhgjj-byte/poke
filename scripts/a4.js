@@ -50,9 +50,9 @@ const exp5 = `S-5（タスキ）なら${tally5}。S-1よりよくなるのは${u
 let eev = '';
 for (const r of EEV.rows()) {
   const h = r.hits[0];
-  eev += `<tr><th>${r.jp}</th><td class="n">${r.spe0}→${r.spe2}</td><td>${r.mv}<span class="to">→ ${h.label}</span></td><td class="n">${EEV.rg(h.res)}</td><td>${r.short}</td></tr>`;
+  eev += `<tr><th>${r.jp}</th><td class="n">${r.spe0}→${r.speUp}</td><td>${r.mv}<span class="to">→ ${h.label}</span></td><td class="n">${EEV.rg(h.res)}</td><td>${r.short}</td></tr>`;
 }
-const P4 = EEV.plus4();
+const P4 = EEV.wp();
 
 /* 習得技の評価（Web版 §1.6 の表）をそのまま使う */
 const mvStart = body.indexOf('1.6</span>習得技の評価');

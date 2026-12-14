@@ -60,7 +60,7 @@
   }
 
   // ---------- opponent attacking Draffia ----------
-  // p: attack preset with st (seBoost: 抜群時の威力修正あり); drf: {st, tera, intim, haban, av, screen('single'|'double'|null)}
+  // p: attack preset with st (seBoost: 抜群時の威力修正あり); drf: {st, tera, intim, haban, av, screen('single'|'double'|null), defStage（受ける側のぼうぎょ・とくぼうのランク）}
   function vsDrf(p, drf) {
     const defTypes = drf.tera ? [drf.tera] : SP.draffia.t;
     const ef = E.eff(p.type, defTypes);
@@ -81,7 +81,7 @@
     if (p.seBoost && ef > 1) bpMods.push(5461);
     const r = E.rolls({
       bp: p.bp, bpMods, atk: atkStat, atkStage, atkMods: p.atkMods || [],
-      def: phys ? drf.st.def : drf.st.spd, defStage: 0, defMods,
+      def: phys ? drf.st.def : drf.st.spd, defStage: drf.defStage || 0, defMods,
       stab, eff: ef, spread: !!p.spread, weatherMod: p.weather || 4096, crit: !!p.crit, finalMods
     });
     return Object.assign(E.summarize(r, drf.st.hp, p.hits || 1), {eff: ef});
@@ -264,7 +264,7 @@
   const PARTNER = {sp: 'sylveon', nat: 'modest', ev: {hp: 4, spa: 252, spe: 252}};
   PARTNER.st = stats(PARTNER.sp, PARTNER.nat, PARTNER.ev);
   function vsPartner(p) { return vsDrf(p, {st: PARTNER.st, tera: 'Fairy'}); }
-  // ロンド（型 id）と、ステップエールで+2になったニンフィアのハイパーボイス（全体）・ドレインキッス。o: {intim, norondo, dk, screen, av, stage}
+  // ロンド（型 id）と、ステップエールで+1になったニンフィアのハイパーボイス（全体）・ドレインキッス。o: {intim, norondo, dk, screen, av, stage}（stage の既定は+1。v9 の全能力+1）
   function pair(id, tgt, o) {
     o = o || {};
     const fin = tgt.final || [];
@@ -272,8 +272,9 @@
     const fm = (r1 ? [] : fin).slice(); if (o.screen) fm.push(2732);
     const t = tgt.types || SP[tgt.sp].t;
     const dm = (o.av || tgt.av) ? [6144] : [];  // とつげきチョッキ：とくぼう×1.5
-    const hv = o.dk ? E.rolls({bp: 50, atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, defMods: dm, stab: 6144, eff: E.eff('Fairy', t), finalMods: fm})
-      : E.rolls({bp: 90, bpMods: [4915], atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, defMods: dm, stab: 6144, eff: E.eff('Fairy', t), spread: true, finalMods: fm});
+    const stg = o.stage === undefined ? 1 : o.stage;
+    const hv = o.dk ? E.rolls({bp: 50, atk: PARTNER.st.spa, atkStage: stg, def: tgt.st.spd, defMods: dm, stab: 6144, eff: E.eff('Fairy', t), finalMods: fm})
+      : E.rolls({bp: 90, bpMods: [4915], atk: PARTNER.st.spa, atkStage: stg, def: tgt.st.spd, defMods: dm, stab: 6144, eff: E.eff('Fairy', t), spread: true, finalMods: fm});
     const a = r1 ? r1.rolls : [0];
     let n = 0; for (const x of a) for (const y of hv) if (x + y >= tgt.st.hp) n++;
     const s2 = E.summarize(hv, tgt.st.hp);

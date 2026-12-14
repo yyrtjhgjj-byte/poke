@@ -240,30 +240,33 @@ function cheer() {
 
 /* ---------- §3.5 輪舞の相棒比較（イーブイ系。定義と計算は scripts/eevees.js、A4資料と共通） ---------- */
 const EEV = require('./eevees.js');
-const EEV_BASE = EEV.BASE, STORED = EEV.STORED;
+const EEV_BASE = EEV.BASE, STORED = EEV.STORED, UP = EEV.UP, UP_N = EEV.UP_N, WP_UP = EEV.WP_UP;
 function eevees() {
-  const spe = {};
-  let h = '<div class="scroll"><table class="tbl" id="tbl-eevees"><thead><tr><th>ポケモン</th><th class="num">素早さ<br><span class="muted">±0 → +2</span></th><th>+2の主力技</th><th>相手</th><th class="num">ダメージ</th></tr></thead><tbody>';
-  for (const r of EEV.rows()) {
+  const spe = {}, rows = EEV.rows();
+  let h = `<div class="scroll"><table class="tbl" id="tbl-eevees"><thead><tr><th>ポケモン</th><th class="num">素早さ<br><span class="muted">±0 → +${UP}</span></th><th>+${UP}の主力技</th><th>相手</th><th class="num">ダメージ</th></tr></thead><tbody>`;
+  for (const r of rows) {
     const n = r.hits.length;
-    spe[r.sp] = [r.spe0, r.spe2];
+    spe[r.sp] = [r.spe0, r.speUp];
     r.hits.forEach((x, i) => {
       const rs = n > 1 ? ` rowspan="${n}"` : '';
-      h += '<tr>' + (i === 0 ? `<th class="rowh"${rs} style="white-space:normal">${r.jp} <span class="chip t-${r.t}">${JP[r.t]}</span><br><span class="muted xs">${r.ab}・${r.natJp} ${r.evs}</span></th><td class="num"${rs}>${r.spe0} → ${r.spe2}</td><td${rs}>${r.mv}</td>` : '') +
+      h += '<tr>' + (i === 0 ? `<th class="rowh"${rs} style="white-space:normal">${r.jp} <span class="chip t-${r.t}">${JP[r.t]}</span><br><span class="muted xs">${r.ab}・${r.natJp} ${r.evs}</span></th><td class="num"${rs}>${r.spe0} → ${r.speUp}</td><td${rs}>${r.mv}</td>` : '') +
         `<td style="white-space:normal">${esc(x.label)}</td>${cell(x.res)}</tr>`;
     });
   }
-  h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-2</b>　ステップエール1回（A・C・S+2）の後。持ち物なし。全体技はダブルの補正（×0.75）込み。アシストパワーは上昇1段階ごとに威力+20で、A・C・S+2の6段階で' + STORED(6) + '。</p>';
+  h += `</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-2</b>　ステップエール1回（全能力+${UP}）の後。持ち物なし。全体技はダブルの補正（×0.75）込み。アシストパワーは上昇1段階ごとに威力+20で、全能力+${UP}の${UP_N}段階で${STORED(UP_N)}、上昇2回の${UP_N * 2}段階で${STORED(UP_N * 2)}。</p>`;
   const s = (sp) => spe[sp][1];
+  const s2 = (sp) => E.boost(spe[sp][0], UP * 2);
+  // 表の相手への確定数（「確定1発」「乱数1発 93.8%」の形）
+  const ko = (sp, k) => rows.find(x => x.sp === sp).hits.find(x => x.key === k).res.ko.text.replace(/\((.*)\)/, ' $1');
   h += '<ul class="points small" style="margin-top:12px">' +
-    `<li><b>ニンフィア</b>　本命の相方（§3.4 D-1）。+2のすばやさ${s('sylveon')}は最速の黒バドレックス（{{spe calyrexs timid 252}}）を抜き、フェアリースキンのハイパーボイス（全体）で竜・悪・格闘の禁止級にまとめて抜群を取る。単体技のドレインキッスで回復もできる。+2の確定数は§6.2 実験記録①、じゃくてんほけんとの組み合わせは§6.5 実験記録④。</li>` +
-    `<li><b>エーフィ</b>　+2で${s('espeon')}と速く、アシストパワーは上昇1回で威力${STORED(6)}、2回で${STORED(12)}になる。単体技だが、モロバレル（HB特化）も確定1発。特性マジックミラーで、ちょうはつ・アンコール・キノコのほうしを跳ね返す（隣のドラフィアに向いたちょうはつは跳ね返せない）。悪タイプ（ガオガエン・パオジアン・ドドゲザン）にはエスパー技が当たらない。</li>` +
-    `<li><b>グレイシア</b>　全体技を持つブイズの中で最も火力が高く、+2のふぶきは、とつげきチョッキのゴリランダー（H252）も確定1発。竜・草・地面・飛行に抜群で、ミライドン・コライドン・ランドロスにまとめて通る。ゆきの外では命中70%で、鋼・炎・水には半減される。ロンドで撃つとじゃくてんほけんが発動する（§6.5 実験記録④）。</li>` +
-    `<li><b>ブースター</b>　物理の相方。+2のフレアドライブは、ロンドが半減される鋼（ザシアン(王)・サーフゴー）を確定1発にし、ドラフィアと攻撃範囲が重ならない。特性もらいびで炎技を吸収する。反動があり、防御は${EEV_BASE.flareon[2]}と低い。</li>` +
-    `<li><b>シャワーズ</b>　火力は控えめで、だくりゅう（全体）は、とつげきチョッキのガオガエン（HD特化）に確定2発止まり。HP${EEV_BASE.vaporeon[0]}の耐久と、特性ちょすいでカイオーガのしおふきを吸収できる点で場に残る。</li>` +
-    `<li><b>ブラッキー</b>　攻撃役ではなく、上昇を運ぶ役。特性せいしんりょくでいかくとねこだましの怯みを受けず、バークアウトで相手のとくこうを下げ、バトンタッチでA・C・S+2を控えに渡す。+2でもすばやさは${s('umbreon')}と遅いが、タイプ不一致のアシストパワーでモロバレル（HB特化）を確定1発にする。表は火力をそろえて比べるためC252にしたが、実戦では耐久に振る。</li>` +
-    `<li><b>サンダース・リーフィア・イーブイ</b>　サンダースは+2で${s('jolteon')}と最も速いが、ニンフィアの+2（${s('sylveon')}）でも最速の黒バドレックスを抜けるため差が生きにくく、でんき技は竜に半減される。リーフィアのリーフブレードは連撃ウーラオスを確定1発にするが、くさ技も竜・鋼・炎・飛行に半減される。イーブイはてきおうりょくのとっておきが強いが、ほかの技をすべて使うまで撃てない。</li></ul>` +
-    '<p class="prose small" style="margin-top:8px">相方の本命はニンフィアのまま。鋼が重い構築ではブースター、ちょうはつ・キノコのほうしが重い構築ではエーフィ、いかく・ねこだましが重い構築ではブラッキー、ゆきの構築や水への打点がほしい構築ではグレイシアが候補になる。</p>';
+    `<li><b>ニンフィア</b>　本命の相方（§3.4 D-1）。+${UP}のすばやさは${s('sylveon')}で、最速の黒バドレックス（{{spe calyrexs timid 252}}）を抜くには上昇2回（${s2('sylveon')}）が要る。それでも、フェアリースキンのハイパーボイス（全体）は+${UP}でミライドンを${ko('sylveon', 'miraidon_cs')}にし、竜・悪・格闘の禁止級にまとめて抜群を取る。ぼうぎょ・とくぼうも上がり、ミライドンのイナズマドライブを{{hit D1 mir_drift_specs syl dst=1 pct}}で耐える（上昇前は{{hit D1 mir_drift_specs syl ko}}）。単体技のドレインキッスで回復もできる。確定数は§6.2 実験記録①、じゃくてんほけんとの組み合わせは§6.5 実験記録④。</li>` +
+    `<li><b>エーフィ</b>　+${UP}で${s('espeon')}と、1回の上昇で最速の黒バドレックスを抜く3体の1つ。アシストパワーは上昇1回で威力${STORED(UP_N)}、2回で${STORED(UP_N * 2)}になる。単体技で、+${UP}ではミライドン（H4 CS）に${ko('espeon', 'miraidon_cs')}だが、モロバレル（HB特化）は${ko('espeon', 'amoong_hb')}。特性マジックミラーで、ちょうはつ・アンコール・キノコのほうしを跳ね返す（隣のドラフィアに向いたちょうはつは跳ね返せない）。悪タイプ（ガオガエン・パオジアン・ドドゲザン）にはエスパー技が当たらない。</li>` +
+    `<li><b>グレイシア</b>　全体技を持つブイズの中で最も火力が高い。+${UP}のふぶきは、ミライドンを${ko('glaceon', 'miraidon_cs')}、とつげきチョッキのゴリランダー（H252）を${ko('glaceon', 'rilla_av')}にする。竜・草・地面・飛行に抜群で、ミライドン・コライドン・ランドロスにまとめて通る。ゆきの外では命中70%で、鋼・炎・水には半減される。ロンドで撃つとじゃくてんほけんが発動する（§6.5 実験記録④）。</li>` +
+    `<li><b>ブースター</b>　物理の相方。+${UP}のフレアドライブでも、ロンドが半減される鋼（ザシアン(王)・サーフゴー）を確定1発にし、ドラフィアと攻撃範囲が重ならない。特性もらいびで炎技を吸収する。反動があり、防御は${EEV_BASE.flareon[2]}と低いが、ぼうぎょ+${UP}で少し補える。</li>` +
+    `<li><b>シャワーズ</b>　火力は控えめで、だくりゅう（全体）は、とつげきチョッキのガオガエン（HD特化）に${ko('vaporeon', 'incin_hdav')}止まり。HP${EEV_BASE.vaporeon[0]}にぼうぎょ・とくぼう+${UP}が乗る耐久と、特性ちょすいでカイオーガのしおふきを吸収できる点で場に残る。</li>` +
+    `<li><b>ブラッキー</b>　攻撃役ではなく、上昇を運ぶ役。特性せいしんりょくでいかくとねこだましの怯みを受けず、バークアウトで相手のとくこうを下げ、バトンタッチで全能力+${UP}を控えに渡す。もとの耐久にぼうぎょ・とくぼう+${UP}が乗り、場に居座りやすい。すばやさは+${UP}でも${s('umbreon')}と遅い。タイプ不一致のアシストパワーは、+${UP}ではモロバレル（HB特化）に${ko('umbreon', 'amoong_hb')}で、上昇2回（威力${STORED(UP_N * 2)}）なら確定1発になる。表は火力をそろえて比べるためC252にしたが、実戦では耐久に振る。</li>` +
+    `<li><b>サンダース・リーフィア・イーブイ</b>　ニンフィアは1回の上昇では最速の黒バドレックスに届かないので、1回で上を取りたい構築では、エーフィと、+${UP}で${s('jolteon')}のサンダース、ようきで${s('leafeon')}のリーフィアが候補になる。ただし、サンダースのでんき技は竜に半減され、カイオーガ（H4 CS）にも+${UP}では${ko('jolteon', 'kyogre_cs')}。リーフィアのリーフブレードは連撃ウーラオスを${ko('leafeon', 'urshifur_as')}にするが、くさ技も竜・鋼・炎・飛行に半減される。イーブイはてきおうりょくのとっておきが強いが、ほかの技をすべて使うまで撃てず、+${UP}ではミライドンに${ko('eevee', 'miraidon_cs')}。</li></ul>` +
+    '<p class="prose small" style="margin-top:8px">相方の本命はニンフィアのまま。1回の上昇では速さが届かないが、全体技で竜・悪・格闘の禁止級にまとめて抜群を取れる相方はほかにいない。1回の上昇で禁止級より速くしたい構築ではエーフィ・サンダース、鋼が重い構築ではブースター、ちょうはつ・キノコのほうしが重い構築ではエーフィ、いかく・ねこだましが重い構築ではブラッキー、ゆきの構築や水への打点がほしい構築ではグレイシアが候補になる。</p>';
   return h;
 }
 
@@ -356,7 +359,7 @@ function training() {
     '<p>陽気AS。S{{stat D1 spe}}は、隣に置くイーブイ系のうちエーフィ（同速）とサンダースを除く7体より速い。ロンドでも、りゅうのまいでも、同じターンの味方の技から上昇が乗る。このゆびとまれ・いかりのこな（優先度+2）を使う相手のうち、ドラフィアより遅いものには、ロンドを先に撃てる。</p><p>持ち物はおんみつマント。ねこだましで怯むと、ロンドもりゅうのまいも止まり、上昇が起きない。こうげきに振るのは、ロンドで妖・氷を削るためである。</p>',
     [['与ダメージ（陽気・補正なし）', [L('D1', 'rondo', 'flutter_cs'), L('D1', 'rondo', 'chienpao_as'), L('D1', 'rondo', 'whims_h'), L('D1', 'rondo', 'grimmsnarl_hd'), L('D1', 'rondo', 'miraidon_cs'), L('D1', 'rondo', 'calyrexi_ha')]]]);
   h += trainCard('4.6', 'D-2', '味方撃ち補助', 'D2', [['特性', 'ステップエール'], ['持ち物', 'おんみつマント ／ オボンのみ']],
-    '<p>こうげきの個体値を0にし、性格もこうげきの下がるおだやかにして、味方を撃つロンドのダメージを抑える（A{{stat D2 atk}}）。じゃくてんほけんを持ったニンフィアかグレイシアを撃てば、ほけんと合わせてA・C+4・S+2になる。陽気ASのロンドは、ニンフィア（H252 C252）に{{dmg D1 rondo sylveon_hc pct}}で、味方撃ちには向かない。</p><p>HPと特防に振り、特殊の全体技を受ける。S{{stat D2 spe}}（無振り）でも、ニンフィア・グレイシアより速い。速い誘導より先に撃つなら、おくびょうでS{{spe draffia timid 252}}にする。味方の配分ごとの計算と、+4の火力は§6.5 実験記録④。</p>',
+    '<p>こうげきの個体値を0にし、性格もこうげきの下がるおだやかにして、味方を撃つロンドのダメージを抑える（A{{stat D2 atk}}）。じゃくてんほけんを持ったニンフィアかグレイシアを撃てば、ほけんと合わせてA・C+3、B・D・S+1になる。陽気ASのロンドは、ニンフィア（H252 C252）に{{dmg D1 rondo sylveon_hc pct}}で、味方撃ちには向かない。</p><p>HPと特防に振り、特殊の全体技を受ける。S{{stat D2 spe}}（無振り）でも、ニンフィア・グレイシアより速い。速い誘導より先に撃つなら、おくびょうでS{{spe draffia timid 252}}にする。味方の配分ごとの計算と、C+3の火力は§6.5 実験記録④。</p>',
     [['味方へのロンド（じゃくてんほけん）', [L('D2', 'rondo', 'sylveon_hc'), L('D2', 'rondo', 'sylveon_cs'), L('D1', 'rondo', 'sylveon_hc', null, null, '陽気AS（D-1）の場合'),
       L('D2', 'rondo', 'glaceon_hc'), L('D2', 'rondo', 'glaceon_hc', {snow: true}, null, 'ゆき')]],
      [`被ダメージ（${evStr('D2', ['hp', 'def', 'spd'])}）`, [D('D2', 'fm_moon_timid'), D('D2', 'mir_gleam_specs_d'), D('D2', 'cs_barrage_specs_d'), D('D2', 'kyo_spout_d'), D('D2', 'ci_lance_d'), D('D2', 'pao_icicle_none')]]]);
@@ -392,20 +395,19 @@ function expFacade() {
 function expSyl() {
   const syl = C.stats('sylveon', 'modest', {hp: 4, spa: 252, spe: 252});
   const s0 = C.stats('sylveon', 'modest', {hp: 252, spa: 252}).spe, s1 = syl.spe, s2 = C.stats('sylveon', 'timid', {hp: 4, spa: 252, spe: 252}).spe;
-  let h = '<div class="cols"><div class="scroll"><table class="tbl compact"><thead><tr><th>ニンフィアの配分</th><th class="num">素早さ</th><th class="num">上昇後（+2）</th><th>抜ける相手</th></tr></thead><tbody>';
-  const beat = (s) => { const b = SPEED_LIST.filter(([, v]) => v < s); return b.length === SPEED_LIST.length ? `${b[0][0]}（${b[0][1]}）を含む一覧のすべて` : b.length ? `${b[0][0]}（${b[0][1]}）まで` : '—'; };
-  h += `<tr><td>無振り</td><td class="num">${s0}</td><td class="num">${E.boost(s0, 2)}</td><td>${beat(E.boost(s0, 2))}</td></tr>`;
-  h += `<tr><td>無補正S252</td><td class="num">${s1}</td><td class="num">${E.boost(s1, 2)}</td><td>${beat(E.boost(s1, 2))}</td></tr>`;
-  h += `<tr><td>おくびょうS252</td><td class="num">${s2}</td><td class="num">${E.boost(s2, 2)}</td><td>${beat(E.boost(s2, 2))}</td></tr>`;
+  const U1 = UP, U2 = UP * 2;
+  let h = `<div class="cols"><div class="scroll"><table class="tbl compact"><thead><tr><th>ニンフィアの配分</th><th class="num">素早さ</th><th class="num">上昇1回（+${U1}）<br>→ 2回（+${U2}）</th><th>抜ける相手<br><span class="muted">1回／2回</span></th></tr></thead><tbody>`;
+  const beat = (s) => { const b = SPEED_LIST.filter(([, v]) => v < s); return b.length === SPEED_LIST.length ? `一覧のすべて` : b.length ? `${b[0][0]}（${b[0][1]}）まで` : '—'; };
+  for (const [lab, v] of [['無振り', s0], ['無補正S252', s1], ['おくびょうS252', s2]]) h += `<tr><td>${lab}</td><td class="num">${v}</td><td class="num">${E.boost(v, U1)} → ${E.boost(v, U2)}</td><td>${beat(E.boost(v, U1))}／${beat(E.boost(v, U2))}</td></tr>`;
   h += '</tbody></table></div>';
   h += '<div class="panel stack" style="gap:8px"><h4 style="margin:0">ステップエールがブイズに渡す能力上昇</h4><ul class="points small">' +
-    '<li><b>ロンド</b>：攻撃が成功するたびに、隣のイーブイ系のA・C・S+2。優先度+' + C.DM.rondo.pri + 'で先に動くため、同じターンの味方の技から乗る。トリックルームの下でも先に動く。</li>' +
+    '<li><b>ロンド</b>：攻撃が成功するたびに、隣のイーブイ系の全能力+' + UP + '（A・B・C・D・S+' + UP + '）。優先度+' + C.DM.rondo.pri + 'で先に動くため、同じターンの味方の技から乗り、ぼうぎょ・とくぼうの上昇も相手の攻撃より先に入る。トリックルームの下でも先に動く。</li>' +
     '<li><b>りゅうのまい</b>：自分を対象にする踊り技なので、相手のまもる・サイコフィールド・テイルアーマー・誘導に止められない。優先度0で、隣のイーブイ系より先に動けば同じターンから乗る（陽気のS' + ST.D1.spe + 'は、エーフィ・サンダース以外より速い）。ちょうはつには止められる。</li>' +
     '<li><b>シングル</b>：隣がいないため、上昇は起きない。</li>' +
     '<li><b>バトンタッチ</b>：イーブイ系はバトンタッチを覚えるので、受け取った上昇を控えに引き継げる。</li></ul></div></div>';
   const tg = ['koraidon_as', 'urshifur_as', 'chienpao_as', 'miraidon_cs', 'ironhands_av', 'ogerpon_as', 'ogerpon_hf', 'rilla_av', 'tornadus_h', 'calyrexs_cs', 'farigiraf_hb', 'incin_hdav', 'calyrexi_ha', 'kingambit_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];
-  const cols = [['±0', 0, '上昇なし'], ['+2', 2, '上昇1回'], ['+4', 4, '上昇2回']];
-  const ko1 = {}, not4 = []; cols.forEach(([, st]) => { ko1[st] = []; });
+  const cols = [['±0', 0, '上昇なし'], ['+' + U1, U1, '上昇1回'], ['+' + U2, U2, '上昇2回']];
+  const ko1 = {}, rand2 = []; cols.forEach(([, st]) => { ko1[st] = []; });
   const nm = (t) => t.short || C.SP[t.sp].jp;
   h += `<div class="scroll" style="margin-top:16px"><table class="tbl"><thead><tr><th>ハイパーボイス（全体）→<br><span class="muted">ニンフィア 控えめC252・持ち物なし</span></th>${cols.map(([l, , n]) => `<th class="num">C${l}<br><span class="muted">${n}</span></th>`).join('')}</tr></thead><tbody>`;
   for (const k of tg) {
@@ -413,15 +415,15 @@ function expSyl() {
     h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>`;
     for (const [, st] of cols) {
       const s = E.summarize(E.rolls({bp: 90, bpMods: [4915], atk: syl.spa, atkStage: st, def: t.st.spd, defStage: 0, defMods: t.av ? [6144] : [], stab: 6144, eff: ef, spread: true, finalMods: t.final || []}), t.st.hp);
-      if (s.ko && s.ko.n === 1 && s.ko.p >= 0.9999) ko1[st].push(nm(t)); else if (st === 4) not4.push(nm(t) + (s.ko && s.ko.n === 1 ? `（${s.ko.text.replace(/\((.*)\)/, ' $1')}）` : ''));
+      if (s.ko && s.ko.n === 1 && s.ko.p >= 0.9999) ko1[st].push(nm(t)); else if (st === U2 && s.ko && s.ko.n === 1) rand2.push(`${nm(t)}（${(s.ko.p * 100).toFixed(1)}%）`);
       h += `<td class="num">${fmtPct(s.minPct)}–${fmtPct(s.maxPct)}%<span class="ko ${koClass(s.ko)}">${shortKO(s.ko)}</span></td>`;
     }
     h += '</tr>';
   }
-  const newly = ko1[2].filter(n => !ko1[0].includes(n));
-  h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-1</b>　フェアリースキン（威力×1.2）・タイプ一致・ダブルの全体技補正（×0.75）込み。「抜ける相手」は使用率上位の一般的な最速・準速のうち、+2後の素早さより遅い最も速い相手。</p>';
-  h += `<p class="prose small" style="margin-top:10px">上昇1回（+2）で、確定1発の相手に${newly.join('・')}が加わる。持ち物なしでもこの火力で、+2のすばやさ（無補正S252で${E.boost(s1, 2)}）は一覧のすべてを抜く。上昇2回（+4）では${ko1[4].filter(n => !ko1[2].includes(n)).join('・') || '新たな確定1発はない'}${ko1[4].filter(n => !ko1[2].includes(n)).length ? 'も確定1発になる' : ''}。+4でも確定1発にならないのは${not4.join('・')}。なかでも鋼（ザマゼンタ・ザシアン・サーフゴー）は、ドラフィアのロンドも半減で通りにくい。</p>`;
-  h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・テイルアーマー（リキキリン）・まもるで、相手に向けたロンドを防ぐ。ただし、りゅうのまいと、味方のイーブイ系を撃つロンド（§6.5）は止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。ちょうはつは、りゅうのまいだけを止める。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。ステップエールはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
+  const newly = ko1[U1].filter(n => !ko1[0].includes(n)), newly2 = ko1[U2].filter(n => !ko1[U1].includes(n));
+  h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-1</b>　フェアリースキン（威力×1.2）・タイプ一致・ダブルの全体技補正（×0.75）込み。「抜ける相手」は使用率上位の一般的な最速・準速のうち、上昇後の素早さより遅い最も速い相手。</p>';
+  h += `<p class="prose small" style="margin-top:10px">上昇1回（+${U1}）で、確定1発の相手に${newly.join('・')}が加わる。ただし+${U1}のすばやさ（無補正S252で${E.boost(s1, U1)}）は${beat(E.boost(s1, U1))}で、禁止級の最速には届かない。上昇2回（+${U2}）では、すばやさ${E.boost(s1, U2)}で一覧のすべてを抜き、${newly2.length ? newly2.join('・') + 'も確定1発になる' : '新たな確定1発はないが'}${rand2.length ? `、${rand2.join('・')}が乱数1発に入る` : ''}。残りは2発以上かかり、なかでも鋼（ザマゼンタ・ザシアン・サーフゴー）は、ドラフィアのロンドも半減で通りにくい。</p>`;
+  h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・テイルアーマー（リキキリン）・まもるで、相手に向けたロンドを防ぐ。ただし、りゅうのまいと、味方のイーブイ系を撃つロンド（§6.5）は止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。ちょうはつは、りゅうのまいだけを止める。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。1回の上昇は小さいが、ステップエールはぼうぎょ・とくぼうを含むすべての能力をまとめて上げるので、上がったニンフィアは場に残りやすく、ロンドのたびに伸びていく。</p>';
   return h;
 }
 function expES() {
@@ -458,16 +460,16 @@ function expWP() {
   }
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-4</b>　ロンドは妖・氷に抜群なので、耐えればじゃくてんほけんが発動する。</p>';
   h += '<p class="prose small" style="margin-top:10px">D-1のロンドは、すばやさに振ったニンフィアを{{dmg D1 rondo sylveon_cs ko}}で倒し、H252のニンフィアも{{dmg D1 rondo sylveon_hc ko}}。D-2ならH4のニンフィアにも{{dmg D2 rondo sylveon_cs pct}}、H4のグレイシアには{{dmg D2 rondo glaceon_cs pct}}で、どちらもすばやさに振ったまま耐える。グレイシアは防御が高く、ゆきの下ならD-1のままでもH4で{{dmg D1 rondo glaceon_cs snow pct}}に収まる。</p>';
-  // (B) +4 の火力：ニンフィアのハイパーボイス・ドレインキッスと、グレイシアのふぶき（計算は scripts/eevees.js の plus4）
-  const P4 = EEV.plus4(), rg = EEV.rg, syl = P4.syl, gla = P4.gla;
-  h += `<div class="scroll" style="margin-top:16px"><table class="tbl"><thead><tr><th>相手</th><th class="num">ハイパーボイス（全体）<br><span class="muted">ニンフィア C+4</span></th><th class="num">ドレインキッス<br><span class="muted">ニンフィア C+4</span></th><th class="num">回復量<br><span class="muted">ドレインキッス</span></th><th class="num">ふぶき（全体）<br><span class="muted">グレイシア C+4</span></th></tr></thead><tbody>`;
+  // (B) 味方撃ち（C+WP_UP）の火力：ニンフィアのハイパーボイス・ドレインキッスと、グレイシアのふぶき（計算は scripts/eevees.js の wp）
+  const P4 = EEV.wp(), rg = EEV.rg, syl = P4.syl, gla = P4.gla, W = WP_UP;
+  h += `<div class="scroll" style="margin-top:16px"><table class="tbl"><thead><tr><th>相手</th><th class="num">ハイパーボイス（全体）<br><span class="muted">ニンフィア C+${W}</span></th><th class="num">ドレインキッス<br><span class="muted">ニンフィア C+${W}</span></th><th class="num">回復量<br><span class="muted">ドレインキッス</span></th><th class="num">ふぶき（全体）<br><span class="muted">グレイシア C+${W}</span></th></tr></thead><tbody>`;
   for (const {t, hv, dk, bz, h1, h2} of P4.rows) h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>${cell(hv)}${cell(dk)}<td class="num">${h1 === h2 ? h1 : h1 + '〜' + h2}</td>${cell(bz)}</tr>`;
-  h += `</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-5</b>　+4はロンドの+2とじゃくてんほけんの+2。ニンフィア・グレイシアとも ひかえめ C252（とくこう${syl.spa}・${gla.spa}）。全体技はダブルの補正込み。回復量は与えたダメージ（相手のHPまで）の3/4。</p>`;
-  h += `<p class="prose small" style="margin-top:10px">+4のハイパーボイスは、表の${P4.rows.length}体のうち${P4.koHv.join('・')}を確定1発にする。${(() => { const g = new Map(); for (const x of P4.rows) { if (P4.koHv.includes(C.SP[x.t.sp].jp) || x.hv.ko.n === 1 && x.hv.ko.p >= 0.9999) continue; const k = x.hv.ko.text.replace(/\((.*)\)/, '（$1）'); if (!g.has(k)) g.set(k, []); const jp = C.SP[x.t.sp].jp; if (!g.get(k).includes(jp)) g.get(k).push(jp); } return '残りは、' + [...g].map(([k, v]) => `${v.join('・')}が${k}`).join('、'); })()}。ドレインキッスは単体技なのでワイドガードに止められず、D-2のロンドで削れたニンフィア（H4、HP${syl.hp}）も、ミライドン（H4）を倒せば${P4.healMir}回復し、HPの${Math.round(P4.healMir / syl.hp * 100)}%を取り戻す。+2のすばやさで相手より先に動けば、回復は相手の攻撃より先に入る。</p>`;
+  h += `</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-5</b>　C+${W}は、ステップエールの+${UP}とじゃくてんほけんの+2。こうげきも+${W}、ぼうぎょ・とくぼう・すばやさは+${UP}になる。ニンフィア・グレイシアとも ひかえめ C252（とくこう${syl.spa}・${gla.spa}）。全体技はダブルの補正込み。回復量は与えたダメージ（相手のHPまで）の3/4。</p>`;
+  h += `<p class="prose small" style="margin-top:10px">+${W}のハイパーボイスは、表の${P4.rows.length}体のうち${P4.koHv.join('・')}を確定1発にする。${(() => { const g = new Map(); for (const x of P4.rows) { if (P4.koHv.includes(C.SP[x.t.sp].jp) || x.hv.ko.n === 1 && x.hv.ko.p >= 0.9999) continue; const k = x.hv.ko.text.replace(/\((.*)\)/, '（$1）'); if (!g.has(k)) g.set(k, []); const jp = C.SP[x.t.sp].jp; if (!g.get(k).includes(jp)) g.get(k).push(jp); } return '残りは、' + [...g].map(([k, v]) => `${v.join('・')}が${k}`).join('、'); })()}。ドレインキッスは単体技なのでワイドガードに止められず、D-2のロンドで削れたニンフィア（H4、HP${syl.hp}）も、ミライドン（H4）を倒せば${P4.healMir}回復し、HPの${Math.round(P4.healMir / syl.hp * 100)}%を取り戻す。ぼうぎょ・とくぼうも+${UP}になるので、撃たれて減ったHPでも次の1発を耐えやすく、回復と合わせて場に居座りやすい。すばやさは+${UP}（{{spe sylveon modest 252 +1}}）にとどまるので、回復が相手の攻撃より先に入るとは限らない。普通のロンドの上昇（+${UP}）と比べると、味方撃ちのとくこうの上昇は${W / UP}倍になる。</p>`;
   const sameKO = P4.koBz.join('・') === P4.koHv.join('・');
-  h += `<p class="prose small" style="margin-top:6px">グレイシアの+4のふぶきが確定1発にする相手は${sameKO ? 'ハイパーボイスと同じ' : P4.koBz.join('・')}。ニンフィアにない打点は2つある。1つはフェアリー技を半減するモロバレル（HB特化）への抜群で、ふぶきは${rg(P4.amB)}、ハイパーボイスは${rg(P4.amH)}。もう1つはフリーズドライ（水に抜群）で、H252のカイオーガにも${rg(P4.fd)}。</p>`;
+  h += `<p class="prose small" style="margin-top:6px">グレイシアの+${W}のふぶきが確定1発にする相手は${sameKO ? 'ハイパーボイスと同じ' : P4.koBz.join('・')}。ニンフィアにない打点は2つある。1つはフェアリー技を半減するモロバレル（HB特化）への抜群で、ふぶきは${rg(P4.amB)}、ハイパーボイスは${rg(P4.amH)}。もう1つはフリーズドライ（水に抜群）で、H252のカイオーガにも${rg(P4.fd)}。</p>`;
   h += '<p class="prose small" style="margin-top:6px">味方を撃つロンドは相手側に向けた技ではないので、相手のサイコフィールド・テイルアーマー・ビビッドボディ・じょおうのいげん・ファストガードでは止まらない。一方、相手のこのゆびとまれ・いかりのこなが先に動くと、味方を狙ったロンドも引き寄せられる。引き寄せられたロンドが相手に当たればステップエールの上昇は起きるが、味方は撃たれないので、ほけんは発動しない。誘導より先に撃つなら、D-2をおくびょう H252 S252・こうげきの個体値0にする（S{{spe draffia timid 252}}）。ドーブル（{{spe smeargle jolly 252}}）、いじっぱりのオーガポン（{{spe ogerpon adamant 252}}）、ウルガモス（{{spe volcarona timid 252}}）より速く、カイリューのしんそくにも先に動ける。ようきのオーガポンとは同速。代わりに、とくぼうには振れない。</p>';
-  h += '<p class="prose small" style="margin-top:6px">代わりに、味方撃ちのターンはドラフィアが相手を削らず、撃たれた味方はHPが減ったまま同じターンの攻撃を受ける。急所（1/24）に当たると、D-2のロンドでもH4のニンフィアは{{dmg D2 rondo sylveon_cs crit ko}}、H252のニンフィアも{{dmg D2 rondo sylveon_hc crit ko}}になる（ゆきの下のグレイシアなら急所でも{{dmg D2 rondo glaceon_cs snow crit pct}}）。ねこだましで怯むとロンドもほけんも空振りになり、味方がまもるで防ぐと攻撃が成功しないので、上昇もほけんも起きない。相手のものまねハーブには、ほけんの分も含めたA・C+4・S+2をまとめて写される（§3.8）。</p>';
+  h += '<p class="prose small" style="margin-top:6px">代わりに、味方撃ちのターンはドラフィアが相手を削らず、撃たれた味方はHPが減ったまま同じターンの攻撃を受ける。急所（1/24）に当たると、D-2のロンドでもH4のニンフィアは{{dmg D2 rondo sylveon_cs crit ko}}、H252のニンフィアも{{dmg D2 rondo sylveon_hc crit ko}}になる（ゆきの下のグレイシアなら急所でも{{dmg D2 rondo glaceon_cs snow crit pct}}）。ねこだましで怯むとロンドもほけんも空振りになり、味方がまもるで防ぐと攻撃が成功しないので、上昇もほけんも起きない。相手のものまねハーブには、ほけんの分も含めたA+3・B+1・C+3・D+1・S+1をまとめて写される（§3.8）。</p>';
   return h;
 }
 

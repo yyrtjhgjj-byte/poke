@@ -102,6 +102,7 @@ function hit(args) {
     else if (a === 'av') d.av = true;
     else if (a.startsWith('tera=')) d.tera = a.slice(5) || null;
     else if (a === 'syl') { d.st = C.PARTNER.st; d.tera = 'Fairy'; d.intim = false; }  // 受けるのは隣のニンフィア（控えめ H4 C252 S252）
+    else if (a.startsWith('dst=')) d.defStage = +a.slice(4);  // 受ける側のぼうぎょ・とくぼうのランク（ステップエールの後のニンフィアは dst=1）
     else fail('hit の指定 ' + a);
   }
   return fmt(C.vsDrf(p, d), f);
@@ -184,13 +185,13 @@ function kolist(args) {
 }
 /* ダブルの並び（ドラフィア＋ニンフィア）で1ターン目に倒せるか。
    {{pair D1 相手 [intim] [norondo] [dk] [screen] [stage=N] [書式]}}
-   ロンド（型の配分）→ ステップエールで+2のニンフィアのハイパーボイス（全体・フェアリースキン）。dk はワイドガードを見てドレインキッス。
+   ロンド（型の配分）→ ステップエールで+1のニンフィアのハイパーボイス（全体・フェアリースキン）。dk はワイドガードを見てドレインキッス。
    norondo はロンドが相手に届かない（サイコフィールド・テイルアーマー）。書式：p（既定。確定／乱数 x%／倒せない）、hv（ハイパーボイスの割合）、sum（合計の割合） */
 function pair(args) {
   const [id, tk, ...rest] = args;
   const s = setOf(id), t0 = C.target(tk);
   if (!t0) fail('相手 ' + tk + ' がない（TARGETS）');
-  const o = {stage: 2}; let f = 'p';
+  const o = {stage: 1}; let f = 'p';
   for (const a of rest) {
     if (['p', 'hv', 'sum'].includes(a)) f = a;
     else if (['intim', 'norondo', 'dk', 'screen', 'av'].includes(a)) o[a] = true;

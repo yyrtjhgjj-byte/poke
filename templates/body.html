@@ -1,7 +1,7 @@
 <div class="wrap">
 <header class="mast">
   <div>
-    <div class="labline"><span><b>RONDO LAB</b>　輪舞研究室</span><span>イーブイ系統分岐研究所</span><span>REPORT RL-2026-1103</span><span>REV.12</span></div>
+    <div class="labline"><span><b>RONDO LAB</b>　輪舞研究室</span><span>イーブイ系統分岐研究所</span><span>REPORT RL-2026-1103</span><span>REV.13</span></div>
     <h1 class="title"><span class="name">ドラフィア<span class="ruby">DRAFFIA</span></span><span class="doc">徹底考察レポート</span></h1>
     <p class="abstract-line">SV最終環境（ランクバトル シーズン41・レギュレーションI）を想定し、シングルとダブルでの性能、型、育成論、パーティ、採用率を検証した。数値はすべてLv50の実数値とSVのダメージ計算式による。</p>
     <div class="chips">
@@ -44,27 +44,40 @@
   <div class="ch-head">
     <span class="eyebrow">Chapter 0 · Abstract</span>
     <h2>要旨</h2>
-    <p class="lead">専用技ドラゴニックロンドは、妖・氷に抜群で入る優先度+2の先制攻撃である。特性ステップエールなら、決まるたびに隣のイーブイ系を大きく強化する。禁止級ドラゴンが2体まで並ぶレギュレーションIでは、この一技が環境の急所を突く。</p>
+    <p class="lead">専用技ドラゴニックロンドは、妖・氷に抜群で入る優先度+2の先制攻撃である。特性ステップエールなら、決まるたびに隣のイーブイ系のすべての能力を上げる。禁止級ドラゴンが2体まで並ぶレギュレーションIでは、この一技が環境の急所を突く。</p>
   </div>
 
   <!-- 改訂記録：履歴なので数値は固定（トークンにしない）。新しい版を上に足し、最新だけ open で開いておく -->
   <details class="panel rev latest" open>
     <summary>
-      <span class="est">改訂 REV.12</span>
-      <span class="rev-title">REV.11既読者向け：記録庫の資料を書き改めた</span>
+      <span class="est">改訂 REV.13</span>
+      <span class="rev-title">REV.12既読者向け：ステップエールの上昇を全能力+1にした</span>
       <span class="cap">2026.12.15</span>
     </summary>
     <div class="prose small">
-      <p>仕様はv8のまま。§8 記録庫の6つの資料（冒険日記・観察ログ・日記帳・敗戦手記・カルテ・童話）を書き改め、今の特性と専用技に合わせた。冒険日記と観察ログには、輪舞に応えて仲間のイーブイ系が力をみなぎらせる性質「ステップエール」の記録が加わった。敗戦手記は、いかくで攻撃を削がれ、輪舞のあと控えへ退かれる話から、輪舞で仲間の力が引き上げられる話になった。カルテ・童話は、話の筋を変えずに文章を整えた。日記帳は文章を整え、縁側でリーフィアと昼寝をする2本目の日記を加えた。§0〜§7 の考察と数値は変わらない。</p>
+      <p>仕様が変わった。特性ステップエールの上昇は、こうげき・とくこう・すばやさ+2から、すべての能力+1（こうげき・ぼうぎょ・とくこう・とくぼう・すばやさ）になった。発動の条件、ドラゴニックロンドの数値、種族値、習得技は変わらない。隣のいないシングルではステップエールが働かないので、シングルの考察と数値は変わらない。</p>
+      <p>ダブルでは、1回の上昇でニンフィアが最速の黒バドレックス（222）を抜けなくなった（すばやさは168。2回目で224）。1回で抜くのは、サンダース・エーフィ・最速のリーフィアである。代わりに、上がったイーブイ系はぼうぎょ・とくぼうも上がり、相手の1発を耐えやすくなった。相手のものまねハーブに写される上昇も、ぼうぎょ・とくぼうを含む形に変わった（§1.7）。</p>
+      <p>関係表（§3.1）は、+1のニンフィアのハイパーボイスと、ぼうぎょ・とくぼう+1で受けるニンフィアで判定し直した。1ターン目に倒しきれなくなったテツノカイナを有利から五分に、倒しきれずにからげんきで2体とも返されるガチグマを五分から不利に改め、上位30体との関係は有利5・五分22・不利3から、有利4・五分22・不利4になった。これに合わせて、ダブルの総合評価をA-からB+に、予想順位（定着後）を15〜25位から20〜30位に下げた。シングルはB+・20〜30位のまま。</p>
+      <p>輪舞の相棒比較（§3.5）は上昇1回の値に改め、リーフィアをようきにした。実験記録①（§6.2）は上昇1回・2回の値に、実験記録④（§6.5）は、じゃくてんほけんと合わせたA・C+3、B・D・S+1の値にした。採用率の推計（§7.2）は、特性をステップエール70%・ドラゴンスキン30%から65%・35%に、型の輪舞ブイズを45%から40%、竜皮アタッカーを30%から35%にした。</p>
     </div>
   </details>
 
   <details class="panel rev rev-past" style="margin-bottom:24px">
     <summary>
       <span class="est">改訂履歴</span>
-      <span class="rev-title">過去の改訂（REV.11〜v2）</span>
+      <span class="rev-title">過去の改訂（REV.12〜v2）</span>
     </summary>
     <div class="rev-list">
+      <details class="rev">
+        <summary>
+          <span class="est">改訂 REV.12</span>
+          <span class="rev-title">REV.11既読者向け：記録庫の資料を書き改めた</span>
+          <span class="cap">2026.12.15</span>
+        </summary>
+        <div class="prose small">
+          <p>仕様はv8のまま。§8 記録庫の6つの資料（冒険日記・観察ログ・日記帳・敗戦手記・カルテ・童話）を書き改め、今の特性と専用技に合わせた。冒険日記と観察ログには、輪舞に応えて仲間のイーブイ系が力をみなぎらせる性質「ステップエール」の記録が加わった。敗戦手記は、いかくで攻撃を削がれ、輪舞のあと控えへ退かれる話から、輪舞で仲間の力が引き上げられる話になった。カルテ・童話は、話の筋を変えずに文章を整えた。日記帳は文章を整え、縁側でリーフィアと昼寝をする2本目の日記を加えた。§0〜§7 の考察と数値は変わらない。</p>
+        </div>
+      </details>
       <details class="rev">
         <summary>
           <span class="est">改訂 REV.11</span>
@@ -219,7 +232,7 @@
       <div class="stack" style="gap:6px">
         <h3>ダブル総合</h3>
         <span class="rank">予想使用率　定着後 {{rank D settled}}</span>
-        <p class="small">ロンドかりゅうのまいのたびに、隣のイーブイ系をA・C・S+2にする支援役。ロンド自体も妖・氷に抜群の先制技で、ニンフィアと並べば1ターン目に上位の多くを倒せる。ただし禁止級の多くはドラフィアかニンフィアを1発で落とす技を持ち、ワイドガードとキノコのほうしに弱い。竜皮型ならドラゴンエールで竜の味方を確定急所にもできる。</p>
+        <p class="small">ロンドかりゅうのまいのたびに、隣のイーブイ系のすべての能力を1段階上げる支援役。ロンド自体も妖・氷に抜群の先制技で、ニンフィアと並べば1ターン目に上位の多くを倒せる。1回の上昇では禁止級の最速に届かないが、ぼうぎょ・とくぼうも上がるので、上がったブイズは場に残りやすい。禁止級の多くはドラフィアかニンフィアを1発で落とす技を持ち、ワイドガードとキノコのほうしに弱い。竜皮型ならドラゴンエールで竜の味方を確定急所にもできる。</p>
       </div>
     </div>
   </div>
@@ -228,8 +241,8 @@
   <ol class="findings">
     <li><div><b>ロンドは「優先度+2・威力{{bp rondo}}・フェアリーとこおりに抜群」の物理技。</b> こおりのつぶて・ふいうちなど優先度+1の先制技より必ず先に動き、使用率上位のコライドン・ミライドン（竜）、ハバタクカミ（妖）、パオジアン・白バドレックス（氷）を先に削れる。陽気ハチマキなら（ハバタクカミ・パオジアンのタスキを除き）{{kolist S1 rondo flutter_cs chienpao_as miraidon_cs koraidon_as}}。テラスタルフェアリーでも抜群のまま逃げられない。</div></li>
     <li><div><b>スキン化したすてみタックルは実質威力{{bp doubleedge skin}}のタイプ一致技。</b> ハチマキならH4の{{kolist S1 doubleedge koraidon_as miraidon_cs urshifur_as kyogre_cs calyrexs_cs}}。ただしフェアリーには無効、鋼には半減なので、ザシアン(王)・ザマゼンタ(王)・ドドゲザンには打点がない。</div></li>
-    <li><div><b>特性ステップエールは、ロンドとりゅうのまいでイーブイ系を強化する。</b> どちらかが成功するたびに、場の味方のイーブイ系がこうげき・とくこう・すばやさ+2。相手に向けたロンドはまもる・サイコフィールドに防がれると上昇が起きないが、自分に使うりゅうのまいは止められない。隣のいないシングルでは働かない。</div></li>
-    <li><div><b>ダブルの本命は、ニンフィアと並ぶ輪舞ブイズ。</b> ロンドは優先度が高く、同じターンの味方の技から上昇が乗る。ニンフィアのすばやさは1回で{{spe sylveon modest 252 +2}}（最速の黒バドレックスより速い）になり、全体技のハイパーボイスで上位のアタッカーをまとめて落とす（§3.5、§6 実験記録①）。上位30体との関係は{{tally tbl-d-rel}}（§3.1）。</div></li>
+    <li><div><b>特性ステップエールは、ロンドとりゅうのまいでイーブイ系を強化する。</b> どちらかが成功するたびに、場の味方のイーブイ系のすべての能力が1段階上がる（全能力+1：A・B・C・D・S+1）。相手に向けたロンドはまもる・サイコフィールドに防がれると上昇が起きないが、自分に使うりゅうのまいは止められない。隣のいないシングルでは働かない。</div></li>
+    <li><div><b>ダブルの本命は、ニンフィアと並ぶ輪舞ブイズ。</b> ロンドは優先度が高く、同じターンの味方の技から上昇が乗る。1回の上昇で、全体技のハイパーボイスは上位のアタッカーをまとめて落とし、ニンフィアのぼうぎょ・とくぼうも上がる。ただし、すばやさは1回では{{spe sylveon modest 252 +1}}にとどまり、最速の黒バドレックス（{{spe calyrexs timid 252}}）を抜くには2回の上昇（{{spe sylveon modest 252 +2}}）が要る（§3.5、§6 実験記録①）。上位30体との関係は{{tally tbl-d-rel}}（§3.1）。</div></li>
     <li><div><b>竜皮型のドラゴンエールは、ピントレンズの竜の味方を確定急所にする。</b> メガネのミライドンと1発目の火力はほぼ同じで、技を自由に選べ、りゅうせいぐんの特攻低下も急所で無視される。2発目以降はメガネ型の約2倍の打点になる。ただしエールは優先度0で、1ターン目は相方のまもるに合わせて入れるため、急所の攻撃は2ターン目から始まる。</div></li>
     <li><div><b>最大の弱点はH{{base hp}}・B{{base def}}・D{{base spd}}の薄さ。</b> 無振り（S-1）だと、パオジアンのつららおとしは持ち物の補正がなくても{{hit S1 pao_icicle_none ko}}、ミライドンのりゅうせいぐんは{{hit S1 mir_draco ko}}、ハバタクカミのムーンフォースは{{hit S1 fm_moon_timid ko}}。ねこだまし以外の先制技では止まらないが、上から殴られれば1発で落ちる。</div></li>
   </ol>
@@ -311,7 +324,7 @@
     <div class="panel stack" style="gap:10px">
       <h4 style="margin:0">ステップエール</h4>
       <ul class="points">
-        <li>自分が踊り技（ロンド・りゅうのまい）を使って成功したとき、味方の場のイーブイ系のこうげき・とくこう・すばやさを2段階上げる。</li>
+        <li>自分が踊り技（ロンド・りゅうのまい）を使って成功したとき、味方の場のイーブイ系のすべての能力を1段階上げる（全能力+1：こうげき・ぼうぎょ・とくこう・とくぼう・すばやさ+1）。</li>
         <li>イーブイ系にはイーブイ自身を含み、ドラフィア自身と、へんしん・イリュージョンで姿を写したポケモンは含まない。シングルでは味方がいないので効果がない。</li>
         <li>相手のみがわり・ばけのかわ・アイスフェイスに当たったときと、味方のイーブイ系を撃ったときも、成功として上がる。隣の味方が同じターンにまもるを使っていても届く。防がれたとき、怯んだとき、外れたときは上がらない。</li>
         <li>特性を消されたり別の特性に変えられたりしている間（かがくへんかガス・いえき・スキルスワップなど）は発動しない。ほかのポケモンがおどりこで真似した分でも発動しない。</li>
@@ -344,7 +357,7 @@
       <p class="mvtext" style="margin-top:12px">楽しく輪舞を踊って攻撃する。こおり・フェアリータイプには効果抜群。踊り技。非接触。</p>
       <p class="cap" style="margin-top:12px"><b>仕様の補足</b></p>
       <ul class="points" style="margin-top:4px">
-        <li>特性によって技は変わらない。ステップエールのドラフィアが撃って成功すると、特性の効果で味方の場のイーブイ系がA・C・S+2になる（§1.4）。</li>
+        <li>特性によって技は変わらない。ステップエールのドラフィアが撃って成功すると、特性の効果で味方の場のイーブイ系の全能力が+1になる（§1.4）。</li>
         <li>味方のイーブイ系を攻撃することもできる。成功すれば、ステップエールでその味方が上がる（§3.4 D-2、§6.5）。</li>
         <li>攻撃の仕組み：くるくると踊ると、尾の房から金色の竜の気がこぼれ、それが渦になって相手に当たる。相手に触れないので非接触である。</li>
       </ul>
@@ -419,7 +432,7 @@
       <li>ドラゴニックロンドは単体攻撃・踊り技・非接触。こおり・フェアリーへの相性はフリーズドライと同様に「×2へ上書き」し、残りのタイプと掛け合わせる。特性によって技は変わらず、ドラフィア以外も使える（メタモンはかわりもので写したロンドを使う）。</li>
       <li>ステップエールの「味方の場のイーブイの進化系」にドラフィア自身は含まず、イーブイ自身は含む。へんしん・イリュージョンで姿を写したポケモンは含まない。シングルでは効果がない。上昇は踊り技が成功したとき（相手のみがわり・ばけのかわ・アイスフェイスに当たった場合、味方のイーブイ系を攻撃した場合を含む）に起き、防がれた場合、怯んだ場合、外れた場合は起きない。隣の味方が同じターンにまもるを使っていても届く。</li>
       <li>特性を消されたり別の特性に変えられたりしている間（いえき・かがくへんかガス・スキルスワップ等）は、ステップエールは発動せず、ドラゴンスキンもノーマル技に働かない。ほかのポケモンがおどりこで真似した分では、ステップエールは発動しない。</li>
-      <li>相手のものまねハーブ・びんじょうは、1つの技の間に起きた上昇をまとめて写す。味方を撃つロンドでじゃくてんほけんが発動したときはA・C+4・S+2、りゅうのまいのときはドラフィアのA・S+1と合わせてA+3・C+2・S+3を写す。</li>
+      <li>相手のものまねハーブ・びんじょうは、1つの技の間に起きた上昇をまとめて写す。相手に向けたロンドのときはA・B・C・D・S+1、味方を撃つロンドでじゃくてんほけんが発動したときはA+3・B+1・C+3・D+1・S+1、りゅうのまいのときはドラフィアのA・S+1と合わせてA+2・B+1・C+1・D+1・S+2を写す。</li>
       <li>習得技は§1.6の一覧（まもる・みがわりを含む）の範囲で検討し、テラバースト等の汎用技は扱わない。体重は13.8kgだが、体重に依存する技（けたぐり・くさむすび等）は扱わない。</li>
       <li>環境データはシーズン41（レギュレーションI、禁止級伝説2体まで）。使用率と型の採用率はポケモンバトルデータベースの集計（2026年12月14日更新）を参照（§7 参考資料）。</li>
     </ol>
@@ -657,63 +670,63 @@
   <div class="ch-head">
     <span class="eyebrow">Chapter 3 · Doubles（見せ合い6→4）</span>
     <h2>ダブル考察</h2>
-    <p class="lead">ダブルでの本命は「輪舞ブイズ」。ロンドかりゅうのまいが決まるたびに、特性ステップエールで隣のイーブイ系のこうげき・とくこう・すばやさを+2する。優先度+2のロンドは、それ自体が妖・氷に抜群で入る先制技でもある。</p>
+    <p class="lead">ダブルでの本命は「輪舞ブイズ」。ロンドかりゅうのまいが決まるたびに、特性ステップエールで隣のイーブイ系のすべての能力を1段階上げる。優先度+2のロンドは、それ自体が妖・氷に抜群で入る先制技でもある。</p>
   </div>
 
   <h3 class="sub"><span class="n">3.1</span>環境概況と相手別の関係</h3>
-  <p class="prose small muted" style="margin-bottom:8px">シーズン41ダブルの使用率上位30体（ポケモンバトルデータベース、2026年12月14日更新）。評価は、本命の輪舞ブイズ（D-1）と隣のニンフィア（ひかえめ C252 S252、持ち物なし）の並びから見たもので、次の3つの問いで決める。</p>
+  <p class="prose small muted" style="margin-bottom:8px">シーズン41ダブルの使用率上位30体（ポケモンバトルデータベース、2026年12月14日更新）。評価は、本命の輪舞ブイズ（D-1）と隣のニンフィア（ひかえめ C252 S252、持ち物なし）の並びから見たもので、次の3つの問いで決める。ニンフィアは、ロンドの後のステップエールで全能力+1になった状態で見る。</p>
   <ol class="prose small muted" style="margin:0 0 8px 1.4em">
     <li><b>止められるか。</b> 相手の主流の型が、上昇の2つの道（相手に向けたロンドと、りゅうのまい）を両方とも止めるか。</li>
-    <li><b>倒せるか。</b> 1ターン目に、ロンドと+2のニンフィアのハイパーボイス（全体）で倒せるか。相手のワイドガード（ドレインキッスに替える）、サイコフィールド・テイルアーマー（ロンドが届かない）、ひかりのかべ、いかく、とつげきチョッキは入れる。ねこだましは1ターン遅らせるだけなので、要点に書く。</li>
-    <li><b>返されるか。</b> 相手の主流の型が、ドラフィアかニンフィアを1発で落とせるか（確定か、5割以上の乱数）。キノコのほうしで眠らせるのも含む。ダブルでは隣の動きで行動の順番が変わるので、素早さは問わない。</li>
+    <li><b>倒せるか。</b> 1ターン目に、ロンドと+1のニンフィアのハイパーボイス（全体）で倒せるか。相手のワイドガード（ドレインキッスに替える）、サイコフィールド・テイルアーマー（ロンドが届かない）、ひかりのかべ、いかく、とつげきチョッキは入れる。ねこだましは1ターン遅らせるだけなので、要点に書く。</li>
+    <li><b>返されるか。</b> 相手の主流の型が、ドラフィアかニンフィアを1発で落とせるか（確定か、5割以上の乱数）。キノコのほうしで眠らせるのも含む。ダブルでは隣の動きで行動の順番が変わるので、素早さは問わない。ニンフィアは、ぼうぎょ・とくぼう+1で受ける。ロンドは優先度+2なので、成功すれば上昇は相手の技より先に入る（急所の技は、上がったぼうぎょを無視する）。</li>
   </ol>
   <p class="prose small muted" style="margin-bottom:12px">止められず、確定で倒せて、返されなければ有利。止められるか、倒せずに返されるなら不利。それ以外と、型によって割れる相手は五分。並びの味方になりうる禁止級は「相方／警戒」とし、件数では五分に数える。</p>
   <div class="scroll">
     <table class="tbl stackable" id="tbl-d-rel">
       <thead><tr><th class="num">順位</th><th>ポケモン</th><th>関係</th><th>要点</th></tr></thead>
       <tbody>
-        <tr><td class="num">1</td><th class="rowh">ミライドン</th><td><span class="v v-mid">相方／警戒</span></td><td>1ターン目は{{pair D1 miraidon_cs}}（ロンド{{dmg D1 rondo miraidon_cs pct}}、+2のハイパーボイス{{pair D1 miraidon_cs hv}}）。返しは、メガネのりゅうせいぐんがドラフィアを{{hit D1 mir_draco_specs ko}}、イナズマドライブがニンフィアを{{hit D1 mir_drift_specs syl ko}}。味方なら、D-3のドラゴンエールの最良の相手。</td></tr>
-        <tr><td class="num">2</td><th class="rowh">ガオガエン</th><td><span class="v v-mid">五分</span></td><td>いかくでロンドが下がり、最多のとつげきチョッキなら、HB型にも1ターン目は合計{{pair D1 incin_hb intim av sum}}で{{pair D1 incin_hb intim av}}。ゴツゴツメットのHB型には{{pair D1 incin_hb intim}}。返しのフレアドライブはニンフィアに{{hit D1 incin_flare_d syl full}}で、1発はまれ。ねこだましはおんみつマントで怯まないが、ニンフィアが受けるとハイパーボイスが1ターン遅れる。</td></tr>
-        <tr><td class="num">3</td><th class="rowh">黒バドレックス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 calyrexs_cs}}。タスキはロンドで削れた時点で働かない。+2のニンフィア（{{spe sylveon modest 252 +2}}）は最速の黒バドレックス（{{spe calyrexs timid 252}}）より速い。返しのアストラルビット（全体）は、いのちのたまならドラフィアを{{hit D1 cs_barrage_lo_d ko}}、タスキ型なら{{hit D1 cs_barrage_sash_d pct}}で耐える。持ち物で返しの有無が割れる。</td></tr>
-        <tr><td class="num">4</td><th class="rowh">連撃ウーラオス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 urshifur_as}}。返しは、ハチマキのすいりゅうれんだがニンフィアを{{hit D1 ursr_ss_band syl ko}}、インファイトがドラフィアを{{hit D1 ursr_cc_band ko}}。アクアジェット（優先度+1）はロンドより後。</td></tr>
-        <tr><td class="num">5</td><th class="rowh">白バドレックス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 calyrexi_ha}}。返しのブリザードランス（全体）はドラフィアを{{hit D1 ci_lance_d ko}}（ニンフィアには{{hit D1 ci_lance_d syl pct}}）。トリックルームの下では、ステップエールで上がったニンフィアの素早さが裏目に出る（ロンド自体は優先度+2で先に動く）。</td></tr>
-        <tr><td class="num">6</td><th class="rowh">ザマゼンタ(王)</th><td><span class="v v-bad">不利</span></td><td>ワイドガードでハイパーボイスが止まり、ドレインキッスに替えても合計{{pair D1 zamazenta_hb dk sum}}で{{pair D1 zamazenta_hb dk}}。ロンドは鋼で半減。返しは、ヘビーボンバーがニンフィアを{{hit D1 zama_hslam_d syl ko}}、ボディプレスがドラフィアを{{hit D1 zama_bp_d ko}}。</td></tr>
-        <tr><td class="num">7</td><th class="rowh">エルフーン</th><td><span class="v v-good">有利</span></td><td>1ターン目は{{pair D1 whims_h}}（ロンドだけでも{{dmg D1 rondo whims_h ko}}）。返しのムーンフォースはドラフィアに{{hit D1 whims_moon_d pct}}。いたずらごころのちょうはつはりゅうのまいの道だけを止め、攻撃技のロンドは止まらない。おいかぜの下では、+2のニンフィアより速い相手が増える。</td></tr>
-        <tr><td class="num">8</td><th class="rowh">ゴリランダー</th><td><span class="v v-mid">五分</span></td><td>ほぼ全員が持つとつげきチョッキで、1ターン目は合計{{pair D1 rilla_ha av sum}}の{{pair D1 rilla_ha av}}。返しは、グラスフィールドのウッドハンマーがニンフィアを{{hit D1 rilla_wh_d syl ko}}（ドラフィアには草技が半減）。ねこだましはおんみつマントで怯まない。</td></tr>
+        <tr><td class="num">1</td><th class="rowh">ミライドン</th><td><span class="v v-mid">相方／警戒</span></td><td>1ターン目は{{pair D1 miraidon_cs}}（ロンド{{dmg D1 rondo miraidon_cs pct}}、+1のハイパーボイス{{pair D1 miraidon_cs hv}}）。返しは、メガネのりゅうせいぐんがドラフィアを{{hit D1 mir_draco_specs ko}}。イナズマドライブは、上がったニンフィアには{{hit D1 mir_drift_specs syl dst=1 full}}で、1発は届かない。味方なら、D-3のドラゴンエールの最良の相手。</td></tr>
+        <tr><td class="num">2</td><th class="rowh">ガオガエン</th><td><span class="v v-mid">五分</span></td><td>いかくでロンドが下がり、1ターン目は、最多のとつげきチョッキのHB型に合計{{pair D1 incin_hb intim av sum}}で{{pair D1 incin_hb intim av}}。ゴツゴツメットのHB型にも合計{{pair D1 incin_hb intim sum}}で{{pair D1 incin_hb intim}}。返しのフレアドライブは、上がったニンフィアに{{hit D1 incin_flare_d syl dst=1 full}}。ねこだましはおんみつマントで怯まないが、ニンフィアが受けるとハイパーボイスが1ターン遅れる。</td></tr>
+        <tr><td class="num">3</td><th class="rowh">黒バドレックス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 calyrexs_cs}}。タスキはロンドで削れた時点で働かない。+1のニンフィア（{{spe sylveon modest 252 +1}}）は最速の黒バドレックス（{{spe calyrexs timid 252}}）より遅く、ハイパーボイスの前にアストラルビット（全体）を受ける。アストラルビットは、いのちのたまならドラフィアを{{hit D1 cs_barrage_lo_d ko}}、タスキ型なら{{hit D1 cs_barrage_sash_d pct}}で耐える（上がったニンフィアには{{hit D1 cs_barrage_lo_d syl dst=1 pct}}）。持ち物で返しの有無が割れる。</td></tr>
+        <tr><td class="num">4</td><th class="rowh">連撃ウーラオス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 urshifur_as}}。返しは、ハチマキのすいりゅうれんだがニンフィアを{{hit D1 ursr_ss_band syl dst=1 ko}}（急所なので、上がったぼうぎょは無視される）、インファイトがドラフィアを{{hit D1 ursr_cc_band ko}}。アクアジェット（優先度+1）はロンドより後。</td></tr>
+        <tr><td class="num">5</td><th class="rowh">白バドレックス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は合計{{pair D1 calyrexi_ha sum}}で{{pair D1 calyrexi_ha}}。返しのブリザードランス（全体）はドラフィアを{{hit D1 ci_lance_d ko}}（上がったニンフィアには{{hit D1 ci_lance_d syl dst=1 pct}}）。トリックルームの下では、ステップエールで上がったニンフィアの素早さが裏目に出る（ロンド自体は優先度+2で先に動く）。</td></tr>
+        <tr><td class="num">6</td><th class="rowh">ザマゼンタ(王)</th><td><span class="v v-bad">不利</span></td><td>ワイドガードでハイパーボイスが止まり、ドレインキッスに替えても合計{{pair D1 zamazenta_hb dk sum}}で{{pair D1 zamazenta_hb dk}}。ロンドは鋼で半減。返しは、ボディプレスがドラフィアを{{hit D1 zama_bp_d ko}}。ヘビーボンバーは、上がったニンフィアに{{hit D1 zama_hslam_d syl dst=1 full}}。</td></tr>
+        <tr><td class="num">7</td><th class="rowh">エルフーン</th><td><span class="v v-good">有利</span></td><td>1ターン目は{{pair D1 whims_h}}（ロンドだけでも{{dmg D1 rondo whims_h ko}}）。返しのムーンフォースはドラフィアに{{hit D1 whims_moon_d pct}}。いたずらごころのちょうはつはりゅうのまいの道だけを止め、攻撃技のロンドは止まらない。おいかぜの下では、上がったニンフィアより速い相手が増える。</td></tr>
+        <tr><td class="num">8</td><th class="rowh">ゴリランダー</th><td><span class="v v-mid">五分</span></td><td>ほぼ全員が持つとつげきチョッキで、1ターン目は合計{{pair D1 rilla_ha av sum}}で{{pair D1 rilla_ha av}}。返しのグラスフィールドのウッドハンマーは、上がったニンフィアに{{hit D1 rilla_wh_d syl dst=1 full}}で、1発は届かない（上昇の前なら{{hit D1 rilla_wh_d syl ko}}。ドラフィアには草技が半減）。ねこだましはおんみつマントで怯まない。</td></tr>
         <tr><td class="num">9</td><th class="rowh">パオジアン</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 chienpao_as}}。ロンドだけでも{{dmg D1 rondo chienpao_as ko}}で、最多のタスキが残しても、ハイパーボイスが通る。返しは、最も多いアイススピナーがドラフィアを{{hit D1 pao_spinner_d ko}}。ふいうち・こおりのつぶて（優先度+1）はロンドより後。</td></tr>
         <tr><td class="num">10</td><th class="rowh">ルナアーラ</th><td><span class="v v-bad">不利</span></td><td>ワイドガードでハイパーボイスが止まり、ドレインキッスに替えても合計{{pair D1 lunala_hc dk sum}}で{{pair D1 lunala_hc dk}}（ファントムガードで、満タンから受けるロンドは半分）。返しのムーンフォースはドラフィアを{{hit D1 lunala_moon ko}}。トリックルームも使う。</td></tr>
         <tr><td class="num">11</td><th class="rowh">ハバタクカミ</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 flutter_cs}}。ロンドだけでも{{dmg D1 rondo flutter_cs ko}}で、タスキが残しても、ハイパーボイスが通る。返しのムーンフォースはドラフィアを{{hit D1 fm_moon_timid ko}}。こごえるかぜの素早さ低下は、おんみつマントで防げる。</td></tr>
-        <tr><td class="num">12</td><th class="rowh">コライドン</th><td><span class="v v-mid">相方／警戒</span></td><td>1ターン目は{{pair D1 koraidon_as}}。返しは、晴れのアクセルブレイクがドラフィアを{{hit D1 kor_cc ko}}、晴れのフレアドライブがニンフィアを{{hit D1 kor_flare_d syl ko}}。味方なら、D-3のエールとピントレンズで確定急所になる。</td></tr>
-        <tr><td class="num">13</td><th class="rowh">カイオーガ</th><td><span class="v v-mid">五分</span></td><td>1ターン目は、H4 CS型に{{pair D1 kyogre_cs}}、H252型には{{pair D1 kyogre_h}}。返しは、最も多いしんぴのしずくの雨しおふき（全体）がニンフィアを{{hit D1 kyo_spout_mw_d syl ko}}（ドラフィアには{{hit D1 kyo_spout_mw_d ko}}）、れいとうビームがドラフィアを{{hit D1 kyo_icebeam ko}}。</td></tr>
-        <tr><td class="num">14</td><th class="rowh">トルネロス</th><td><span class="v v-good">有利</span></td><td>1ターン目は{{pair D1 tornadus_h}}。返しのこがらしあらし（全体）はドラフィアに{{hit D1 tornadus_bleak_d pct}}。ちょうはつはりゅうのまいの道だけを止める。おいかぜの下では、+2のニンフィアより速い相手が増える。</td></tr>
+        <tr><td class="num">12</td><th class="rowh">コライドン</th><td><span class="v v-mid">相方／警戒</span></td><td>1ターン目は{{pair D1 koraidon_as}}。返しは、晴れのアクセルブレイクがドラフィアを{{hit D1 kor_cc ko}}。晴れのフレアドライブは、上がったニンフィアに{{hit D1 kor_flare_d syl dst=1 full}}。味方なら、D-3のエールとピントレンズで確定急所になる。</td></tr>
+        <tr><td class="num">13</td><th class="rowh">カイオーガ</th><td><span class="v v-mid">五分</span></td><td>1ターン目は、H4 CS型に{{pair D1 kyogre_cs}}。H252型と、とつげきチョッキ（17.5%）の型には{{pair D1 kyogre_h}}。返しは、れいとうビームがドラフィアを{{hit D1 kyo_icebeam ko}}。最も多いしんぴのしずくの雨しおふき（全体）は、上がったニンフィアに{{hit D1 kyo_spout_mw_d syl dst=1 full}}、ドラフィアを{{hit D1 kyo_spout_mw_d ko}}。型で倒せるかが割れ、耐久のある型には倒しきれずに返される。</td></tr>
+        <tr><td class="num">14</td><th class="rowh">トルネロス</th><td><span class="v v-good">有利</span></td><td>1ターン目は{{pair D1 tornadus_h}}。返しのこがらしあらし（全体）はドラフィアに{{hit D1 tornadus_bleak_d pct}}。ちょうはつはりゅうのまいの道だけを止める。おいかぜの下では、上がったニンフィアより速い相手が増える。</td></tr>
         <tr><td class="num">15</td><th class="rowh">タケルライコ</th><td><span class="v v-mid">相方／警戒</span></td><td>1ターン目は{{pair D1 bolt_h}}。返しのりゅうせいぐんはドラフィアを{{hit D1 bolt_draco_d ko}}。電気技は半減。味方なら、D-3のエールの相手になる。</td></tr>
-        <tr><td class="num">16</td><th class="rowh">モロバレル</th><td><span class="v v-bad">不利</span></td><td>ロンド{{dmg D1 rondo amoong_hb pct}}と+2のハイパーボイス{{pair D1 amoong_hb hv}}で、1ターン目は{{pair D1 amoong_hb}}。返しはキノコのほうしで、上がったニンフィアを眠らせる（ぼうじんゴーグルで防げる）。いかりのこなも優先度+2だが、遅いモロバレルより先にロンドが入る（トリル下を除く）。</td></tr>
+        <tr><td class="num">16</td><th class="rowh">モロバレル</th><td><span class="v v-bad">不利</span></td><td>ロンド{{dmg D1 rondo amoong_hb pct}}と+1のハイパーボイス{{pair D1 amoong_hb hv}}で、1ターン目は{{pair D1 amoong_hb}}。返しはキノコのほうしで、上がったニンフィアを眠らせる（ぼうじんゴーグルで防げる）。いかりのこなも優先度+2だが、遅いモロバレルより先にロンドが入る（トリル下を除く）。</td></tr>
         <tr><td class="num">17</td><th class="rowh">オーロンゲ</th><td><span class="v v-good">有利</span></td><td>ひかりのかべを張られても、1ターン目は{{pair D1 grimmsnarl_hd screen}}。物理のロンドは壁の外で、主流のHD型に{{dmg D1 rondo grimmsnarl_hd pct}}。返しのソウルクラッシュはドラフィアに{{hit D1 grimm_spirit_d pct}}。でんじはで素早さを下げられても、ロンドは優先度+2。</td></tr>
-        <tr><td class="num">18</td><th class="rowh">オーガポン</th><td><span class="v v-mid">五分</span></td><td>最多のいしずえのめん（くさ・いわ）と、いどのめん（くさ・みず）には、1ターン目は{{pair D1 ogerpon_as}}。2番目に多いかまどのめん（くさ・ほのお）はハイパーボイスを半減し、ロンドと合わせて{{pair D1 ogerpon_hf sum}}の{{pair D1 ogerpon_hf}}。めんで倒せるかが割れる。返しのツタこんぼう（いしずえ・かまど・いど）は、ニンフィアに{{hit D1 oger_cudgel_rock syl full}}で、1発はまれ。このゆびとまれ（優先度+2）は、ようき（S{{spe ogerpon jolly 252}}）ならドラフィアと同速。引き寄せられたロンドも、当たれば上昇は起きる。非接触なので、ニードルガードのトゲも受けない。</td></tr>
-        <tr><td class="num">19</td><th class="rowh">ガチグマ</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 ursaluna_ha}}。返しのこんじょうのからげんきは、ドラフィアにもニンフィアにも{{hit D1 ursaluna_facade_d ko}}。トリックルームの下で動く。</td></tr>
-        <tr><td class="num">20</td><th class="rowh">化身ランドロス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 landoi_cs}}。返しは、ちからずく・いのちのたまのだいちのちからがドラフィアを{{hit D1 landoi_ep_d ko}}（ヘドロばくだんはニンフィアに{{hit D1 landoi_sb_d syl pct}}）。</td></tr>
-        <tr><td class="num">21</td><th class="rowh">イエッサン♀</th><td><span class="v v-mid">五分</span></td><td>サイコフィールドの下では、ロンドが接地した相手に届かず、上昇も起きない。りゅうのまいか、隣のニンフィアを撃つロンド（§6.5）なら+2にできるが、ハイパーボイスだけでは{{pair D1 indeedee_hb norondo hv}}で{{pair D1 indeedee_hb norondo}}。返しで1発を取る技はない。このゆびとまれとトリックルームも使う。</td></tr>
-        <tr><td class="num">22</td><th class="rowh">テツノカイナ</th><td><span class="v v-good">有利</span></td><td>ほぼ全員が持つとつげきチョッキでも、1ターン目は{{pair D1 ironhands_ha av}}。返しは、ドレインパンチがドラフィアに{{hit D1 hands_dp_d pct}}、ワイルドボルトがニンフィアに{{hit D1 hands_wc_d syl pct}}で、どちらも1発は届かない。ねこだましはおんみつマントで怯まないが、ニンフィアが受けるとハイパーボイスが1ターン遅れる。</td></tr>
+        <tr><td class="num">18</td><th class="rowh">オーガポン</th><td><span class="v v-mid">五分</span></td><td>最多のいしずえのめん（くさ・いわ）と、いどのめん（くさ・みず）には、1ターン目は{{pair D1 ogerpon_as}}。2番目に多いかまどのめん（くさ・ほのお）はハイパーボイスを半減し、ロンドと合わせて{{pair D1 ogerpon_hf sum}}の{{pair D1 ogerpon_hf}}。めんで倒せるかが割れる。返しのツタこんぼう（いしずえ・かまど・いど）は、上がったニンフィアに{{hit D1 oger_cudgel_rock syl dst=1 full}}。このゆびとまれ（優先度+2）は、ようき（S{{spe ogerpon jolly 252}}）ならドラフィアと同速。引き寄せられたロンドも、当たれば上昇は起きる。非接触なので、ニードルガードのトゲも受けない。</td></tr>
+        <tr><td class="num">19</td><th class="rowh">ガチグマ</th><td><span class="v v-bad">不利</span></td><td>1ターン目は合計{{pair D1 ursaluna_ha sum}}で{{pair D1 ursaluna_ha}}。返しのこんじょうのからげんきは、ドラフィアを{{hit D1 ursaluna_facade_d ko}}、上がったニンフィアも{{hit D1 ursaluna_facade_d syl dst=1 ko}}。トリックルームの下で動く。</td></tr>
+        <tr><td class="num">20</td><th class="rowh">化身ランドロス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 landoi_cs}}。返しは、ちからずく・いのちのたまのだいちのちからがドラフィアを{{hit D1 landoi_ep_d ko}}（ヘドロばくだんは上がったニンフィアに{{hit D1 landoi_sb_d syl dst=1 pct}}）。</td></tr>
+        <tr><td class="num">21</td><th class="rowh">イエッサン♀</th><td><span class="v v-mid">五分</span></td><td>サイコフィールドの下では、ロンドが接地した相手に届かず、上昇も起きない。りゅうのまいか、隣のニンフィアを撃つロンド（§6.5）なら上げられるが、+1のハイパーボイスだけでは{{pair D1 indeedee_hb norondo hv}}で{{pair D1 indeedee_hb norondo}}。返しで1発を取る技はない。このゆびとまれとトリックルームも使う。</td></tr>
+        <tr><td class="num">22</td><th class="rowh">テツノカイナ</th><td><span class="v v-mid">五分</span></td><td>ほぼ全員が持つとつげきチョッキで、1ターン目は合計{{pair D1 ironhands_ha av sum}}の{{pair D1 ironhands_ha av}}。返しは、ドレインパンチがドラフィアに{{hit D1 hands_dp_d pct}}、ワイルドボルトが上がったニンフィアに{{hit D1 hands_wc_d syl dst=1 pct}}で、どちらも1発は届かない。ねこだましはおんみつマントで怯まないが、ニンフィアが受けるとハイパーボイスが1ターン遅れる。</td></tr>
         <tr><td class="num">23</td><th class="rowh">ドーブル</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 smeargle_s}}（ワイドガードでも、ドレインキッスで{{pair D1 smeargle_s dk}}）。ようきでも素早さは{{spe smeargle jolly 252}}で、ロンドが先に入り、タスキも潰れる。返しはキノコのほうしで、上がったニンフィアを眠らせる。</td></tr>
-        <tr><td class="num">24</td><th class="rowh">イーユイ</th><td><span class="v v-good">有利</span></td><td>1ターン目は{{pair D1 chiyu_cs}}。返しは、最多のひかえめで、あくのはどう（わざわいのたま込み）がドラフィアに{{hit D1 chiyu_dp_d full}}、オーバーヒートがニンフィアに{{hit D1 chiyu_oh_d syl pct}}で、1発はまれ。持ち物の7割はスカーフ（S{{spe chiyu modest 252 x1.5}}）で、+2のニンフィア（{{spe sylveon modest 252 +2}}）より速い。</td></tr>
-        <tr><td class="num">25</td><th class="rowh">リキキリン</th><td><span class="v v-mid">五分</span></td><td>テイルアーマーで、リキキリンと隣への先制技が止まる（ロンドも）。りゅうのまいか、隣を撃つロンドで+2にしても、ハイパーボイスは{{pair D1 farigiraf_hb norondo hv}}で{{pair D1 farigiraf_hb norondo}}。返しで1発を取る技はない。トリックルームの下では、りゅうのまいの素早さ上昇が逆効果。</td></tr>
-        <tr><td class="num">26</td><th class="rowh">ウルガモス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は、H4 CS型に{{pair D1 volcarona_cs}}、HB型には{{pair D1 volcarona_hb}}。返しのほのおのまいは、ドラフィアに{{hit D1 volc_fd_d pct}}、ニンフィアに{{hit D1 volc_fd_d syl pct}}。いかりのこなは優先度+2だが、最速でもS{{spe volcarona timid 252}}で、ロンドが先に入る。型で倒せるかが割れる。</td></tr>
+        <tr><td class="num">24</td><th class="rowh">イーユイ</th><td><span class="v v-good">有利</span></td><td>1ターン目は{{pair D1 chiyu_cs}}。返しは、最多のひかえめで、あくのはどう（わざわいのたま込み）がドラフィアに{{hit D1 chiyu_dp_d full}}、オーバーヒートが上がったニンフィアに{{hit D1 chiyu_oh_d syl dst=1 pct}}で、1発はまれ。持ち物の7割はスカーフ（S{{spe chiyu modest 252 x1.5}}）で、上がったニンフィア（{{spe sylveon modest 252 +1}}）より速い。</td></tr>
+        <tr><td class="num">25</td><th class="rowh">リキキリン</th><td><span class="v v-mid">五分</span></td><td>テイルアーマーで、リキキリンと隣への先制技が止まる（ロンドも）。りゅうのまいか、隣を撃つロンドで上げても、+1のハイパーボイスは{{pair D1 farigiraf_hb norondo hv}}で{{pair D1 farigiraf_hb norondo}}。返しで1発を取る技はない。トリックルームの下では、りゅうのまいの素早さ上昇が逆効果。</td></tr>
+        <tr><td class="num">26</td><th class="rowh">ウルガモス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は、H4 CS型に{{pair D1 volcarona_cs}}、HB型には{{pair D1 volcarona_hb}}。返しのほのおのまいは、ドラフィアに{{hit D1 volc_fd_d pct}}、上がったニンフィアに{{hit D1 volc_fd_d syl dst=1 pct}}。いかりのこなは優先度+2だが、最速でもS{{spe volcarona timid 252}}で、ロンドが先に入る。型で倒せるかが割れる。</td></tr>
         <tr><td class="num">27</td><th class="rowh">カイリュー</th><td><span class="v v-mid">五分</span></td><td>最多のせいしんりょくの型には、1ターン目は{{pair D1 dragonite_hn}}（ロンドだけなら{{dmg D1 rondo dragonite_hn ko}}）。返しのハチマキげきりんはドラフィアを{{hit D1 dnite_outrage ko}}。</td></tr>
-        <tr><td class="num">28</td><th class="rowh">一撃ウーラオス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 urshifus_as}}。返しは、ハチマキのあんこくきょうだがドラフィアを{{hit D1 urss_wb_band_d ko}}、どくづきがニンフィアを{{hit D1 urss_pj_d syl ko}}。ふかしのこぶしで、まもるも貫く。</td></tr>
-        <tr><td class="num">29</td><th class="rowh">テラパゴス</th><td><span class="v v-mid">五分</span></td><td>テラスシェルで、満タンのときは受ける技がすべていまひとつになり、ロンドは{{dmg D1 rondo terapagos_hc pct}}。1ターン目は{{pair D1 terapagos_hc}}。返しのテラクラスターは、ドラフィアに{{hit D1 terap_cluster_d pct}}、ニンフィアに{{hit D1 terap_cluster_d syl pct}}で、1発は届かない。</td></tr>
-        <tr><td class="num">30</td><th class="rowh">グラードン</th><td><span class="v v-mid">相方／警戒</span></td><td>1ターン目は{{pair D1 groudon_ha}}（2番目に多いとつげきチョッキなら{{pair D1 groudon_ha av}}）。返しは、晴れのヒートスタンプがニンフィアを{{hit D1 groudon_hs_d syl ko}}（だんがいのつるぎ（全体）はドラフィアに{{hit D1 groudon_pb_d pct}}）。味方なら、晴れでブースターを支える。</td></tr>
+        <tr><td class="num">28</td><th class="rowh">一撃ウーラオス</th><td><span class="v v-mid">五分</span></td><td>1ターン目は{{pair D1 urshifus_as}}。返しは、ハチマキのあんこくきょうだがドラフィアを{{hit D1 urss_wb_band_d ko}}。どくづきは、上がったニンフィアに{{hit D1 urss_pj_d syl dst=1 full}}。ふかしのこぶしで、まもるも貫く。</td></tr>
+        <tr><td class="num">29</td><th class="rowh">テラパゴス</th><td><span class="v v-mid">五分</span></td><td>テラスシェルで、満タンのときは受ける技がすべていまひとつになり、ロンドは{{dmg D1 rondo terapagos_hc pct}}。1ターン目は{{pair D1 terapagos_hc}}。返しのテラクラスターは、ドラフィアに{{hit D1 terap_cluster_d pct}}、上がったニンフィアに{{hit D1 terap_cluster_d syl dst=1 pct}}で、1発は届かない。</td></tr>
+        <tr><td class="num">30</td><th class="rowh">グラードン</th><td><span class="v v-mid">相方／警戒</span></td><td>1ターン目は合計{{pair D1 groudon_ha sum}}で{{pair D1 groudon_ha}}（2番目に多いとつげきチョッキなら合計{{pair D1 groudon_ha av sum}}）。返しは、晴れのヒートスタンプが上がったニンフィアに{{hit D1 groudon_hs_d syl dst=1 full}}、だんがいのつるぎ（全体）がドラフィアに{{hit D1 groudon_pb_d pct}}。味方なら、晴れでブースターを支える。</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="cap" style="margin-top:8px"><b>表3-1</b>　{{tally tbl-d-rel}}。1ターン目に倒せる相手は多いが、上位の禁止級の多くはドラフィアかニンフィアを1発で落とす技を持ち、五分にとどまる。止めにくいのは、ワイドガードで全体技を止めて1発で返すザマゼンタ(王)・ルナアーラと、キノコのほうしのモロバレル。</p>
+  <p class="cap" style="margin-top:8px"><b>表3-1</b>　{{tally tbl-d-rel}}。1ターン目に倒せる相手は多いが、上位の禁止級の多くはドラフィアを1発で落とす技を持ち、五分にとどまる。上がったニンフィアは1発を耐えやすくなったが、ドラフィア自身は上がらないので、返しはドラフィアに集まる。止めにくいのは、ワイドガードで全体技を止めて1発で返すザマゼンタ(王)・ルナアーラ、キノコのほうしのモロバレル、1ターン目に倒しきれず、からげんきで2体とも1発で落とすガチグマ。</p>
 
   <p class="prose small muted" style="margin:20px 0 12px">31位以下から、特性や仕組みでロンド・ステップエールにかかわる3体。</p>
   <div class="scroll">
     <table class="tbl stackable" id="tbl-d-watch">
       <thead><tr><th class="num">順位</th><th>ポケモン</th><th>関係</th><th>要点</th></tr></thead>
       <tbody>
-        <tr><td class="num">31</td><th class="rowh">ザシアン(王)</th><td><span class="v v-mid">相方／警戒</span></td><td>敵なら、1ターン目は{{pair D1 zacianc_as}}。返しは、ふとうのけんで+1のじゃれつくがドラフィアを{{hit D1 zac_pr ko}}、きょじゅうざんがニンフィアを{{hit D1 zac_bb syl ko}}。味方なら、氷・竜・妖をすべて半減以下で受ける禁止級の枠。</td></tr>
-        <tr><td class="num">39</td><th class="rowh">メタモン</th><td><span class="v v-mid">五分</span></td><td>かわりものでドラフィアを写すと、写したロンドも働く。スカーフを持てば先に動き、D-1が受けると{{hit D1 ditto_rondo ko}}。上がったニンフィアを写すと、+2もそのまま写る。誰の前に出てくるかで変わる。</td></tr>
+        <tr><td class="num">31</td><th class="rowh">ザシアン(王)</th><td><span class="v v-mid">相方／警戒</span></td><td>敵なら、1ターン目は{{pair D1 zacianc_as}}。返しは、ふとうのけんで+1のじゃれつくがドラフィアを{{hit D1 zac_pr ko}}、きょじゅうざんが上がったニンフィアも{{hit D1 zac_bb syl dst=1 ko}}。味方なら、氷・竜・妖をすべて半減以下で受ける禁止級の枠。</td></tr>
+        <tr><td class="num">39</td><th class="rowh">メタモン</th><td><span class="v v-mid">五分</span></td><td>かわりものでドラフィアを写すと、写したロンドも働く。スカーフを持てば先に動き、D-1が受けると{{hit D1 ditto_rondo ko}}。上がったニンフィアを写すと、上昇もそのまま写る。誰の前に出てくるかで変わる。</td></tr>
         <tr><td class="num">49</td><th class="rowh">マタドガス(ガラル)</th><td><span class="v v-bad">不利</span></td><td>かがくへんかガスで、場にいる間はステップエールが消え、ロンドもりゅうのまいもブイズを上げない（問い1に当たる）。ニンフィアのフェアリースキンも消える。ロンドの攻撃は働き、どく・フェアリーのマタドガスには抜群。ワンダースチームはドラフィアに抜群。</td></tr>
       </tbody>
     </table>
@@ -722,7 +735,7 @@
 
   <h3 class="sub"><span class="n">3.2</span>役割</h3>
   <div class="cols-3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-    <div class="panel stack" style="gap:6px"><h4 style="margin:0">ブイズの強化</h4><p class="small">ロンドかりゅうのまいが成功するたびに、場の味方のイーブイ系がA・C・S+2。ロンドは優先度+2で、1ターン目の味方の技から上昇が乗り、まもる中の味方にも届く。りゅうのまいは自分に使う技なので、まもる・サイコフィールド・テイルアーマー・このゆびとまれに止められない（ちょうはつには止められる）。相方の本命はニンフィア（§6 実験記録①）で、ほかのイーブイ系との比較は§3.5。</p></div>
+    <div class="panel stack" style="gap:6px"><h4 style="margin:0">ブイズの強化</h4><p class="small">ロンドかりゅうのまいが成功するたびに、場の味方のイーブイ系の全能力+1（A・B・C・D・S+1）。ロンドは優先度+2で、1ターン目の味方の技から上昇が乗り、まもる中の味方にも届く。りゅうのまいは自分に使う技なので、まもる・サイコフィールド・テイルアーマー・このゆびとまれに止められない（ちょうはつには止められる）。相方の本命はニンフィア（§6 実験記録①）で、ほかのイーブイ系との比較は§3.5。</p></div>
     <div class="panel stack" style="gap:6px"><h4 style="margin:0">妖・氷の先制処理</h4><p class="small">ロンドは優先度+2で、妖・氷に抜群。{{kolist D1 rondo flutter_cs chienpao_as whims_h}}。このゆびとまれ・いかりのこなも優先度+2だが、同じ優先度の中は素早さ順なので、ドラフィアより遅いモロバレルなどの誘導には吸われない。サイコフィールド・テイルアーマーの下では、相手へのロンドが失敗し、上昇も起きない。</p></div>
     <div class="panel stack" style="gap:6px"><h4 style="margin:0">竜の加護</h4><p class="small">D-3の選択技ドラゴンエールで、竜タイプの味方の急所ランクを+2。ピントレンズ（するどいツメ）か、急所に当たりやすい技で確定急所になり、いかく・壁・能力低下を無視して殴れる。エールは優先度0なので、1ターン目は相方がまもる間に入れ、急所の攻撃は2ターン目から。</p></div>
   </div>
@@ -732,10 +745,10 @@
     <table class="tbl">
       <thead><tr><th>項目</th><th>ステップエール</th><th>ドラゴンスキン</th></tr></thead>
       <tbody>
-        <tr><th class="rowh">ロンドの後</th><td>場の味方のイーブイ系がA・C・S+2</td><td>何も起きない（ロンドの威力・タイプは同じ）</td></tr>
-        <tr><th class="rowh">りゅうのまい</th><td>自分のA・S+1に加え、イーブイ系のA・C・S+2</td><td>自分のA・S+1だけ</td></tr>
+        <tr><th class="rowh">ロンドの後</th><td>場の味方のイーブイ系の全能力+1</td><td>何も起きない（ロンドの威力・タイプは同じ）</td></tr>
+        <tr><th class="rowh">りゅうのまい</th><td>自分のA・S+1に加え、イーブイ系の全能力+1</td><td>自分のA・S+1だけ</td></tr>
         <tr><th class="rowh">すてみタックル</th><td>ノーマルのまま（威力{{bp doubleedge}}）</td><td>ドラゴンになり、威力{{bp doubleedge skin}}</td></tr>
-        <tr><th class="rowh">味方撃ち</th><td>撃ったイーブイ系がA・C・S+2（じゃくてんほけんでA・C+4・S+2）</td><td>上がらない</td></tr>
+        <tr><th class="rowh">味方撃ち</th><td>撃ったイーブイ系の全能力+1（じゃくてんほけんと合わせて、A・C+3、B・D・S+1）</td><td>上がらない</td></tr>
         <tr><th class="rowh">向く相方</th><td>ニンフィア・グレイシアなどイーブイ系</td><td>選ばない。エールなら竜の禁止級</td></tr>
         <tr><th class="rowh">シングル</th><td>働かない（隣がいない）</td><td>すてみタックルなどのノーマル技が竜になる</td></tr>
         <tr><th class="rowh">かがくへんかガス</th><td>上昇が起きない</td><td>すてみがノーマルに戻る</td></tr>
@@ -745,7 +758,7 @@
     </table>
   </div>
   <p class="prose small" style="margin-top:10px">ロンドの威力とタイプはどちらの特性でも同じなので、違いは2点にまとまる。ロンドとりゅうのまいの後に味方のブイズが上がるか、ノーマル技が竜になるかである。イーブイ系を選出に入れるならステップエール、入れないならドラゴンスキンを選ぶ。シングルでは隣がいないのでステップエールは働かず、シングルの型はすべてドラゴンスキンになる。</p>
-  <p class="prose small" style="margin-top:6px">ステップエールの2つの道は、止められ方が違う。相手に向けたロンドは、まもる・サイコフィールド・テイルアーマーに防がれると上昇が起きないが、ちょうはつでは止まらない。りゅうのまいはその逆で、まもる・フィールドを無視できるが、ちょうはつには止まる。ドラフィア（S{{stat D1 spe}}）がイーブイ系より速ければ、りゅうのまいでも同じターンの味方の技に+2が乗る。味方を撃つロンド（§6.5）も、相手側に向けた技ではないので、サイコフィールド・テイルアーマーでは止まらない。両方を止めるのは、かがくへんかガスと、ねこだまし（D-1はおんみつマントで防ぐ）である。</p>
+  <p class="prose small" style="margin-top:6px">ステップエールの2つの道は、止められ方が違う。相手に向けたロンドは、まもる・サイコフィールド・テイルアーマーに防がれると上昇が起きないが、ちょうはつでは止まらない。りゅうのまいはその逆で、まもる・フィールドを無視できるが、ちょうはつには止まる。ドラフィア（S{{stat D1 spe}}）がイーブイ系より速ければ、りゅうのまいでも同じターンの味方の技に上昇が乗る。味方を撃つロンド（§6.5）も、相手側に向けた技ではないので、サイコフィールド・テイルアーマーでは止まらない。両方を止めるのは、かがくへんかガスと、ねこだまし（D-1はおんみつマントで防ぐ）である。</p>
 
   <h3 class="sub"><span class="n">3.4</span>型</h3>
   <div class="sets">
@@ -768,11 +781,11 @@
           <div class="mv"><span>まもる</span><small>守</small></div>
         </div>
         <ul class="points">
-          <li>ロンドが成功するたびに、隣のニンフィアのA・C・S+2。ロンドが先に動くため、1ターン目のハイパーボイスから+2が乗る。S{{spe sylveon modest 252}}は+2で{{spe sylveon modest 252 +2}}になり、最速の黒バドレックス（{{spe calyrexs timid 252}}）を抜く。+2のハイパーボイス（全体）の確定数は§6 実験記録①。</li>
-          <li>相手がまもる・サイコフィールド・テイルアーマーでロンドを防ぐ構えなら、りゅうのまいで渡す。ドラフィア（S{{stat D1 spe}}）はニンフィアより速いので、同じターンに+2が届く。ちょうはつを持つ相手の前では、ロンドで渡す。</li>
-          <li>ニンフィアがまもるを使っていても上昇は届く。1ターン目にニンフィアはまもる、ドラフィアはロンドとすれば、ニンフィアは無傷のまま+2になる。</li>
+          <li>ロンドが成功するたびに、隣のニンフィアの全能力+1。ロンドが先に動くため、1ターン目のハイパーボイスから上昇が乗り、ぼうぎょ・とくぼうの上昇も相手の攻撃より先に入る。すばやさはS{{spe sylveon modest 252}}が1回で{{spe sylveon modest 252 +1}}、2回で{{spe sylveon modest 252 +2}}になり、最速の黒バドレックス（{{spe calyrexs timid 252}}）を抜くのは2回目から。+1のハイパーボイス（全体）の確定数は§6 実験記録①。</li>
+          <li>相手がまもる・サイコフィールド・テイルアーマーでロンドを防ぐ構えなら、りゅうのまいで渡す。ドラフィア（S{{stat D1 spe}}）はニンフィアより速いので、同じターンに上昇が届く。ちょうはつを持つ相手の前では、ロンドで渡す。</li>
+          <li>ニンフィアがまもるを使っていても上昇は届く。1ターン目にニンフィアはまもる、ドラフィアはロンドとすれば、ニンフィアは無傷のまま全能力+1になる。</li>
           <li>ねこだましで怯むとロンドもりゅうのまいも止まるため、持ち物はおんみつマント。こごえるかぜの素早さ低下も防ぐ。</li>
-          <li>相手のものまねハーブには、上がったA・C・S+2を写される。りゅうのまいのターンは、ドラフィアの上昇と合わせてA+3・C+2・S+3になる（§3.8）。</li>
+          <li>相手のものまねハーブには、上がった全能力+1を写される。りゅうのまいのターンは、ドラフィアの上昇と合わせてA+2・B+1・C+1・D+1・S+2になる（§3.8）。</li>
         </ul>
       </div>
     </article>
@@ -795,7 +808,7 @@
           <div class="mv"><span>まもる</span><small>守</small></div>
         </div>
         <ul class="points">
-          <li>ロンドで隣のイーブイ系を撃つ。ステップエールの+2と、抜群で発動するじゃくてんほけんの+2で、A・C+4・S+2になる。</li>
+          <li>ロンドで隣のイーブイ系を撃つ。ステップエールの全能力+1と、抜群で発動するじゃくてんほけんの+2で、A・C+3、B・D・S+1になる。普通のロンドで渡す上昇（+1）の3倍のとくこうを、1回で渡せる。</li>
           <li>ダメージを抑えるため、こうげきを下げる（A{{stat D2 atk}}）。ニンフィア（H252 C252）に{{dmg D2 rondo sylveon_hc pct}}、すばやさに振ったニンフィア（H4）にも{{dmg D2 rondo sylveon_cs pct}}で、{{dmg D2 rondo sylveon_cs surv}}。D-1の陽気ASのままでは、H252のニンフィアに{{dmg D1 rondo sylveon_hc pct}}。</li>
           <li>味方を撃つロンドは相手側に向けた技ではないので、相手のサイコフィールド・テイルアーマーに止められない。上がったニンフィアは、単体技のドレインキッスならワイドガードにも止められず、削れたHPも回復できる。計算は§6.5 実験記録④。</li>
           <li>グレイシアでも同じことができる。こおりタイプなのでロンドは抜群で入り、ほけんが発動する。ゆきの下では防御が1.5倍になる。</li>
@@ -831,7 +844,7 @@
   </div>
 
   <h3 class="sub"><span class="n">3.5</span>輪舞の相棒比較</h3>
-  <p class="prose small" style="margin-bottom:12px">ステップエールの上昇を受け取れるのはイーブイ系（8種の進化形とイーブイ自身）である。ロンドかりゅうのまい1回でA・C・S+2を受けたときの素早さと、主力技の火力を並べた。相手は、それぞれの技が最も生きる上位の相手から選んだ。</p>
+  <p class="prose small" style="margin-bottom:12px">ステップエールの上昇を受け取れるのはイーブイ系（8種の進化形とイーブイ自身）である。ロンドかりゅうのまい1回で全能力+1を受けたときの素早さと、主力技の火力を並べた。相手は、それぞれの技が最も生きる上位の相手から選んだ。</p>
   <!--@EEVEES-->
 
   <h3 class="sub"><span class="n">3.6</span>ドラゴンエールの急所実験</h3>
@@ -848,12 +861,12 @@
       <li><b>サイコフィールド・テイルアーマー・ファストガード。</b> ダブルで最も分かりやすい止め方。イエッサン♀（21位）が登場時に張るサイコフィールドの下では、接地した相手へのロンドが失敗し、ブイズへの上昇も起きない。リキキリン（25位）のテイルアーマーも同じ。りゅうのまいと、味方のイーブイ系を撃つロンド（§6.5）は止まらない。</li>
       <li><b>ねこだまし・はやてがえし。</b> ねこだまし（優先度+3）はロンドより先で、怯むとロンドもりゅうのまいも出ない。はやてがえし（優先度+3）は、先制の攻撃技を選んだ相手を怯ませるので、ロンドが狙われる。どちらもおんみつマントで防げる。</li>
       <li><b>ちょうはつ。</b> りゅうのまいとドラゴンエールは変化技で、トルネロス・エルフーンのいたずらごころのちょうはつに止められる。攻撃技のロンドは止まらないので、ちょうはつを持つ相手の前ではロンドで渡す。</li>
-      <li><b>トリックルーム。</b> 白バドレックス・ルナアーラの構築には、ステップエールの素早さ上昇が逆効果（A・C上昇は有効なまま）。ロンドは優先度+2で先に動くが、りゅうのまいはドラフィアがニンフィアより後に動くため、上昇が乗るのは次のターンから。トリル下ではまもるとてだすけで支援する。</li>
-      <li><b>ワイドガード・おいかぜ。</b> ザマゼンタ(王)（6位）・ルナアーラ（10位）のワイドガードは、上がったニンフィアのハイパーボイス（全体）を止める。単体技のドレインキッスなら止まらない。エルフーン（7位）・トルネロス（14位）のおいかぜの下では、素早さ{{spe sylveon modest 252}}を超える相手が+2のニンフィアより速くなる。</li>
+      <li><b>トリックルーム。</b> 白バドレックス・ルナアーラの構築には、ステップエールの素早さ上昇が逆効果（ほかの能力の上昇は有効なまま）。ロンドは優先度+2で先に動くが、りゅうのまいはドラフィアがニンフィアより後に動くため、上昇が乗るのは次のターンから。トリル下ではまもるとてだすけで支援する。</li>
+      <li><b>ワイドガード・おいかぜ。</b> ザマゼンタ(王)（6位）・ルナアーラ（10位）のワイドガードは、上がったニンフィアのハイパーボイス（全体）を止める。単体技のドレインキッスなら止まらない。エルフーン（7位）・トルネロス（14位）のおいかぜの下では、素早さ{{spe sylveon modest 252}}を超える相手が、上昇2回（{{spe sylveon modest 252 +2}}）のニンフィアより速くなる。</li>
       <li><b>いかく被り。</b> D-3は相手のガオガエン・ランドロスに火力を下げられる。クリアチャームで対策する。D-1・D-2のロンドもいかくで下がるが、役目は上昇を渡すことなので影響は小さい。</li>
-      <li><b>ものまねハーブ。</b> 持たせた相手は、ブイズがステップエールで得たA・C・S+2をそのまま写し、同じ条件で殴り合える。とくせい「びんじょう」も同じ。りゅうのまいのターンは、ドラフィアのA・S+1と合わせてA+3・C+2・S+3を、味方撃ちのターンは、ほけんの分も含めたA・C+4・S+2をまとめて写す。</li>
+      <li><b>ものまねハーブ。</b> 持たせた相手は、ブイズがステップエールで得た全能力+1をそのまま写し、同じ条件で殴り合える。とくせい「びんじょう」も同じ。りゅうのまいのターンは、ドラフィアのA・S+1と合わせてA+2・B+1・C+1・D+1・S+2を、味方撃ちのターンは、ほけんの分も含めたA+3・B+1・C+3・D+1・S+1をまとめて写す。ぼうぎょ・とくぼうも写すので、写した相手は硬くなる。</li>
       <li><b>かがくへんかガス。</b> マタドガス（ガラル、49位）が場にいる間は特性が消え、ステップエールの上昇は起きず、D-3のすてみタックルもドラゴンにならない。ロンドの攻撃はそのまま働き、マタドガス（どく・フェアリー）にも抜群で入る。</li>
-      <li><b>メタモン。</b> ロンドは誰が使っても働くので、ドラフィアを写したメタモンもロンドを撃つ。スカーフなら先に動かれる。上がったイーブイ系を写されると、+2も写される。</li>
+      <li><b>メタモン。</b> ロンドは誰が使っても働くので、ドラフィアを写したメタモンもロンドを撃つ。スカーフなら先に動かれる。上がったイーブイ系を写されると、上昇も写される。</li>
     </ul>
   </div>
   <div class="memo-row" style="margin-top:20px">
@@ -915,7 +928,7 @@
       <ul class="points">
         <li><b>ワイドガードの味方</b>：ルナアーラ、ザマゼンタ(王)。ドラフィアやニンフィアを1発で落とす相手の全体技（ブリザードランス、しおふき、アストラルビット）を止める。</li>
         <li><b>エールの対象</b>：ミライドン、コライドン、タケルライコ（ピントレンズ）。</li>
-        <li><b>イーブイ系</b>：ステップエールなら、隣でロンドかりゅうのまいが決まるたびにA・C・S+2。第一候補は全体技を持つニンフィア。物理・特殊を問わないので、鋼を焼けるブースターも候補に入る。</li>
+        <li><b>イーブイ系</b>：ステップエールなら、隣でロンドかりゅうのまいが決まるたびに全能力+1。第一候補は全体技を持つニンフィア。1回で禁止級より速くしたいなら、エーフィ・サンダース。物理・特殊を問わないので、鋼を焼けるブースターも候補に入る。</li>
       </ul>
     </div>
   </div>
@@ -951,11 +964,11 @@
     <article class="setcard">
       <header><span class="code">T-D1</span><h4>輪舞ブイズ</h4><span class="tag main">ダブル</span></header>
       <div class="setbody team">
-        <p class="small">ロンドとりゅうのまいのA・C・S+2をニンフィアとブースターに配り、上がった全体技で押し切る。禁止級は、晴れでブースターを支えるグラードンと、ワイドガードで相手の全体技を止めるルナアーラ。</p>
-        <div class="mon me"><span class="who">ドラフィア<small>D-1 輪舞ブイズ・おんみつマント</small></span><span class="role">先制ロンドで妖・氷を叩き、隣のブイズをA・C・S+2。まもるやサイコフィールドで防がれる場面は、りゅうのまいで渡す。</span></div>
-        <div class="mon"><span class="who">ニンフィア<small>のどスプレー</small></span><span class="role">+2のハイパーボイス。1発目でのどスプレーが発動し、C+3になる。</span></div>
+        <p class="small">ロンドとりゅうのまいの全能力+1をニンフィアとブースターに配り、上がった全体技で押し切る。上昇はぼうぎょ・とくぼうにも入るので、ロンドを重ねるほどブイズは落ちにくくなる。禁止級は、晴れでブースターを支えるグラードンと、ワイドガードで相手の全体技を止めるルナアーラ。</p>
+        <div class="mon me"><span class="who">ドラフィア<small>D-1 輪舞ブイズ・おんみつマント</small></span><span class="role">先制ロンドで妖・氷を叩き、隣のブイズを全能力+1。まもるやサイコフィールドで防がれる場面は、りゅうのまいで渡す。</span></div>
+        <div class="mon"><span class="who">ニンフィア<small>のどスプレー</small></span><span class="role">+1のハイパーボイス。1発目でのどスプレーが発動し、C+2になる。2回目のロンドで、すばやさも最速の黒バドレックスを抜く。</span></div>
         <div class="mon"><span class="who">ブースター<small>いのちのたま</small></span><span class="role">フレアドライブ。ニンフィアとドラフィアが通せない鋼を焼く。</span></div>
-        <div class="mon"><span class="who">エーフィ<small>きあいのタスキ</small></span><span class="role">マジックミラー。自分に向いたちょうはつやキノコのほうしを跳ね返す（隣の味方に向いたものは守れない）。ステップエールで6段階上がれば、アシストパワーの威力は140になる。</span></div>
+        <div class="mon"><span class="who">エーフィ<small>きあいのタスキ</small></span><span class="role">マジックミラー。自分に向いたちょうはつやキノコのほうしを跳ね返す（隣の味方に向いたものは守れない）。ステップエール1回で5段階上がり、アシストパワーの威力は120、2回で220になる。すばやさは1回で最速の黒バドレックスを抜く。</span></div>
         <div class="mon"><span class="who">グラードン<small>禁止級・とつげきチョッキ</small></span><span class="role">晴れでブースターの炎を強化。ヒートスタンプでザマゼンタ(王)に抜群。</span></div>
         <div class="mon"><span class="who">ルナアーラ<small>禁止級・パワフルハーブ</small></span><span class="role">ワイドガードで、ドラフィアやニンフィアを1発で落とす全体技（ブリザードランス、しおふき、アストラルビット）を止める。シャドーレイと、パワフルハーブで1ターンで撃つメテオビーム。</span></div>
         <p class="small muted">先発例：ドラフィア＋ニンフィア（後発 グラードン＋ルナアーラ。鋼の多い相手にはブースター）</p>
@@ -964,9 +977,9 @@
     <article class="setcard">
       <header><span class="code">T-D2</span><h4>味方撃ちほけん</h4><span class="tag sub">ダブル</span></header>
       <div class="setbody team">
-        <p class="small">1ターン目にドラフィアのロンドで隣のニンフィアを撃ち、ステップエールとじゃくてんほけんでA・C+4・S+2にする。禁止級は、並べて使われることの多い黒バドレックスとザマゼンタ(王)。</p>
+        <p class="small">1ターン目にドラフィアのロンドで隣のニンフィアを撃ち、ステップエールとじゃくてんほけんでA・C+3、B・D・S+1にする。禁止級は、並べて使われることの多い黒バドレックスとザマゼンタ(王)。</p>
         <div class="mon me"><span class="who">ドラフィア<small>D-2 味方撃ち補助・おんみつマント</small></span><span class="role">ロンドで隣のニンフィアを撃つ。相手のサイコフィールド・テイルアーマーでは止まらず、おんみつマントで相手のねこだましにも怯まない。以後はてだすけ・あくびで支える。</span></div>
-        <div class="mon"><span class="who">ニンフィア<small>じゃくてんほけん</small></span><span class="role">+4のハイパーボイス（全体）。ワイドガードの相手にはドレインキッスで、削れたHPを取り戻す。</span></div>
+        <div class="mon"><span class="who">ニンフィア<small>じゃくてんほけん</small></span><span class="role">C+3のハイパーボイス（全体）。ワイドガードの相手にはドレインキッスで、削れたHPを取り戻す。ぼうぎょ・とくぼう+1で、削れたまま居座る。</span></div>
         <div class="mon"><span class="who">ザマゼンタ(王)<small>禁止級・くちたたて</small></span><span class="role">ワイドガードで、削れたニンフィアを相手の全体技から守る。氷・竜を半減し、ボディプレス。</span></div>
         <div class="mon"><span class="who">黒バドレックス<small>禁止級・きあいのタスキ</small></span><span class="role">特殊エース。アストラルビット（全体）。</span></div>
         <div class="mon"><span class="who">ゴリランダー<small>とつげきチョッキ</small></span><span class="role">ねこだまし。グラスフィールドで、削れたニンフィアのHPを毎ターン回復する。</span></div>
@@ -1117,7 +1130,7 @@
   <p class="prose small" style="margin-top:10px">S-5は、S-1の有利をほぼ保ったまま、タスキ型で勝敗が割れていたパオジアン・ハバタクカミ、返しの強い黒バドレックス・ミミッキュ、しんそくとの相打ちが残るカイリュー、いしずえのめんの型に競り負けていたオーガポンを拾う。S-1が上回るのは、ダイス型が多いコライドン（スケイルショットでタスキを貫かれる）、HB型のパワージェムに押し切られるキラフロル、グライオンの3体である。ただしこれは満タンからの1対1の話で、タスキはステルスロック・連続技・こちらの交代で潰れる。2体目以降と打ち合う火力はS-1が高い。どちらの型でも不利なのは、受けポケモン（ディンルー・ヘイラッシャ・ホウオウ・キョジオーン）と、霊獣ランドロス・ザシアン(王)・アカツキガチグマである。</p>
 
   <h3 class="sub"><span class="n">6.5</span>実験記録④ 味方撃ちのじゃくてんほけん</h3>
-  <p class="prose small" style="margin-bottom:12px">ロンドで隣のニンフィアかグレイシアを撃つと、ステップエールの上昇（A・C・S+2）にじゃくてんほけん（A・C+2）が重なり、A・C+4・S+2になる。ロンドはこおり・フェアリーに抜群なので、ほけんが発動する。撃たれた味方が耐えることが条件になるため、D-1と、こうげきを下げたD-2（{{nat D2}}・こうげきの個体値0）で比べた。</p>
+  <p class="prose small" style="margin-bottom:12px">ロンドで隣のニンフィアかグレイシアを撃つと、ステップエールの上昇（全能力+1）にじゃくてんほけん（A・C+2）が重なり、A・C+3、B・D・S+1になる。ロンドはこおり・フェアリーに抜群なので、ほけんが発動する。撃たれた味方が耐えることが条件になるため、D-1と、こうげきを下げたD-2（{{nat D2}}・こうげきの個体値0）で比べた。</p>
   <!--@EXP_WP-->
 
   <h3 class="sub"><span class="n">6.6</span>実験記録⑤ とっておき</h3>
@@ -1141,8 +1154,8 @@
   <h3 class="sub"><span class="n">7.1</span>予想使用率順位 <span class="est">ラボ推計</span></h3>
   <div class="panel rankaxis">
     <!--@RANKAXIS-->
-    <p class="small muted">初月は新規性で試されやすく、シングルは対策（タスキ、鋼、てんねん）が進むにつれて順位を落とすと見る。ただし優先度+2のロンドには先制技で対抗できないため、落ち幅は小さい。ダブルも初月は試されやすいが、ワイドガードやサイコフィールドでの止め方が知られると順位を下げる。それでも、ニンフィアと並ぶ輪舞ブイズに、竜皮型のエールでミライドン（1位）と組む価値も加わるため、中位より上にとどまる。</p>
-    <p class="small muted">目安として、2026年12月14日の使用率では、シングルの{{rank S settled}}はキョジオーン・ドオー・ブリジュラス・ハッサムと並ぶ帯。ダブルの{{rank D settled}}は、タケルライコ・モロバレル・オーロンゲ・オーガポン・化身ランドロス・テツノカイナ・イーユイと並ぶ帯である。</p>
+    <p class="small muted">初月は新規性で試されやすく、シングルは対策（タスキ、鋼、てんねん）が進むにつれて順位を落とすと見る。ただし優先度+2のロンドには先制技で対抗できないため、落ち幅は小さい。ダブルも初月は試されやすいが、1回の上昇ではニンフィアが禁止級の最速に届かないことと、ワイドガードやサイコフィールドでの止め方が知られると順位を下げる。それでも、ロンドのたびにブイズの全能力が伸びる輪舞ブイズに、竜皮型のエールでミライドン（1位）と組む価値も加わるため、中位にとどまる。</p>
+    <p class="small muted">目安として、2026年12月14日の使用率では、シングルの{{rank S settled}}はキョジオーン・ドオー・ブリジュラス・ハッサムと並ぶ帯。ダブルの{{rank D settled}}は、化身ランドロス・テツノカイナ・ドーブル・イーユイ・ウルガモス・カイリュー・一撃ウーラオスと並ぶ帯である。</p>
   </div>
 
   <h3 class="sub"><span class="n">7.2</span>採用率の推計 <span class="est">ラボ推計</span></h3>
@@ -1162,7 +1175,7 @@
     <ul class="points" style="font-size:14px">
       <li><b>テラスタルフェアリーの価値が下がる。</b> 竜技を透かす定番のテラスが、ロンドには抜群のまま。ミライドンとハバタクカミはテラスノーマル・じめんへの分散が進む。</li>
       <li><b>優先度+1の先制技の価値が下がる。</b> こおりのつぶて・ふいうち・アクアジェットはロンドより後に動く。ドラフィアへの先制対策は、サイコフィールド・テイルアーマー・ファストガード・ねこだましと、タスキで耐えて返す形に移る。</li>
-      <li><b>ダブルでニンフィアが増える。</b> ステップエールのA・C・S+2を受ける相方として採用が増え、鋼と毒（ザマゼンタ、ドドゲザン、サーフゴー、モロバレル）の需要も上がる。</li>
+      <li><b>ダブルでイーブイ系が増える。</b> ステップエールの全能力+1を受ける相方として、全体技のニンフィアと、1回の上昇で禁止級より速くなるエーフィ・サンダースの採用が増え、鋼と毒（ザマゼンタ、ドドゲザン、サーフゴー、モロバレル）の需要も上がる。</li>
       <li><b>鋼とてんねんの需要が増える。</b> ザマゼンタ(王)、ドドゲザン、ヘイラッシャ。</li>
       <li><b>ダブルでワイドガードとサイコフィールドが増える。</b> ザマゼンタ(王)・ルナアーラのワイドガードは上がったニンフィアのハイパーボイスを、イエッサン♀のサイコフィールドとリキキリンのテイルアーマーは相手に向けたロンドとブイズへの上昇を止める。上昇の道を両方とも消すマタドガス（ガラル）のかがくへんかガスも、対策に挙がる。</li>
       <li><b>ピントレンズが新しい選択肢になる。</b> ミライドン・コライドン・タケルライコの持ち物が、メガネやハチマキから分散する。</li>
@@ -1177,7 +1190,7 @@
     </div>
     <div class="panel verdict">
       <div class="grade">{{grade D}}</div>
-      <div class="stack" style="gap:6px"><h3>ダブル</h3><p class="small">ロンドとりゅうのまいのたびにブイズへA・C・S+2を渡し、ロンド自体も妖・氷への先制技になる。ニンフィアの隣では1回のロンドで全体技の火力と素早さが揃い、上位30体との関係は{{tally tbl-d-rel}}。1ターン目に倒せる相手は多いが、禁止級の多くはドラフィアかニンフィアを1発で落とす技を持つ。課題の筆頭は、ワイドガードで全体技を止めて1発で返すザマゼンタ(王)・ルナアーラと、キノコのほうしのモロバレル。かがくへんかガスの下では上昇そのものが起きない。それでも隣の味方を強化できるぶん、シングルより評価が高い。</p></div>
+      <div class="stack" style="gap:6px"><h3>ダブル</h3><p class="small">ロンドとりゅうのまいのたびにブイズの全能力を1段階上げ、ロンド自体も妖・氷への先制技になる。ニンフィアの隣では、1回のロンドで全体技が上位のアタッカーを落とす火力に届き、ぼうぎょ・とくぼうも上がる。ただし1回の上昇では禁止級の最速に届かず、速さで上を取るには2回の上昇が要る。上位30体との関係は{{tally tbl-d-rel}}。1ターン目に倒せる相手は多いが、禁止級の多くはドラフィアを1発で落とす技を持つ。課題の筆頭は、ワイドガードで全体技を止めて1発で返すザマゼンタ(王)・ルナアーラ、キノコのほうしのモロバレル、倒しきれずにからげんきで返すガチグマ。かがくへんかガスの下では上昇そのものが起きない。隣の味方を強化できるのはダブルだけの強みだが、1回の上昇が小さく素早さも届かないため、評価はシングルと同じ帯にとどまる。</p></div>
     </div>
   </div>
   <div class="memo-row" style="margin-top:20px">
