@@ -293,7 +293,7 @@ function speedTable() {
     const side = [tie.length ? `${tie.join('・')}と同速` : '', ...above].filter(Boolean).join('。') || '—';
     h += `<tr><td class="num">${s}</td><td>${lab}</td><td>${below || '—'}</td><td>${side}</td></tr>`;
   }
-  return h + '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表4-1</b>　相手は使用率上位の一般的な最速・準速（トリル型は最遅）に、ニンフィア（無補正S252）を加えたもの。スカーフ等の補正は含まない。</p>';
+  return h + '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表4-1</b>　相手は使用率上位の一般的な最速・準速（トリル型は最遅）に、ニンフィア（無補正S252）を加えたもの。スカーフ等の補正は含まない。上限の目安なので、実戦の相手はこれより遅いことが多い（ダブルのタケルライコはひかえめが9割を超え、S252でも{{spe ragingbolt modest 252}}）。</p>';
 }
 
 /* ---------- tera matrix ---------- */
@@ -397,7 +397,7 @@ function expFacade() {
     const t = tgt(k);
     h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>${cell(atk(atkOpts('AS', {move: 'facade', statused: true, burn: true, target: t})))}${cell(atk(atkOpts('AS', {move: 'doubleedge', target: t})))}${cell(atk(atkOpts('AS', {move: 'rondo', burn: true, target: t})))}${cell(atk(atkOpts('AS', {move: 'rondo', target: t})))}</tr>`;
   }
-  return h + '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-7</b>　ようき A252・持ち物なし。からげんきは状態異常時の威力で計算。</p><p class="prose small" style="margin-top:10px">からげんきはやけどでも威力が落ちず、スキンで{{bp facadest skin}}になる。すてみより約17%強く反動もない。眠り・まひにならないため、ダブルのキノコのほうし（モロバレル・ドーブル）とあくびを無視できる。</p><p class="prose small" style="margin-top:6px">ただしかえんだまはロンドの威力も半減させ、ハバタクカミへのロンドは{{dmg AS rondo flutter_cs burn full}}まで落ちる。どくどくだまならロンドは落ちないが、毒のダメージが1/16、2/16、3/16と増えていく。ロンドを主力にするなら毒、すてみの代わりとして使い切るなら火傷が向く。</p>';
+  return h + '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-7</b>　ようき A252・持ち物なし。からげんきは状態異常時の威力で計算。</p><p class="prose small" style="margin-top:10px">からげんきはやけどでも威力が落ちず、スキンで{{bp facadest skin}}になる。すてみより約17%強く反動もない。眠り・まひにならないため、ダブルのキノコのほうし（モロバレル・ドーブル）とあくびを無視できる。だまが働くのは1ターン目の終わりからなので、1ターン目はからげんきの威力が{{bp facade skin}}にとどまり、ほうしも防げない。</p><p class="prose small" style="margin-top:6px">ただしかえんだまはロンドの威力も半減させ、ハバタクカミへのロンドは{{dmg AS rondo flutter_cs burn full}}まで落ちる。どくどくだまならロンドは落ちないが、毒のダメージが1/16、2/16、3/16と増えていく。ロンドを主力にするなら毒、すてみの代わりとして使い切るなら火傷が向く。</p>';
 }
 function expSyl() {
   const syl = C.stats('sylveon', 'modest', {hp: 4, spa: 252, spe: 252});
@@ -430,7 +430,7 @@ function expSyl() {
   const newly = ko1[2].filter(n => !ko1[0].includes(n));
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-1</b>　フェアリースキン（威力×1.2）・タイプ一致・ダブルの全体技補正（×0.75）込み。「抜ける相手」は使用率上位の一般的な最速・準速のうち、+2後の素早さより遅い最も速い相手。</p>';
   h += `<p class="prose small" style="margin-top:10px">ロンド1回（+2）で、確定1発の相手に${newly.join('・')}が加わる。持ち物なしでもこの火力で、+2のすばやさ（無補正S252で${E.boost(s1, 2)}）は一覧のすべてを抜く。ロンド2回（+4）では${ko1[4].filter(n => !ko1[2].includes(n)).join('・') || '新たな確定1発はない'}${ko1[4].filter(n => !ko1[2].includes(n)).length ? 'も確定1発になる' : ''}。残る壁は鋼と炎（ガオガエン・ザマゼンタ・ザシアン・サーフゴー）で、ここはドラフィアのロンドも通りにくい。</p>`;
-  h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・テイルアーマー（リキキリン）・まもるで攻撃版ロンドを防ぐ。接地した相手にはロンドが当たらず、上昇も起きない。最も分かりやすい止め方で、いかく版なら止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。ロンドはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
+  h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・テイルアーマー（リキキリン）・まもるで攻撃版ロンドを防ぐ。接地した相手にはロンドが当たらず、上昇も起きない。最も分かりやすい止め方だが、いかく版と、味方のイーブイ系を撃つロンド（§6.5）は止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。ロンドはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
   return h;
 }
 function expES() {
@@ -475,7 +475,8 @@ function expWP() {
   h += `<p class="prose small" style="margin-top:10px">+4のハイパーボイスは、表の${P4.rows.length}体のうち${P4.koHv.join('・')}を確定1発にし、残る${P4.rest.join('・')}も${P4.restN.length === 1 ? P4.restN[0] : '2発以上'}。ドレインキッスは単体技なのでワイドガードに止められず、補助型のロンドで削れたニンフィア（H4、HP${syl.hp}）も、ミライドン（H4）を倒せば${P4.healMir}回復し、HPの${Math.round(P4.healMir / syl.hp * 100)}%を取り戻す。+2のすばやさで相手より先に動けば、回復は相手の攻撃より先に入る。</p>`;
   const sameKO = P4.koBz.join('・') === P4.koHv.join('・');
   h += `<p class="prose small" style="margin-top:6px">グレイシアの+4のふぶきが確定1発にする相手は${sameKO ? 'ハイパーボイスと同じ' : P4.koBz.join('・')}。ニンフィアにない打点は2つある。1つはフェアリー技を半減するモロバレル（HB特化）への抜群で、ふぶきは${rg(P4.amB)}、ハイパーボイスは${rg(P4.amH)}。もう1つはフリーズドライ（水に抜群）で、H252のカイオーガにも${rg(P4.fd)}。</p>`;
-  h += '<p class="prose small" style="margin-top:6px">代わりに、味方撃ちのターンはドラフィアが相手を削らず、撃たれた味方はHPが減ったまま同じターンの攻撃を受ける。ねこだましで怯むとロンドもほけんも空振りになり、味方がまもるで防ぐと攻撃が成功しないので、上昇もほけんも起きない。相手のものまねハーブには、ほけんの分も含めたA・C+4・S+2をまとめて写される（§3.8）。</p>';
+  h += '<p class="prose small" style="margin-top:6px">味方を撃つロンドは相手側に向けた技ではないので、相手のサイコフィールド・テイルアーマー・ビビッドボディ・じょおうのいげん・ファストガードでは止まらない。一方、相手のこのゆびとまれ・いかりのこなが先に動くと、味方を狙ったロンドも引き寄せられる。引き寄せられたロンドが相手に当たれば上昇は起きるが、味方は撃たれないので、ほけんは発動しない。</p>';
+  h += '<p class="prose small" style="margin-top:6px">代わりに、味方撃ちのターンはドラフィアが相手を削らず、撃たれた味方はHPが減ったまま同じターンの攻撃を受ける。急所（1/24）に当たると、補助型のロンドでもH4のニンフィアは{{dmg D4S rondo sylveon_cs crit ko}}、H252のニンフィアも{{dmg D4S rondo sylveon_hc crit ko}}になる（ゆきの下のグレイシアなら急所でも{{dmg D4S rondo glaceon_cs snow crit pct}}）。ねこだましで怯むとロンドもほけんも空振りになり、味方がまもるで防ぐと攻撃が成功しないので、上昇もほけんも起きない。相手のものまねハーブには、ほけんの分も含めたA・C+4・S+2をまとめて写される（§3.8）。</p>';
   return h;
 }
 
