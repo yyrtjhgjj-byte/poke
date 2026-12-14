@@ -1,7 +1,7 @@
 <div class="wrap">
 <header class="mast">
   <div>
-    <div class="labline"><span><b>RONDO LAB</b>　輪舞研究室</span><span>イーブイ系統分岐研究所</span><span>REPORT RL-2026-1103</span><span>REV.9</span></div>
+    <div class="labline"><span><b>RONDO LAB</b>　輪舞研究室</span><span>イーブイ系統分岐研究所</span><span>REPORT RL-2026-1103</span><span>REV.10</span></div>
     <h1 class="title"><span class="name">ドラフィア<span class="ruby">DRAFFIA</span></span><span class="doc">徹底考察レポート</span></h1>
     <p class="abstract-line">SV最終環境（ランクバトル シーズン41・レギュレーションI）を想定し、シングルとダブルでの性能、型、育成論、パーティ、採用率を検証した。数値はすべてLv50の実数値とSVのダメージ計算式による。</p>
     <div class="chips">
@@ -50,26 +50,40 @@
   <!-- 改訂記録：履歴なので数値は固定（トークンにしない）。新しい版を上に足し、最新だけ open で開いておく -->
   <details class="panel rev latest" open>
     <summary>
-      <span class="est">改訂 REV.9</span>
-      <span class="rev-title">REV.8既読者向け：環境データを取り直し、相手の範囲を広げた</span>
+      <span class="est">改訂 REV.10</span>
+      <span class="rev-title">REV.9既読者向け：判定と評価を見直し、味方撃ちの扱いを正した</span>
       <span class="cap">2026.12.14</span>
     </summary>
     <div class="prose small">
-      <p>ロンドの仕様はv7のまま。環境データを2026年12月14日のポケモンバトルデータベースに取り直し、相手の持ち物・性格の採用率から「主流の型」を見直した。シングルの対面表（§2.1）では、ハバタクカミ（ブーストエナジー型とタスキ型で割れる）、連撃ウーラオス（スカーフ型とタスキ型に負ける）、カイオーガ（スカーフ型に負ける）を有利から五分に改めた。対面表は有利8・五分2・不利10から、有利5・五分5・不利10になった。オーロンゲは主流のHD型で計算し直し、キラフロルにはレッドカードとどくげしょうの注記を足した。</p>
-      <p>相手の範囲を広げた。シングルは21位以下から12体、ダブルは上位30体と31位以下の5体を加えた（§2.1・§3.1）。ダブルでは、パオジアンの主流がタスキ型であることと、コライドン・白バドレックス・グラードンの約半数がクリアチャームでいかくが効かないことを数値に入れた。</p>
-      <p>鉢巻型（S-1）とタスキ型（S-5）を同じ基準で比べた実験記録③（§6.4）を加えた。</p>
-      <p>総合評価の根拠を見直した。シングルはB+のまま、予想順位（定着後）を25〜35位から20〜30位に戻した。満タンからの対面の数は減ったが、使用率1位・5位の禁止級を優先度+2で縛れる点と、タスキ型との使い分けを評価に入れた。ダブルはA+・6〜12位のまま。</p>
-      <p>試作構築（§5.2）を組み直した。ダブルの本命を、いかくロンドで黒バドレックスとザマゼンタ(王)を着地させるT-D1にし、竜の加護の構築はT-D4に移した。禁止級を2体入れたT-D2と、1体に絞ったT-D2bを並べた。シングルにはタスキ型の先発構築T-S3を加えた。あわせて、ダブルの所見（§0.1）と役割（§3.2）を、いかくロンドと輪舞ブイズが先に来る順に並べ替えた。</p>
-      <p>ダブルに、イーブイ系9体がロンド1回で得る速さと火力を並べた「輪舞の相棒比較」（§3.5）を加え、以降の節を1つずつ繰り下げた。実験室には、じゃくてんほけんを持たせた味方をロンドで撃つ実験記録④（§6.5）を加え、実験記録をダブルの輪舞に関わるものから並べ直した。ダメージ計算機には型のプリセットを加えた。</p>
+      <p>ロンドの仕様はv7のまま、考察を見直した。</p>
+      <p>味方を撃つスキン版ロンドの扱いを正した。相手のサイコフィールド・テイルアーマー・ファストガードが防ぐのは相手側に向けた技なので、味方を撃つロンドは止まらない。一方、先に動いた相手のこのゆびとまれ・いかりのこなには引き寄せられ、その場合じゃくてんほけんは発動しない。これに合わせて、補助型におくびょう（S178）の選択を加え、急所で味方を倒しうることも書いた（§3.4・§6.5）。</p>
+      <p>シングルの対面表（§2.1）は、テラスタルなしの基準にそろえてカイリューを不利から五分に、2番目に多いいしずえのめんの型に負けるオーガポンを有利から五分に改めた。対面表は有利5・五分5・不利10から、有利4・五分7・不利9になった。タスキ型の列（§6.4）では、ずぶといHB型に押し切られるキラフロルを有利から五分にした。</p>
+      <p>ダブルの関係表（§3.1）では、いかくが効かずD-1に打点のない特殊アタッカー、黒バドレックス・イーユイ・ウルガモスを有利から五分に改めた。これを受けて、ダブルの総合評価をA+からAに、予想順位（定着後）を6〜12位から10〜20位に下げた。シングルはB+・20〜30位のまま。</p>
+      <p>採用率の推計（§7.2）を、型の内訳と食い違わないように直した。タスキ型を12%から20%に上げ、すてみタックルは84%から62%にした。試作構築のT-D4は、ミライドンと同時に並べられないモロバレルをテツノカイナに替えた。ほかに、§2.3の霊獣ランドロス（いかく込みで確定2発）、ものまねハーブといかく版の扱い（§1.7）、オーロンゲの計算を主流のHD型にそろえたことなど、細かな誤りを直した。</p>
     </div>
   </details>
 
   <details class="panel rev rev-past" style="margin-bottom:24px">
     <summary>
       <span class="est">改訂履歴</span>
-      <span class="rev-title">過去の改訂（REV.8〜v2）</span>
+      <span class="rev-title">過去の改訂（REV.9〜v2）</span>
     </summary>
     <div class="rev-list">
+      <details class="rev">
+        <summary>
+          <span class="est">改訂 REV.9</span>
+          <span class="rev-title">REV.8既読者向け：環境データを取り直し、相手の範囲を広げた</span>
+          <span class="cap">2026.12.14</span>
+        </summary>
+        <div class="prose small">
+          <p>ロンドの仕様はv7のまま。環境データを2026年12月14日のポケモンバトルデータベースに取り直し、相手の持ち物・性格の採用率から「主流の型」を見直した。シングルの対面表（§2.1）では、ハバタクカミ（ブーストエナジー型とタスキ型で割れる）、連撃ウーラオス（スカーフ型とタスキ型に負ける）、カイオーガ（スカーフ型に負ける）を有利から五分に改めた。対面表は有利8・五分2・不利10から、有利5・五分5・不利10になった。オーロンゲは主流のHD型で計算し直し、キラフロルにはレッドカードとどくげしょうの注記を足した。</p>
+          <p>相手の範囲を広げた。シングルは21位以下から12体、ダブルは上位30体と31位以下の5体を加えた（§2.1・§3.1）。ダブルでは、パオジアンの主流がタスキ型であることと、コライドン・白バドレックス・グラードンの約半数がクリアチャームでいかくが効かないことを数値に入れた。</p>
+          <p>鉢巻型（S-1）とタスキ型（S-5）を同じ基準で比べた実験記録③（§6.4）を加えた。</p>
+          <p>総合評価の根拠を見直した。シングルはB+のまま、予想順位（定着後）を25〜35位から20〜30位に戻した。満タンからの対面の数は減ったが、使用率1位・5位の禁止級を優先度+2で縛れる点と、タスキ型との使い分けを評価に入れた。ダブルはA+・6〜12位のまま。</p>
+          <p>試作構築（§5.2）を組み直した。ダブルの本命を、いかくロンドで黒バドレックスとザマゼンタ(王)を着地させるT-D1にし、竜の加護の構築はT-D4に移した。禁止級を2体入れたT-D2と、1体に絞ったT-D2bを並べた。シングルにはタスキ型の先発構築T-S3を加えた。あわせて、ダブルの所見（§0.1）と役割（§3.2）を、いかくロンドと輪舞ブイズが先に来る順に並べ替えた。</p>
+          <p>ダブルに、イーブイ系9体がロンド1回で得る速さと火力を並べた「輪舞の相棒比較」（§3.5）を加え、以降の節を1つずつ繰り下げた。実験室には、じゃくてんほけんを持たせた味方をロンドで撃つ実験記録④（§6.5）を加え、実験記録をダブルの輪舞に関わるものから並べ直した。ダメージ計算機には型のプリセットを加えた。</p>
+        </div>
+      </details>
       <details class="rev">
         <summary>
           <span class="est">改訂 REV.8</span>
@@ -173,7 +187,7 @@
       <div class="stack" style="gap:6px">
         <h3>シングル総合</h3>
         <span class="rank">予想使用率　定着後 {{rank S settled}}</span>
-        <p class="small">優先度+2のロンドとハチマキすてみタックルで、コライドン・ミライドンを処理する対面アタッカー。ハバタクカミ・パオジアンもタスキ型でなければ先に落とせる。先制技の打ち合いでは負けないが、鋼と「てんねん」に止まり、返しの強いカイリュー・ミミッキュには満タンから負ける。その取りこぼしはタスキ型（S-5）で拾う。</p>
+        <p class="small">優先度+2のロンドとハチマキすてみタックルで、コライドン・ミライドンを処理する対面アタッカー。ハバタクカミ・パオジアンもタスキ型でなければ先に落とせる。先制技の打ち合いでは負けないが、鋼と「てんねん」に止まり、返しの強いミミッキュ・アカツキガチグマには満タンから負ける。その取りこぼしはタスキ型（S-5）で拾う。</p>
       </div>
     </div>
     <div class="panel verdict">
@@ -399,7 +413,7 @@
         <tr><th class="rowh">あまえる</th><td><span class="chip t-Fairy">妖</span></td><td class="num">★1</td><td class="num">★2</td><td>攻撃-2。いかくより遅いが確実に下げる。</td></tr>
         <tr><th class="rowh">みがわり</th><td><span class="chip t-Normal">ノ</span></td><td class="num">★1</td><td class="num">★1</td><td>H252で{{stat S4 hp4}}消費。耐久が低く使いにくい。</td></tr>
         <tr><th class="rowh">うそなき</th><td><span class="chip t-Dark">悪</span></td><td class="num">—</td><td class="num">★1</td><td>特殊の味方を補助。いたずらごころがないため遅い。</td></tr>
-        <tr><th class="rowh">バトンタッチ</th><td><span class="chip t-Normal">ノ</span></td><td class="num">★1</td><td class="num">—</td><td>竜舞の引き継ぎ専用。ロンドと役割が重なる。</td></tr>
+        <tr><th class="rowh">バトンタッチ</th><td><span class="chip t-Normal">ノ</span></td><td class="num">★1</td><td class="num">—</td><td>竜舞の引き継ぎ用。いかく型には、紙耐久のエースを後攻交代で無傷で出す手段。</td></tr>
       </tbody>
     </table>
   </div>
@@ -414,6 +428,7 @@
       <li>「味方の場のイーブイの進化系」にドラフィア自身は含まず、イーブイ自身は含む。へんしん・イリュージョンで姿を写したポケモンは含まない。シングルでは場の味方への上昇は起きない。スキン版の上昇は攻撃が成功したとき（相手のみがわり・ばけのかわ・アイスフェイスに当たった場合、味方のイーブイ系を攻撃した場合を含む）に起き、防がれた場合や怯んだ場合は起きない。隣の味方が同じターンにまもるを使っていても、どちらの版でも上昇は届く。</li>
       <li>ロンドの分岐（スキン版・いかく版）は元の特性で決まる。特性を消された場合（いえき・かがくへんかガス）も、別の特性に変えられた場合（スキルスワップ等）も変わらない。消されたドラゴンスキンはノーマル技に働かない。</li>
       <li>いかく版で後から出るイーブイ系の上昇は合計A+1・C+1・S+2。控えがいない場合は、味方への上昇だけ起きて交代しない。拘束（かげふみ・ありじごく等）からは抜けられる。</li>
+      <li>相手のものまねハーブ・びんじょうは、1つの技の間に起きた上昇をまとめて写す。味方を撃つスキン版でじゃくてんほけんが発動したときは、A・C+4・S+2をまとめて写す。いかく版では交代が技の後に行われるので、ものまねハーブは場の味方の上昇（A・C・S+2）を写した時点で使い切り、後から出るポケモンの上昇は写さない。使い切らないびんじょうは、後から出る分も写す。</li>
       <li>ドラゴニックロンドは踊り技・非接触。踊り技はスキン版・いかく版の両方に付くと解釈する。ドラフィア以外（おどりこ・スケッチ・まねっこ・ものまね、へんしん中のメタモン）が使うと失敗する。</li>
       <li>習得技は§1.6の一覧（まもる・みがわりを含む）の範囲で検討し、テラバースト等の汎用技は扱わない。体重は13.8kgだが、体重に依存する技（けたぐり・くさむすび等）は扱わない。</li>
       <li>環境データはシーズン41（レギュレーションI、禁止級伝説2体まで）。使用率と型の採用率はポケモンバトルデータベースの集計（2026年12月14日更新）を参照（§7 参考資料）。</li>
@@ -443,26 +458,26 @@
         <tr><td class="num">2</td><th class="rowh">パオジアン</th><td><span class="v v-mid">五分</span></td><td>ロンド（+2）はこおりのつぶて（+1）より先に動き、{{dmg S1 rondo chienpao_as ko}}。ただし持ち物で最も多いタスキ型はロンドを耐え、返しのつららおとしでH4を{{hit S1 pao_icicle_none ko}}。タスキ型にはS-5なら勝てる。</td></tr>
         <tr><td class="num">3</td><th class="rowh">ディンルー</th><td><span class="v v-bad">不利</span></td><td>HB特化にすてみ{{dmg S1 doubleedge tinglu_hb pct}}。カタストロフィとふきとばしで流される。</td></tr>
         <tr><td class="num">4</td><th class="rowh">黒バドレックス</th><td><span class="v v-bad">不利</span></td><td>素早さは{{spcmp S1 calyrexs timid 252}}で、アストラルビット（H4に{{hit S1 cs_barrage pct}}・{{hit S1 cs_barrage ko}}）を先に受け、かみくだく（{{dmg S1 crunch calyrexs_cs ko}}）を撃つ前に落ちる。テラスノーマルで無効化するか、S-5のタスキで耐えれば勝てる。</td></tr>
-        <tr><td class="num">5</td><th class="rowh">ミライドン</th><td><span class="v v-good">有利</span></td><td>先制ロンドでH4に{{dmg S1 rondo miraidon_cs full}}。テラスフェアリーでも抜群のまま{{dmg S1 rondo miraidon_cs tt=Fairy ko}}。</td></tr>
+        <tr><td class="num">5</td><th class="rowh">ミライドン</th><td><span class="v v-good">有利</span></td><td>先制ロンドでH4に{{dmg S1 rondo miraidon_cs full}}。テラスフェアリーでも抜群のまま{{dmg S1 rondo miraidon_cs tt=Fairy ko}}。H252（ひかえめ）には{{dmg S1 rondo miraidon_h full}}で、耐えられると返しで落ちる。</td></tr>
         <tr><td class="num">6</td><th class="rowh">ハバタクカミ</th><td><span class="v v-mid">五分</span></td><td>先制ロンドで{{dmg S1 rondo flutter_cs ko}}。テラスノーマル・じめんでも{{dmg S1 rondo flutter_cs tt=Normal full}}。ただし持ち物はブーストエナジーとタスキで割れ、タスキ型はロンドを耐えて、返しのムーンフォースでH4を{{hit S1 fm_moon_timid ko}}。タスキ型にはS-5なら勝てる。</td></tr>
         <tr><td class="num">7</td><th class="rowh">連撃ウーラオス</th><td><span class="v v-mid">五分</span></td><td>持ち物はハチマキ・スカーフ・タスキ・パンチグローブで割れる。ハチマキ型・グローブ型には、素早さで{{spcmp S1 urshifur adamant 252}}になり、すてみがH4に{{dmg S1 doubleedge urshifur_as full}}。スカーフ型はロンド（{{dmg S1 rondo urshifur_as pct}}）を耐えて、上からインファイト（{{hit S1 ursr_cc full}}）を撃つ。タスキ型はすてみを耐え、反動で減ったところをインファイトで落としてくる。</td></tr>
         <tr><td class="num">8</td><th class="rowh">霊獣ランドロス</th><td><span class="v v-bad">不利</span></td><td>いかくで攻撃が下がり、HB特化へのすてみは{{dmg S1 doubleedge landot_hb stage=-1 pct}}。すてみの反動とゴツゴツメットでこちらも削れ、HB特化のじしんでも{{hit S1 lando_eq_hb pct}}受けるため、1ターン目でほぼ倒れる。</td></tr>
         <tr><td class="num">9</td><th class="rowh">ヘイラッシャ</th><td><span class="v v-bad">不利</span></td><td>てんねんで竜舞が無効。すてみ{{dmg S1 doubleedge dondozo_hb pct}}。あくびとじわれ。</td></tr>
         <tr><td class="num">10</td><th class="rowh">ホウオウ</th><td><span class="v v-bad">不利</span></td><td>HB特化にすてみ{{dmg S1 doubleedge hooh_hb pct}}。さいせいりょくとせいなるほのおのやけどで受けられる。</td></tr>
         <tr><td class="num">11</td><th class="rowh">ザシアン(王)</th><td><span class="v v-bad">不利</span></td><td>すてみは無効、ロンドは{{dmg S1 rondo zacianc_as pct}}。+1じゃれつくは{{hit S1 zac_pr full}}。</td></tr>
-        <tr><td class="num">12</td><th class="rowh">カイリュー</th><td><span class="v v-bad">不利</span></td><td>素早さは{{spcmp S1 dragonite jolly 252}}で先にロンドを撃てるが、マルチスケイルでH252に{{dmg S1 rondo dragonite_h pct}}。返しのハチマキげきりんで{{hit S1 dnite_outrage ko}}、テラスノーマルのしんそくでも{{hit S1 dnite_es ko}}。S-5なら2発目のロンド（{{dmg S5 rondo dragonite_h nofinal pct}}）で勝てる。</td></tr>
+        <tr><td class="num">12</td><th class="rowh">カイリュー</th><td><span class="v v-mid">五分</span></td><td>素早さは{{spcmp S1 dragonite adamant 0}}。すてみはマルチスケイル込みのH252に{{dmg S1 doubleedge dragonite_h ko}}で、ハチマキのしんそく（{{hit S1 dnite_es_nt pct}}）は耐える。ただし、しんそくを受けてからすてみで倒すと、反動でこちらも倒れる。ロンドを2回撃つ手は、しんそくには勝つが、1発目（{{dmg S1 rondo dragonite_h pct}}）のあとのげきりん（{{hit S1 dnite_outrage ko}}）に負ける。ゴツゴツメットのHB型には、すてみが{{dmg S1 doubleedge dragonite_hb pct}}で2発かかる。読み合いと型で割れる。S-5なら2発目のロンド（{{dmg S5 rondo dragonite_h nofinal pct}}）で勝てる。</td></tr>
         <tr><td class="num">13</td><th class="rowh">キラフロル</th><td><span class="v v-good">有利</span></td><td>すてみで{{dmg S1 doubleedge glimmora_cs ko}}（タスキ以外）。返しのパワージェムは{{hit S1 glim_gem pct}}。ずぶといHB型（すてみ{{dmg S1 doubleedge glimmora_hb pct}}）は耐えて、どくげしょうでこちらの場にどくびしを撒き、レッドカードでこちらを交代させる。1対1では勝つが、ステルスロックとどくびしの負担が後続に残る。</td></tr>
         <tr><td class="num">14</td><th class="rowh">アカツキガチグマ</th><td><span class="v v-bad">不利</span></td><td>素早さは{{spcmp S1 ursalunab modest 0}}で先に動けるが、H252へのすてみは{{dmg S1 doubleedge ursalunab_h pct}}で落とせず、返しのブラッドムーンでH4は{{hit S1 ursb_bm ko}}。</td></tr>
         <tr><td class="num">15</td><th class="rowh">ミミッキュ</th><td><span class="v v-bad">不利</span></td><td>ばけのかわで1回止まり、返しのじゃれつくでH4は{{hit S1 mimi_pr ko}}。2発目のロンド（{{dmg S1 rondo mimikyu_as ko}}）を撃つ前に落ちる。S-5ならタスキで耐えて2発目が間に合う。</td></tr>
         <tr><td class="num">16</td><th class="rowh">オーロンゲ</th><td><span class="v v-good">有利</span></td><td>主流のHD型（しんちょう）にはロンドで{{dmg S1 rondo grimmsnarl_hd full}}、HB特化にも{{dmg S1 rondo grimmsnarl_hb full}}。優先度+2のロンドは、いたずらごころの壁（+1）より先に入る。</td></tr>
         <tr><td class="num">17</td><th class="rowh">グライオン</th><td><span class="v v-mid">五分</span></td><td>すてみ{{dmg S1 doubleedge gliscor_hb pct}}。ポイズンヒールと毒で長引くと不利。</td></tr>
-        <tr><td class="num">18</td><th class="rowh">オーガポン</th><td><span class="v v-good">有利</span></td><td>かまど・いどのめんのツタこんぼう（炎・水）と草技は半減。すてみはH4に{{dmg S1 doubleedge ogerpon_as ko}}。最速同士は{{spcmp S1 ogerpon jolly 252}}。いしずえのめんの型だけは、がんじょうで1発耐えて、岩のツタこんぼうやじゃれつくで返してくる。</td></tr>
+        <tr><td class="num">18</td><th class="rowh">オーガポン</th><td><span class="v v-mid">五分</span></td><td>かまど・いどのめんのツタこんぼう（炎・水）と草技は半減。すてみはH4に{{dmg S1 doubleedge ogerpon_as ko}}。最速同士は{{spcmp S1 ogerpon jolly 252}}。2番目に多いいしずえのめんの型には負ける。がんじょうで1発耐えられ、反動で削れたところを岩のツタこんぼう（{{hit S1 oger_cudgel_rock pct}}）で返される。先にロンドを撃っても、じゃれつく（{{hit S1 oger_playrough ko}}）で落ちる。</td></tr>
         <tr><td class="num">19</td><th class="rowh">カイオーガ</th><td><span class="v v-mid">五分</span></td><td>持ち物はチョッキとスカーフで割れる。チョッキ型には、素早さで{{spcmp S1 kyogre modest 252}}になり、H252にすてみ{{dmg S1 doubleedge kyogre_h full}}。スカーフ型は上から来て、持ち物補正のないれいとうビームでも{{hit S1 kyo_icebeam ko}}。</td></tr>
         <tr><td class="num">20</td><th class="rowh">キョジオーン</th><td><span class="v v-bad">不利</span></td><td>すてみ{{dmg S1 doubleedge garganacl_hb pct}}。しおづけで削られ続ける。</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="cap" style="margin-top:8px"><b>表2-1</b>　{{tally tbl-s-match}}。上位の禁止級アタッカーに強く、受けポケモンと鋼に弱い。返しの強い相手（カイリュー・ミミッキュ・アカツキガチグマ）にも、満タンから殴り合うと負ける。タスキ型で勝敗が割れるパオジアン・ハバタクカミは、S-5なら勝てる（§6.4 実験記録③）。</p>
+  <p class="cap" style="margin-top:8px"><b>表2-1</b>　{{tally tbl-s-match}}。上位の禁止級アタッカーに強く、受けポケモンと鋼に弱い。返しの強い相手（ミミッキュ・アカツキガチグマ）にも、満タンから殴り合うと負ける。タスキ型で勝敗が割れるパオジアン・ハバタクカミは、S-5なら勝てる（§6.4 実験記録③）。</p>
 
   <p class="prose small muted" style="margin:20px 0 12px">21位以下から、ロンドの通り方にかかわる12体。判定の基準は表2-1と同じで、表2-1の集計には含めない。</p>
   <div class="scroll">
@@ -480,7 +495,7 @@
         <tr><td class="num">30</td><th class="rowh">ムゲンダイナ</th><td><span class="v v-mid">五分</span></td><td>素早さに振らない耐久型（ひかえめ・おだやか、S{{spe eternatus modest 0}}）には先手のすてみが{{dmg S1 doubleedge eternatus_hc ko}}。おくびょうでHPと素早さに振る型（S{{spe eternatus timid 252}}）には先手を取られ、ロンドも{{dmg S1 rondo eternatus_h pct}}で届かず、返しのダイマックスほうで{{hit S1 eter_dmax_hs ko}}。</td></tr>
         <tr><td class="num">32</td><th class="rowh">ドドゲザン</th><td><span class="v v-bad">不利</span></td><td>ロンドもすてみも鋼で半減し、すてみは{{dmg S1 doubleedge kingambit_ha pct}}。返しのドゲザンは{{hit S1 gambit_kowtow pct}}で、先制のふいうちもある。</td></tr>
         <tr><td class="num">36</td><th class="rowh">テツノツツミ</th><td><span class="v v-good">有利</span></td><td>ロンドは氷に抜群で{{dmg S1 rondo ironbundle_cs ko}}。ブーストエナジーで上を取られても先に入る。タスキ型だけは耐えて、返しのフリーズドライで{{hit S1 bundle_fd ko}}。</td></tr>
-        <tr><td class="num">39</td><th class="rowh">サーフゴー</th><td><span class="v v-mid">五分</span></td><td>ロンドもすてみも鋼で半減。抜群のかみくだくで{{dmg S1 crunch gholdengo_h full}}。返しのゴールドラッシュは{{hit S1 ghold_mir full}}で、乱数で勝敗が分かれる。スカーフ型には上を取られる。</td></tr>
+        <tr><td class="num">39</td><th class="rowh">サーフゴー</th><td><span class="v v-mid">五分</span></td><td>ロンドもすてみも鋼で半減し、抜群のかみくだくが頼り。勝敗は型で割れる。ずぶといHB型には{{dmg S1 crunch gholdengo_hb pct}}で、返しのゴールドラッシュ（{{hit S1 ghold_mir_hb pct}}）より先に2発入る。おくびょうのH4型には{{dmg S1 crunch gholdengo_cs full}}で、返し（{{hit S1 ghold_mir_timid full}}）を耐えれば2発目が先に入る。ひかえめのH252型には{{dmg S1 crunch gholdengo_h pct}}で、返しのゴールドラッシュが{{hit S1 ghold_mir full}}。スカーフ型には上を取られ、メガネ型には{{hit S1 ghold_mir_specs ko}}。</td></tr>
       </tbody>
     </table>
   </div>
@@ -688,7 +703,7 @@
       <tbody>
         <tr><td class="num">1</td><th class="rowh">ミライドン</th><td><span class="v v-mid">相方／警戒</span></td><td>イナズマドライブ半減、メガネのマジカルシャイン（全体）は{{hit D1 mir_gleam_specs_d pct}}（{{hit D1 mir_gleam_specs_d surv}}）だが、テラスフェアリーなら{{hit D1 mir_gleam_tf_d ko}}で、テラスはがねで受ける。非メガネのりゅうせいぐんは{{hit D1 mir_draco full}}、ハバンのみなら{{hit D1 mir_draco haban full}}。味方ならエールの最良の相手。</td></tr>
         <tr><td class="num">2</td><th class="rowh">ガオガエン</th><td><span class="v v-mid">競合／併用</span></td><td>いかく役同士。ねこだましはおんみつマントで無効にできる。併用すると二重いかくサイクルになる（3.3）。</td></tr>
-        <tr><td class="num">3</td><th class="rowh">黒バドレックス</th><td><span class="v v-good">有利</span></td><td>メガネのアストラルビット（全体）は{{hit D1 cs_barrage_specs_d pct}}（{{hit D1 cs_barrage_specs_d surv}}）。スキン型（D-3）のかみくだくは{{dmg D3 crunch calyrexs_cs ko}}だが、持ち物の約半分を占めるタスキには耐えられる。</td></tr>
+        <tr><td class="num">3</td><th class="rowh">黒バドレックス</th><td><span class="v v-mid">五分</span></td><td>特殊アタッカーなのでいかくが効かず、D-1には打点がない。アストラルビット（全体）は、いのちのたまで{{hit D1 cs_barrage_lo_d pct}}、メガネなら{{hit D1 cs_barrage_specs_d pct}}（{{hit D1 cs_barrage_specs_d surv}}）。スキン型（D-3）のかみくだくは{{dmg D3 crunch calyrexs_cs ko}}だが、素早さで負け（{{spcmp D3 calyrexs timid 252}}）、持ち物の約半分を占めるタスキには耐えられる。</td></tr>
         <tr><td class="num">4</td><th class="rowh">連撃ウーラオス</th><td><span class="v v-good">有利</span></td><td>すいりゅうれんだ半減。ハチマキインファイトはいかく込みで{{hit D1 ursr_cc_band pct}}（{{hit D1 ursr_cc_band surv}}）。急所技にいかくが効かない点は注意。</td></tr>
         <tr><td class="num">5</td><th class="rowh">白バドレックス</th><td><span class="v v-bad">不利</span></td><td>ブリザードランス（全体）が最大の脅威。持ち物の約半分を占めるクリアチャームにはいかくが効かず、{{hit D1 ci_lance_d nointim ko}}。いかくが入れば{{hit D1 ci_lance_d full}}、テラスはがねなら{{hit D1 ci_lance_d nointim tera=Steel pct}}。トリル下ではロンドの素早さ上昇が逆効果。</td></tr>
         <tr><td class="num">6</td><th class="rowh">ザマゼンタ(王)</th><td><span class="v v-bad">不利</span></td><td>ボディプレスにいかくが効かない（{{hit D1 zama_bp_d pct}}）。こちらの技はすべて半減以下。ただしテラスの半数はドラゴンで、切られると鋼の耐性が消え、スキン型のロンド・すてみが抜群になる。</td></tr>
@@ -709,9 +724,9 @@
         <tr><td class="num">21</td><th class="rowh">イエッサン♀</th><td><span class="v v-mid">五分</span></td><td>サイコメイカーのサイコフィールドで、スキン型のロンドは接地した相手に失敗する。いかく版は変化技なので、味方への上昇と交代は止まらない。このゆびとまれとトリックルームも使う。</td></tr>
         <tr><td class="num">22</td><th class="rowh">テツノカイナ</th><td><span class="v v-good">有利</span></td><td>とつげきチョッキの物理アタッカーで、いかくが効く。ワイルドボルトは半減。</td></tr>
         <tr><td class="num">23</td><th class="rowh">ドーブル</th><td><span class="v v-mid">五分</span></td><td>キノコのほうしとこのゆびとまれ。ようきでも素早さは{{spe smeargle jolly 252}}で、スキン型のロンドが先に入る。タスキとムラっけで居座る。</td></tr>
-        <tr><td class="num">24</td><th class="rowh">イーユイ</th><td><span class="v v-good">有利</span></td><td>ねっぷう・オーバーヒートは半減。スキン型（D-3）のすてみで{{dmg D3 doubleedge chiyu_cs ko}}。</td></tr>
+        <tr><td class="num">24</td><th class="rowh">イーユイ</th><td><span class="v v-mid">五分</span></td><td>ねっぷう・オーバーヒートは半減するが、特殊アタッカーなのでいかくが効かず、D-1には打点がない。あくのはどう（わざわいのたま込み）は{{hit D1 chiyu_dp_d pct}}。持ち物の7割はスカーフで、スキン型（D-3）より速い（{{spcmp D3 chiyu modest 252 x1.5}}）。D-3のすてみは{{dmg D3 doubleedge chiyu_cs ko}}。</td></tr>
         <tr><td class="num">25</td><th class="rowh">リキキリン</th><td><span class="v v-mid">五分</span></td><td>テイルアーマーで、リキキリンと隣への先制技が止まる（スキン型のロンドも）。いかく版は変化技なので止まらない。トリックルームの下では、ロンドの素早さ上昇が逆効果。</td></tr>
-        <tr><td class="num">26</td><th class="rowh">ウルガモス</th><td><span class="v v-good">有利</span></td><td>ほのおのまい・ねっぷうは半減。いかりのこなは優先度+2だが、最速でも{{spe volcarona timid 252}}で、D-3・D-4（{{setspe D3}}）のロンドが先に入る。おいかぜ・トリル下では吸われるが、ロンドは非接触でほのおのからだは受けない。</td></tr>
+        <tr><td class="num">26</td><th class="rowh">ウルガモス</th><td><span class="v v-mid">五分</span></td><td>ほのおのまい・ねっぷうは半減するが、特殊アタッカーなのでいかくが効かず、D-1には打点がないため、ちょうのまいを積まれやすい。いかりのこなは優先度+2だが、最速でも{{spe volcarona timid 252}}で、D-3・D-4（{{setspe D3}}）のロンドが先に入る。おいかぜ・トリル下では吸われるが、ロンドは非接触でほのおのからだは受けない。</td></tr>
         <tr><td class="num">27</td><th class="rowh">カイリュー</th><td><span class="v v-bad">不利</span></td><td>最多の特性せいしんりょくで、いかくが効かない。ハチマキげきりんは{{hit D1 dnite_outrage nointim ko}}、テラスノーマルのしんそくでも{{hit D1 dnite_es nointim pct}}。</td></tr>
         <tr><td class="num">28</td><th class="rowh">一撃ウーラオス</th><td><span class="v v-mid">五分</span></td><td>あんこくきょうだは必ず急所に当たり、いかくを無視する。ハチマキ型は{{hit D1 urss_wb_band_d ko}}だが、タスキ・スカーフ型なら耐える。ふかしのこぶしで、まもるも貫く。</td></tr>
         <tr><td class="num">29</td><th class="rowh">テラパゴス</th><td><span class="v v-mid">五分</span></td><td>テラスシェルで、満タンのときは受ける技がすべていまひとつになる（ロンドも）。テラクラスターは特殊で、いかくが効かない。</td></tr>
@@ -863,7 +878,7 @@
           <li>ねこだましで怯むと上昇が起きないため、持ち物はおんみつマント。ロンドの対象にまもるを合わせられたときも上昇しないので、対象は2体で散らす。</li>
           <li>まもる・サイコフィールドを避けたいときは、D-1（いかく版）で組む。変化技なので、まもる・サイコフィールド・テイルアーマーに防がれず、退く前に隣のイーブイ系へ+2を渡せる。後から出るイーブイ系もA+1・C+1・S+2で着地する。D-4のままでも、隣のイーブイ系を撃つロンドは相手側に向けた技ではないので、相手のサイコフィールド・テイルアーマーには止められない（§6.5）。</li>
           <li>ニンフィアがまもるを使っていても上昇は届く。1ターン目にニンフィアはまもる、ドラフィアはロンドとすれば、ニンフィアは無傷のまま+2になる。</li>
-          <li>ロンドで隣のニンフィアを撃っても上がる。じゃくてんほけんを持たせれば、ほけんと合わせてA・C+4・S+2になる。ただしこの型のロンドはH252 C252のニンフィアに{{dmg D4 rondo sylveon_hc full}}なので、こうげきを下げた補助型（おだやか・こうげきの個体値0）と組む。補助型のロンドは、すばやさに振ったニンフィア（H4）にも{{dmg D4S rondo sylveon_cs pct}}で、{{dmg D4S rondo sylveon_cs surv}}（§6.5 実験記録④）。上がったニンフィアは、単体技のドレインキッスならワイドガードに止められず、削れたHPも回復できる。</li>
+          <li>ロンドで隣のニンフィアを撃っても上がる。じゃくてんほけんを持たせれば、ほけんと合わせてA・C+4・S+2になる。ただしこの型のロンドはH252 C252のニンフィアに{{dmg D4 rondo sylveon_hc full}}なので、こうげきを下げた補助型（おだやか・こうげきの個体値0。速い誘導より先に撃つなら、おくびょうでS{{spe draffia timid 252}}）と組む。補助型のロンドは、すばやさに振ったニンフィア（H4）にも{{dmg D4S rondo sylveon_cs pct}}で、{{dmg D4S rondo sylveon_cs surv}}（§6.5 実験記録④）。上がったニンフィアは、単体技のドレインキッスならワイドガードに止められず、削れたHPも回復できる。</li>
           <li>グレイシアでも同じことができる。こおりタイプなのでロンドは抜群で入り、ほけんが発動する。防御{{base glaceon def}}で、この型のままでもH252 C252のグレイシアには{{dmg D4 rondo glaceon_hc full}}。ゆきの下では防御が1.5倍になり、{{dmg D4 rondo glaceon_hc snow pct}}まで下がる。</li>
           <li>相手のものまねハーブには、ほけんの分も含めたA・C+4・S+2をまとめて写される。</li>
         </ul>
@@ -892,7 +907,7 @@
       <li><b>トリックルーム。</b> 白バドレックス・ルナアーラの構築には、ロンドの素早さ上昇が逆効果（ブイズへのA・C上昇は有効なまま）。トリル下ではまもるとてだすけで支援する。</li>
       <li><b>ワイドガード・おいかぜ。</b> ザマゼンタ(王)（6位）・ルナアーラ（10位）のワイドガードは、上がったニンフィアのハイパーボイス（全体）を止める。単体技のドレインキッスなら止まらない。エルフーン（7位）・トルネロス（14位）のおいかぜの下では、素早さ{{spe sylveon modest 252}}を超える相手が+2のニンフィアより速くなる。</li>
       <li><b>いかく被り。</b> スキン型は相手のガオガエン・ランドロスに火力を下げられる。クリアチャームで対策する。</li>
-      <li><b>ものまねハーブ。</b> 持たせた相手は、ブイズがロンドで得たA・C・S+2をそのまま写し、同じ条件で殴り合える。とくせい「びんじょう」も同じ。</li>
+      <li><b>ものまねハーブ。</b> 持たせた相手は、ブイズがロンドで得たA・C・S+2をそのまま写し、同じ条件で殴り合える。とくせい「びんじょう」も同じ。いかく版のときは、場の味方の分を写した時点でハーブを使い切り、後から出るイーブイ系の分は写さない（びんじょうは写す）。</li>
       <li><b>かがくへんかガス。</b> マタドガス（ガラル、49位）と並ぶと特性が消え、いかくは出ず、スキン型のすてみタックルもドラゴンにならない。ロンドは元の特性どおりに働き、スキン型のロンドはマタドガス（どく・フェアリー）にも抜群で入る。いかく型はロンドの交代とエールで役目を果たせる。</li>
     </ul>
   </div>
@@ -1014,7 +1029,7 @@
         <div class="mon"><span class="who">ガオガエン<small>ゴツゴツメット</small></span><span class="role">ねこだまし・すてゼリフ。ドラフィアと交互にいかくを入れる。氷技の受け。</span></div>
         <div class="mon"><span class="who">ゴリランダー<small>とつげきチョッキ</small></span><span class="role">グラスメイカーでサイコフィールドを上書きし、ねこだましとグラススライダー。カイオーガの水技を受ける。</span></div>
         <div class="mon"><span class="who">トルネロス<small>メンタルハーブ</small></span><span class="role">いたずらごころのおいかぜ・ちょうはつ。メンタルハーブで、受けたちょうはつを1回解く。</span></div>
-        <p class="small muted">先発例：ドラフィア＋ガオガエン（後発 ザマゼンタ(王)＋黒バドレックス）</p>
+        <p class="small muted">先発例：ドラフィア＋黒バドレックス（後発 ザマゼンタ(王)＋ガオガエン）</p>
       </div>
     </article>
     <article class="setcard">
@@ -1023,7 +1038,7 @@
         <p class="small">ガオガエンとドラフィアのいかくを交互に入れ、ピントレンズのコライドンが急所でいかくを無視して殴る。2体目の禁止級のルナアーラが、ワイドガードで白バドレックスのブリザードランスやミライドンのマジカルシャインを止める。</p>
         <div class="mon me"><span class="who">ドラフィア<small>D-1 いかくロンド・ハバンのみ</small></span><span class="role">いかく・エール・ロンド。水技の受け。ハバンのみで竜技を1回軽くする。</span></div>
         <div class="mon"><span class="who">ガオガエン<small>オボン</small></span><span class="role">ねこだまし・すてゼリフ。氷技の受け。</span></div>
-        <div class="mon"><span class="who">コライドン<small>禁止級・ピントレンズ</small></span><span class="role">急所アクセルブレイクは相手のいかく込みでも高火力。</span></div>
+        <div class="mon"><span class="who">コライドン<small>禁止級・ピントレンズ</small></span><span class="role">急所アクセルブレイクは相手のいかく込みでも高火力。エールはテラスタル（炎）の前に受ける（先に炎になると竜でなくなり、急所ランクは+1止まり）。</span></div>
         <div class="mon"><span class="who">ルナアーラ<small>禁止級・パワフルハーブ</small></span><span class="role">ワイドガードで全体技を止める。シャドーレイと、パワフルハーブで1ターンで撃つメテオビーム。</span></div>
         <div class="mon"><span class="who">ハバタクカミ<small>ブーストエナジー</small></span><span class="role">晴れでこだいかっせい（晴れがないときはブーストエナジーで発動する）。全体技要員。</span></div>
         <div class="mon"><span class="who">エルフーン<small>きあいのタスキ</small></span><span class="role">おいかぜ・アンコール。</span></div>
@@ -1036,7 +1051,7 @@
         <p class="small">T-D2の禁止級をコライドン1体に絞り、ルナアーラの枠をオーガポン（竈）に回した対案。2体目の禁止級の強さを手放す代わりに、このゆびとまれで隣のコライドンかドラフィアを守り、晴れの炎技を増やして、いかく・エール・ロンドの連携を突き詰める。</p>
         <div class="mon me"><span class="who">ドラフィア<small>D-1 いかくロンド・ハバンのみ</small></span><span class="role">いかく・エール・ロンド。水技の受け。</span></div>
         <div class="mon"><span class="who">ガオガエン<small>オボン</small></span><span class="role">ねこだまし・すてゼリフ。氷技の受け。</span></div>
-        <div class="mon"><span class="who">コライドン<small>禁止級・ピントレンズ</small></span><span class="role">急所アクセルブレイクは相手のいかく込みでも高火力。</span></div>
+        <div class="mon"><span class="who">コライドン<small>禁止級・ピントレンズ</small></span><span class="role">急所アクセルブレイクは相手のいかく込みでも高火力。エールはテラスタル（炎）の前に受ける（先に炎になると竜でなくなり、急所ランクは+1止まり）。</span></div>
         <div class="mon"><span class="who">ハバタクカミ<small>ブーストエナジー</small></span><span class="role">晴れでこだいかっせい（晴れがないときはブーストエナジーで発動する）。全体技要員。</span></div>
         <div class="mon"><span class="who">オーガポン（竈）<small>かまどのめん</small></span><span class="role">このゆびとまれ。晴れの炎技。</span></div>
         <div class="mon"><span class="who">エルフーン<small>きあいのタスキ</small></span><span class="role">おいかぜ・アンコール。</span></div>
@@ -1065,7 +1080,7 @@
         <div class="mon"><span class="who">黒バドレックス<small>禁止級・いのちのたま</small></span><span class="role">2体目の特殊禁止級。ミライドンと並べて全体技。</span></div>
         <div class="mon"><span class="who">連撃ウーラオス<small>タスキ</small></span><span class="role">ザマゼンタ・ドドゲザン（鋼）への打点。</span></div>
         <div class="mon"><span class="who">トルネロス<small>おんみつマント</small></span><span class="role">おいかぜ。ちょうはつ合戦の受け持ち。</span></div>
-        <div class="mon"><span class="who">モロバレル<small>オボン</small></span><span class="role">いかりのこなで、エールを撃つターンを作る。</span></div>
+        <div class="mon"><span class="who">テツノカイナ<small>とつげきチョッキ</small></span><span class="role">ねこだまし。エレキフィールドでクォークチャージが発動する。カイオーガに電気、ザマゼンタ・ドドゲザンに格闘の打点。</span></div>
         <p class="small muted">先発例：ドラフィア＋ミライドン（後発 黒バド＋ウーラオス）</p>
       </div>
     </article>
@@ -1170,20 +1185,20 @@
         <tr><td class="num">9</td><th class="rowh">ヘイラッシャ</th><td><span class="v v-bad c1">不利</span></td><td><span class="v v-bad c5">不利</span></td><td>どちらの型も火力が足りない。</td></tr>
         <tr><td class="num">10</td><th class="rowh">ホウオウ</th><td><span class="v v-bad c1">不利</span></td><td><span class="v v-bad c5">不利</span></td><td>どちらの型も火力が足りない。</td></tr>
         <tr><td class="num">11</td><th class="rowh">ザシアン(王)</th><td><span class="v v-bad c1">不利</span></td><td><span class="v v-bad c5">不利</span></td><td>S-5のロンドは{{dmg S5 rondo zacianc_as pct}}で、2発でも落とせない。</td></tr>
-        <tr><td class="num">12</td><th class="rowh">カイリュー</th><td><span class="v v-bad c1">不利</span></td><td><span class="v v-good c5">有利</span></td><td>げきりんをタスキで耐え、マルチスケイルの消えた2発目のロンド（{{dmg S5 rondo dragonite_h nofinal pct}}）で落とす。</td></tr>
-        <tr><td class="num">13</td><th class="rowh">キラフロル</th><td><span class="v v-good c1">有利</span></td><td><span class="v v-good c5">有利</span></td><td>のしかかり（{{dmg S5 bodyslam glimmora_cs pct}}）とロンドの2発で落とし、返しのパワージェムは耐える。</td></tr>
+        <tr><td class="num">12</td><th class="rowh">カイリュー</th><td><span class="v v-mid c1">五分</span></td><td><span class="v v-good c5">有利</span></td><td>げきりんをタスキで耐え、マルチスケイルの消えた2発目のロンド（{{dmg S5 rondo dragonite_h nofinal pct}}）で落とす。</td></tr>
+        <tr><td class="num">13</td><th class="rowh">キラフロル</th><td><span class="v v-good c1">有利</span></td><td><span class="v v-mid c5">五分</span></td><td>CS型は、のしかかり（{{dmg S5 bodyslam glimmora_cs pct}}）とロンドの2発で落とし、返しのパワージェムは耐える。ずぶといHB型にはのしかかりが{{dmg S5 bodyslam glimmora_hb pct}}しか入らず、パワージェム（{{hit S5 glim_gem_hb pct}}）に2発で押し切られる。</td></tr>
         <tr><td class="num">14</td><th class="rowh">アカツキガチグマ</th><td><span class="v v-bad c1">不利</span></td><td><span class="v v-bad c5">不利</span></td><td>H252へののしかかりは{{dmg S5 bodyslam ursalunab_h pct}}で、2発でも落とせない。</td></tr>
         <tr><td class="num">15</td><th class="rowh">ミミッキュ</th><td><span class="v v-bad c1">不利</span></td><td><span class="v v-good c5">有利</span></td><td>ばけのかわを剥がしたあとのじゃれつくをタスキで耐え、2発目のロンドで{{dmg S5 rondo mimikyu_as ko}}。ロンドは非接触で、ゴツゴツメットも受けない。</td></tr>
         <tr><td class="num">16</td><th class="rowh">オーロンゲ</th><td><span class="v v-good c1">有利</span></td><td><span class="v v-good c5">有利</span></td><td>HD型にはS-5のロンドでも{{dmg S5 rondo grimmsnarl_hd full}}。耐えられて壁を張られても、2発目で落とせる。</td></tr>
         <tr><td class="num">17</td><th class="rowh">グライオン</th><td><span class="v v-mid c1">五分</span></td><td><span class="v v-bad c5">不利</span></td><td>のしかかりは{{dmg S5 bodyslam gliscor_hb pct}}で、まもる・みがわりとどくで流される。</td></tr>
-        <tr><td class="num">18</td><th class="rowh">オーガポン</th><td><span class="v v-good c1">有利</span></td><td><span class="v v-good c5">有利</span></td><td>のしかかり（{{dmg S5 bodyslam ogerpon_as pct}}）とロンドの2発で落とす。いしずえのめんの型のじゃれつくもタスキで耐える。</td></tr>
+        <tr><td class="num">18</td><th class="rowh">オーガポン</th><td><span class="v v-mid c1">五分</span></td><td><span class="v v-good c5">有利</span></td><td>のしかかり（{{dmg S5 bodyslam ogerpon_as pct}}）とロンドの2発で落とす。いしずえのめんの型のじゃれつくもタスキで耐える。</td></tr>
         <tr><td class="num">19</td><th class="rowh">カイオーガ</th><td><span class="v v-mid c1">五分</span></td><td><span class="v v-mid c5">五分</span></td><td>チョッキ型（H252）へののしかかりは{{dmg S5 bodyslam kyogre_h full}}。スカーフ型には、れいとうビームをタスキで耐えたあと、のしかかりとロンドで落としきれるかが乱数になる。</td></tr>
         <tr><td class="num">20</td><th class="rowh">キョジオーン</th><td><span class="v v-bad c1">不利</span></td><td><span class="v v-bad c5">不利</span></td><td>どちらの型も火力が足りない。</td></tr>
       </tbody>
     </table>
   </div>
   <p class="cap" style="margin-top:8px"><b>表6-3</b>　S-1は{{tally tbl-exp5 c1}}、S-5は{{tally tbl-exp5 c5}}。S-1の列は表2-1の判定と同じ。</p>
-  <p class="prose small" style="margin-top:10px">S-5は、S-1の有利をほぼ保ったまま、タスキ型で勝敗が割れていたパオジアン・ハバタクカミと、返しの強い黒バドレックス・カイリュー・ミミッキュを拾う。S-1が上回るのは、ダイス型が多いコライドン（スケイルショットでタスキを貫かれる）とグライオンだけである。ただしこれは満タンからの1対1の話で、タスキはステルスロック・連続技・こちらの交代で潰れる。2体目以降と打ち合う火力はS-1が高い。どちらの型でも不利なのは、受けポケモン（ディンルー・ヘイラッシャ・ホウオウ・キョジオーン）と、霊獣ランドロス・ザシアン(王)・アカツキガチグマである。</p>
+  <p class="prose small" style="margin-top:10px">S-5は、S-1の有利をほぼ保ったまま、タスキ型で勝敗が割れていたパオジアン・ハバタクカミ、返しの強い黒バドレックス・ミミッキュ、しんそくとの相打ちが残るカイリュー、いしずえのめんの型に競り負けていたオーガポンを拾う。S-1が上回るのは、ダイス型が多いコライドン（スケイルショットでタスキを貫かれる）、HB型のパワージェムに押し切られるキラフロル、グライオンの3体である。ただしこれは満タンからの1対1の話で、タスキはステルスロック・連続技・こちらの交代で潰れる。2体目以降と打ち合う火力はS-1が高い。どちらの型でも不利なのは、受けポケモン（ディンルー・ヘイラッシャ・ホウオウ・キョジオーン）と、霊獣ランドロス・ザシアン(王)・アカツキガチグマである。</p>
 
   <h3 class="sub"><span class="n">6.5</span>実験記録④ 味方撃ちのじゃくてんほけん</h3>
   <p class="prose small" style="margin-bottom:12px">ロンドで隣のニンフィアかグレイシアを撃つと、ロンドの上昇（A・C・S+2）にじゃくてんほけん（A・C+2）が重なり、A・C+4・S+2になる。ロンドはこおり・フェアリーに抜群なので、ほけんが発動する。撃たれた味方が耐えることが条件になるため、D-4と、こうげきを下げた補助型（{{nat D4S}}・こうげきの個体値0）で比べた。</p>
@@ -1210,8 +1225,8 @@
   <h3 class="sub"><span class="n">7.1</span>予想使用率順位 <span class="est">ラボ推計</span></h3>
   <div class="panel rankaxis">
     <!--@RANKAXIS-->
-    <p class="small muted">初月は新規性で試されやすく、シングルは対策（タスキ、鋼、てんねん）が進むにつれて順位を落とすと見る。ただし優先度+2のロンドには先制技で対抗できないため、落ち幅は小さい。ダブルは、いかくロンドの交代サイクルと輪舞ブイズに、ミライドン（1位）と組むエールの価値も加わるため、順位が下がりにくい。</p>
-    <p class="small muted">目安として、2026年12月14日の使用率では、シングルの{{rank S settled}}はキョジオーン・ドオー・ブリジュラス・ハッサムと並ぶ帯。ダブルの{{rank D settled}}は、禁止級を除けばエルフーン・ゴリランダー・パオジアン・ハバタクカミと並ぶ帯である。</p>
+    <p class="small muted">初月は新規性で試されやすく、シングルは対策（タスキ、鋼、てんねん）が進むにつれて順位を落とすと見る。ただし優先度+2のロンドには先制技で対抗できないため、落ち幅は小さい。ダブルも初月は試されやすいが、いかくの効かない特殊アタッカーやクリアチャームへの弱さが知られると順位を下げる。それでも、いかくロンドの交代サイクルと輪舞ブイズに、ミライドン（1位）と組むエールの価値も加わるため、中位より上にとどまる。</p>
+    <p class="small muted">目安として、2026年12月14日の使用率では、シングルの{{rank S settled}}はキョジオーン・ドオー・ブリジュラス・ハッサムと並ぶ帯。ダブルの{{rank D settled}}は、ハバタクカミ・トルネロス・タケルライコ・モロバレル・オーロンゲと並ぶ帯である。</p>
   </div>
 
   <h3 class="sub"><span class="n">7.2</span>採用率の推計 <span class="est">ラボ推計</span></h3>
@@ -1242,11 +1257,11 @@
   <div class="cols">
     <div class="panel verdict">
       <div class="grade">{{grade S}}</div>
-      <div class="stack" style="gap:6px"><h3>シングル</h3><p class="small">優先度+2のロンドは、ねこだまし以外の先制技や素早さで先を越されない。使用率1位のコライドンと5位のミライドンを、優先度+2の抜群技で先に縛れるのが最大の価値で、ハバタクカミ・パオジアンもタスキ型でなければ先に落とせる。一方で耐久が低く、鋼への打点もないため、受け回しの相手には選出しにくい。ハチマキ型の満タンからの対面は上位20体に{{tally tbl-s-match}}で、カイリュー・ミミッキュ・アカツキガチグマのような返しの強い相手には、正面から殴り合うと負ける。ただしハチマキ型は相手が削れてからの掃除に、タスキ型（S-5）は先発の対面役に回すと、互いの取りこぼしを拾い合える（§6.4）。壊れではないが、対面構築では検討に上がる1枠で、定着後は{{rank S settled}}の帯と見る。</p></div>
+      <div class="stack" style="gap:6px"><h3>シングル</h3><p class="small">優先度+2のロンドは、ねこだまし以外の先制技や素早さで先を越されない。使用率1位のコライドンと5位のミライドンを、優先度+2の抜群技で先に縛れるのが最大の価値で、ハバタクカミ・パオジアンもタスキ型でなければ先に落とせる。一方で耐久が低く、鋼への打点もないため、受け回しの相手には選出しにくい。ハチマキ型の満タンからの対面は上位20体に{{tally tbl-s-match}}で、ミミッキュ・アカツキガチグマ・霊獣ランドロスのような返しの強い相手には、正面から殴り合うと負ける。ただしハチマキ型は相手が削れてからの掃除に、タスキ型（S-5）は先発の対面役に回すと、互いの取りこぼしを拾い合える（§6.4）。壊れではないが、対面構築では検討に上がる1枠で、定着後は{{rank S settled}}の帯と見る。</p></div>
     </div>
     <div class="panel verdict">
       <div class="grade">{{grade D}}</div>
-      <div class="stack" style="gap:6px"><h3>ダブル</h3><p class="small">いかく・先制交代・エール、そしてブイズへのA・C・S+2を1枠で担う。ニンフィアの隣では1回のロンドで全体技の火力と素早さが揃い、相方次第で役割が大きく変わる。課題の筆頭は、いかくが効かずD-1を一撃で落とす、クリアチャームの白バドレックスと、メガネ・テラスフェアリーのミライドン。ほかにパオジアンの氷技、ザマゼンタのボディプレス、ねこだましがある。隣の味方を強化できるぶん、シングルより評価が高い。</p></div>
+      <div class="stack" style="gap:6px"><h3>ダブル</h3><p class="small">いかく・先制交代・エール、そしてブイズへのA・C・S+2を1枠で担う。ニンフィアの隣では1回のロンドで全体技の火力と素早さが揃い、相方次第で役割が大きく変わる。課題の筆頭は、いかくが効かずD-1を一撃で落とす、クリアチャームの白バドレックスと、メガネ・テラスフェアリーのミライドン。ほかにパオジアンの氷技、ザマゼンタのボディプレス、ねこだましがある。いかくの効かない特殊アタッカー（黒バドレックス・イーユイ・ウルガモス）には、D-1は打点がなく放置されやすい。それでも隣の味方を強化できるぶん、シングルより評価が高い。</p></div>
     </div>
   </div>
   <div class="memo-row" style="margin-top:20px">
