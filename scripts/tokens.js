@@ -185,7 +185,9 @@ function tally(args, html) {
   const id = args[0];
   const i = html.indexOf(`id="${id}"`); if (i < 0) fail('表 ' + id + ' がない');
   const seg = html.slice(i, html.indexOf('</table>', i));
-  const c = (cls) => (seg.match(new RegExp(`class="v ${cls}"`, 'g')) || []).length;
+  // 2番目の引数があれば、その印のクラスを持つラベルだけを数える（1つの表に判定の列が2つあるとき）
+  const extra = args[1] ? ' ' + args[1] : '';
+  const c = (cls) => (seg.match(new RegExp(`class="v ${cls}${extra}"`, 'g')) || []).length;
   return `有利${c('v-good')}・五分${c('v-mid')}・不利${c('v-bad')}`;
 }
 

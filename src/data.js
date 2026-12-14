@@ -50,7 +50,12 @@
     sylveon:   {jp:'ニンフィア', b:[95,65,65,110,130,60], t:['Fairy']},
     glaceon:   {jp:'グレイシア', b:[65,60,110,130,95,65], t:['Ice']},
     archaludon:{jp:'ブリジュラス', b:[90,105,130,125,65,85], t:['Steel','Dragon']},
-    palkiao:   {jp:'オリジンパルキア', b:[90,100,100,150,120,120], t:['Water','Dragon']}
+    palkiao:   {jp:'オリジンパルキア', b:[90,100,100,150,120,120], t:['Water','Dragon']},
+    lugia:     {jp:'ルギア', b:[106,90,130,90,154,110], t:['Psychic','Flying']},
+    scizor:    {jp:'ハッサム', b:[70,130,100,55,80,65], t:['Bug','Steel']},
+    ironbundle:{jp:'テツノツツミ', b:[56,80,114,124,60,136], t:['Water','Ice']},
+    volcarona: {jp:'ウルガモス', b:[85,60,65,135,105,100], t:['Bug','Fire']},
+    smeargle:  {jp:'ドーブル', b:[55,20,35,20,45,75], t:['Normal']}
   };
 
   // Draffia move list (user-specified learnset)

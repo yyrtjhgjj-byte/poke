@@ -135,7 +135,7 @@ table.dmg tbody th{font-weight:700;white-space:normal}
       <li><div><b>スキン化したすてみタックルは実質威力{{bp doubleedge skin}}の一致技。</b> ハチマキでH4の{{kolist S1 doubleedge koraidon_as miraidon_cs urshifur_as kyogre_cs calyrexs_cs}}。ただしフェアリーに無効、鋼に半減。</div></li>
       <li><div><b>ダブルの「竜の加護」。</b> ドラゴンエール＋ピントレンズで竜の味方（ミライドン・コライドン・タケルライコ）が確定急所になる。1発目はメガネとほぼ同じ火力で、2発目以降は約2倍。エールは優先度0なので、急所は2ターン目から。</div></li>
       <li><div><b>輪舞ブイズ。</b> 隣のニンフィアは1回のロンドでA・C・S+2となり、すばやさは{{spe sylveon modest 252}}から{{spe sylveon modest 252 +2}}に上がって最速の黒バドレックス（{{spe calyrexs timid 252}}）も抜く。+2のハイパーボイス（全体）はミライドンまで確定1発。止め手はサイコフィールド・ねこだまし・ワイドガード・ものまねハーブ。</div></li>
-      <li><div><b>最大の弱点はH{{base hp}}・B{{base def}}・D{{base spd}}の薄さ。</b> 無振りだと、パオジアンの珠つららおとしは{{hit S1 pao_icicle_lo ko}}、ミライドンのりゅうせいぐんは{{hit S1 mir_draco ko}}、ハバタクカミのムーンフォースは{{hit S1 fm_moon_timid ko}}。先制技では止まらないが、上から殴られると1発で落ちる。</div></li>
+      <li><div><b>最大の弱点はH{{base hp}}・B{{base def}}・D{{base spd}}の薄さ。</b> 無振りだと、パオジアンのつららおとしは持ち物の補正がなくても{{hit S1 pao_icicle_none ko}}、ミライドンのりゅうせいぐんは{{hit S1 mir_draco ko}}、ハバタクカミのムーンフォースは{{hit S1 fm_moon_timid ko}}。先制技では止まらないが、上から殴られると1発で落ちる。</div></li>
     </ol>
   </div>
 
@@ -148,7 +148,7 @@ table.dmg tbody th{font-weight:700;white-space:normal}
       <h3>ドラフィア対策</h3>
       <ul class="pts">
         <li>鋼で受ける（ザシアン(王)・ザマゼンタ(王)・ドドゲザン）</li>
-        <li>硬い受けポケモンで受ける（ホウオウ・ディンルー・キョジオーン）、てんねん（ヘイラッシャ・ドオー）</li>
+        <li>硬い受けポケモンで受ける（ホウオウ・ディンルー・キョジオーン）、てんねん（ヘイラッシャ）</li>
         <li>タスキで耐えて返す（パオジアンのタスキ型など）</li>
         <li>先制技を防ぐ特性・フィールド、ねこだまし、みがわり、PP枯らし、ものまねハーブ</li>
       </ul>
@@ -216,7 +216,7 @@ table.dmg tbody th{font-weight:700;white-space:normal}
       <table class="dmg">
         <thead><tr><th>相手の攻撃</th><th>S-1 H4</th><th>S-4 HB</th><th>D-1 HD</th></tr></thead>
         <tbody>
-          <tr><th>パオジアン つららおとし（珠）</th><td>{{hit S1 pao_icicle_lo ko}}</td><td>{{hit S4 pao_icicle_lo ko}}</td><td>{{hit D1 pao_icicle_lo ko}}</td></tr>
+          <tr><th>パオジアン つららおとし</th><td>{{hit S1 pao_icicle_none ko}}</td><td>{{hit S4 pao_icicle_none ko}}</td><td>{{hit D1 pao_icicle_none ko}}</td></tr>
           <tr><th>ハバタクカミ ムーンフォース</th><td>{{hit S1 fm_moon_timid ko}}</td><td>{{hit S4 fm_moon_timid ko}}</td><td>{{hit D1 fm_moon_timid ko}}</td></tr>
           <tr><th>ミライドン りゅうせいぐん</th><td>{{hit S1 mir_draco ko}}</td><td>{{hit S4 mir_draco ko}}</td><td>{{hit D1 mir_draco ko}}</td></tr>
           <tr><th>コライドン げきりん（晴れ）</th><td>{{hit S1 kor_outrage ko}}</td><td>{{hit S4 kor_outrage ko}}</td><td>{{hit D1 kor_outrage ko}}</td></tr>
@@ -289,11 +289,11 @@ table.dmg tbody th{font-weight:700;white-space:normal}
       <div>
         <h3>要注意の相手と技</h3>
         <ul class="pts">
-          <li>白バドのランス：いかく込み{{hit D1 ci_lance_d pct}}、クリアチャームで{{hit D1 ci_lance_d nointim pct}}</li>
-          <li>パオジアンの珠つららおとし：いかく込みでも{{hit D1 pao_icicle_lo ko}}</li>
+          <li>白バドのランス：クリアチャームで{{hit D1 ci_lance_d nointim pct}}（いかく込み{{hit D1 ci_lance_d pct}}）</li>
+          <li>ミライドン（メガネ・テラス妖）のシャイン：{{hit D1 mir_gleam_tf_d ko}}</li>
           <li>ザマゼンタ(王)のボディプレス（いかく無効）</li>
           <li>サイコフィールド（イエッサン♀）：攻撃版ロンドと強化が止まる</li>
-          <li>ねこだまし（ガオガエン）、ちょうはつ（トルネロス・エルフーン）、ものまねハーブ（ブイズの上昇を写す）</li>
+          <li>ねこだまし（ガオガエン）・ちょうはつ・ものまねハーブ</li>
         </ul>
       </div>
       <div>
@@ -338,14 +338,14 @@ table.dmg tbody th{font-weight:700;white-space:normal}
         <ul class="pts">
           <li>テラスタルフェアリーで竜技を透かす定番がロンドには通じない</li>
           <li>優先度+1の先制技（こおりのつぶて・ふいうち）の価値が下がる</li>
-          <li>鋼とてんねん（ザマゼンタ・ドドゲザン・ドオー等）の需要が増える</li>
+          <li>鋼とてんねん（ザマゼンタ・ドドゲザン・ヘイラッシャ等）の需要が増える</li>
           <li>ダブルでサイコフィールド・ちょうはつ・ニンフィアが増える</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="foot"><span>計算：Lv50・個体値31・SVダメージ式（Smogon製計算機と13件照合）　環境：S41 レギュI（2026-11-03時点）</span><span>3 / 3</span></div>
+  <div class="foot"><span>計算：Lv50・個体値31・SVダメージ式（Smogon製計算機と13件照合）　環境：S41 レギュI（2026-12-14時点）</span><span>3 / 3</span></div>
 </section>
 </body>
 </html>

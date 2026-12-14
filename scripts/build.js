@@ -226,7 +226,7 @@ function cheer() {
     const d = E.rolls(Object.assign({}, base, {atkMods: [5461], crit: true, atkStage: -2}));
     h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>${pc(a, t.st.hp)}${pc(b, t.st.hp)}${pc(c, t.st.hp)}${pc(d, t.st.hp)}</tr>`;
   }
-  h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-1</b>　ミライドン控えめC252、エレキフィールド下（ハドロンエンジン）。ザマゼンタ(王)は防御+1だが特防側なので影響なし。</p>';
+  h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-2</b>　ミライドン控えめC252、エレキフィールド下（ハドロンエンジン）。ザマゼンタ(王)は防御+1だが特防側なので影響なし。</p>';
   const tk = ['incin_hb', 'zacianc_as', 'urshifur_as', 'miraidon_h', 'calyrexi_ha', 'farigiraf_hb'];
   h += '<div class="scroll" style="margin-top:16px"><table class="tbl"><thead><tr><th>コライドン アクセルブレイク →</th><th class="num">いかく後（-1）<br><span class="muted">通常</span></th><th class="num">いかく後（-1）<br><span class="muted">レンズ＋エールで急所</span></th></tr></thead><tbody>';
   for (const k of tk) {
@@ -234,7 +234,7 @@ function cheer() {
     const base = {bp: 100, bpMods: ef > 1 ? [5461] : [], atk: kor.atk, atkStage: -1, atkMods: [5461], def: t.st.def, defStage: t.defStage || 0, stab: 6144, eff: ef};
     h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>${pc(E.rolls(base), t.st.hp)}${pc(E.rolls(Object.assign({}, base, {crit: true})), t.st.hp)}</tr>`;
   }
-  h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-2</b>　コライドン意地A252、晴れ（ひひいろのこどう）。抜群時のアクセルブレイク補正込み。急所はいかくの-1を無視する。</p>';
+  h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-3</b>　コライドン意地A252、晴れ（ひひいろのこどう）。抜群時のアクセルブレイク補正込み。急所はいかくの-1を無視する。</p>';
   h += '<p class="prose small" style="margin-top:12px">1発目はメガネとほぼ同じ火力で、2発目以降はメガネ型の約2倍になる。拘りがないため、まもるとイナズマドライブを打ち分けられる。タケルライコのりゅうせいぐんも同じ理屈で毎ターン急所になり、急所判定の高い技を持つオリジンパルキア（あくうせつだん）はエールだけで確定急所になる。</p><p class="prose small" style="margin-top:6px">ただしエールは優先度0で、ドラフィア（いかく型はS{{stat D1 spe}}）は最速のミライドン（{{spe miraidon timid 252}}）より遅い。1ターン目のミライドンの攻撃には間に合わないため、急所の1発目は2ターン目になる（§3.4 D-2）。</p>';
   return h;
 }
@@ -280,7 +280,7 @@ function teraMatrix() {
     let weak = 0;
     h += `<tr><th class="rowh">${n}</th>` + cols.map(([a]) => { const v = E.eff(a, Array.isArray(t) ? t : [t]); if (v > 1) weak++; return `<td class="num ${cls(v)}">${lab(v)}</td>`; }).join('') + `<td class="num">${weak}</td></tr>`;
   }
-  return h + '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-3</b>　レギュIで頻出する攻撃技のタイプに対する被ダメージ倍率。弱点数は表の12技のうち抜群になる数。</p>';
+  return h + '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-4</b>　レギュIで頻出する攻撃技のタイプに対する被ダメージ倍率。弱点数は表の12技のうち抜群になる数。</p>';
 }
 
 /* ---------- training ---------- */
@@ -453,6 +453,22 @@ function adopt(groups, dbl) {
   return h + '</div>';
 }
 
+/* ---------- 判定の写しの照合 ----------
+   実験⑤（tbl-exp5）の S-1 の列（印 c1）は、§2.1（tbl-s-match）の判定の写し。名前で引いて食い違えば止める。 */
+function checkSameVerdicts(html, srcId, dstId, mark) {
+  const rows = (id) => {
+    const i = html.indexOf(`id="${id}"`); if (i < 0) throw new Error('表 ' + id + ' がない');
+    const seg = html.slice(i, html.indexOf('</table>', i));
+    return [...seg.matchAll(/<tr>.*?<th class="rowh">(.*?)<\/th>(.*?)<\/tr>/gs)].map(m => [m[1].replace(/<[^>]+>/g, '').trim(), m[2]]);
+  };
+  const src = new Map(rows(srcId).map(([n, r]) => [n, (r.match(/class="v [^"]*">(.*?)</) || [])[1]]));
+  for (const [n, r] of rows(dstId)) {
+    const v = (r.match(new RegExp(`class="v [^"]* ${mark}">(.*?)<`)) || [])[1];
+    if (!src.has(n)) throw new Error(`${dstId} の ${n} が ${srcId} にない`);
+    if (v !== src.get(n)) throw new Error(`${dstId} の ${n}：${v} と ${srcId} の ${src.get(n)} が食い違う`);
+  }
+}
+
 /* ---------- assemble ---------- */
 let head = fs.readFileSync(P('templates/head.html'), 'utf8');
 const chipCss = E.TYPES.concat(['Stellar']).map(t => `.t-${t}{background:var(--t-${t})}`).join('') +
@@ -473,6 +489,7 @@ for (const k in parts) {
 const left = body.match(/<!--@[A-Z_]+-->/g);
 if (left) throw new Error('unfilled ' + left.join(','));
 const res = T.resolve(body);
+checkSameVerdicts(res.html, 'tbl-s-match', 'tbl-exp5', 'c1');
 const script = ['engine.js', 'data.js', 'core.js', 'ui.js'].map(f => `/* ${f} */\n` + fs.readFileSync(P('src', f), 'utf8')).join('\n');
 const html = head + '\n' + res.html + '\n<script>\n' + script + '\n</script>\n';
 fs.mkdirSync(P('dist'), {recursive: true});

@@ -32,9 +32,9 @@ def parse(html):
             continue
         body = seg.split(key, 1)[1]
         if key == 'わざ':
-            items = re.findall(r'([^\s\d%][^%]*?) ([\d.]+) %', body)
+            items = re.findall(r'([^\s0-9%][^%]*?) ([0-9.]+) %', body)
         else:
-            items = re.findall(r'(?:^|\s)\d+ ([^\d%]+?) ([\d.]+) %', body)
+            items = re.findall(r'(?:^|\s)[0-9]+ ([^0-9%]+?) ([0-9.]+) %', body)
         seen = []
         for name, pct in items:
             name = re.sub(r'\s*\(.*?\)\s*', '', name).replace('リスト表示', '').strip()

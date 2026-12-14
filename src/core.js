@@ -133,7 +133,18 @@
     ['eternatus_h','eternatus','timid',{hp:252,spe:252},'ムゲンダイナ（H252 S252）'],
     ['clodsire_hb','clodsire','impish',{hp:252,def:252},'ドオー（HB特化）'],
     ['sylveon_hc','sylveon','modest',{hp:252,spa:252},'ニンフィア（H252 C252）'],
-    ['glaceon_hc','glaceon','modest',{hp:252,spa:252},'グレイシア（H252 C252）']
+    ['glaceon_hc','glaceon','modest',{hp:252,spa:252},'グレイシア（H252 C252）'],
+    ['kyogre_h','kyogre','modest',{hp:252,spa:252},'カイオーガ（H252 C252）'],
+    ['grimmsnarl_hd','grimmsnarl','careful',{hp:252,spd:252},'オーロンゲ（HD特化）'],
+    ['glimmora_hb','glimmora','bold',{hp:252,def:252},'キラフロル（HB特化）'],
+    ['lunala_hc','lunala','modest',{hp:252,spa:252},'ルナアーラ（H252 C252・ファントムガード）',{final:[2048]}],
+    ['clodsire_hd','clodsire','careful',{hp:252,spd:252},'ドオー（HD特化）'],
+    ['archaludon_hb','archaludon','bold',{hp:252,def:252},'ブリジュラス（HB特化）'],
+    ['irontreads_as','irontreads','jolly',{hp:4,atk:252,spe:252},'テツノワダチ（H4 AS）'],
+    ['lugia_hb','lugia','bold',{hp:252,def:252},'ルギア（HB特化・マルチスケイル）',{final:[2048]}],
+    ['scizor_ha','scizor','adamant',{hp:252,atk:252},'ハッサム（H252 A252）'],
+    ['eternatus_hc','eternatus','modest',{hp:252,spa:252},'ムゲンダイナ（H252 C252）'],
+    ['ironbundle_cs','ironbundle','timid',{hp:4,spa:252,spe:252},'テツノツツミ（H4 CS）']
   ].map(([key, sp, nat, ev, label, extra]) => Object.assign({key, sp, nat, ev, label, st: stats(sp, nat, ev)}, extra || {}));
 
   const ATTACKS = [
@@ -180,7 +191,21 @@
     ['tornadus_bleak_d','D','トルネロス｜臆病 C252｜こがらしあらし（全体）','tornadus','timid',{spa:252,spe:252},{cat:'spec',bp:100,type:'Flying',stab:6144,spread:true}],
     ['ursaluna_facade_d','D','ガチグマ｜意地 H252 A252・こんじょう｜からげんき','ursaluna','adamant',{hp:252,atk:252},{cat:'phys',bp:140,type:'Normal',stab:6144,atkMods:[6144]}],
     ['lunala_mg_d','D','ルナアーラ｜控えめ H252 C252｜シャドーレイ','lunala','modest',{hp:252,spa:252},{cat:'spec',bp:100,type:'Ghost',stab:6144}],
-    ['chiyu_dp_d','D','イーユイ｜臆病 C252｜あくのはどう','chiyu','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Dark',stab:6144,beads:true}]
+    ['chiyu_dp_d','D','イーユイ｜臆病 C252｜あくのはどう','chiyu','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Dark',stab:6144,beads:true}],
+    ['ursr_cc','S','連撃ウーラオス｜意地 A252・こだわりスカーフ｜インファイト','urshifur','adamant',{atk:252,spe:252},{cat:'phys',bp:120,type:'Fighting',stab:6144}],
+    ['lunala_moon','S','ルナアーラ｜控えめ H252 C252｜ムーンフォース','lunala','modest',{hp:252,spa:252},{cat:'spec',bp:95,type:'Fairy'}],
+    ['ci_lance','S','白バドレックス｜勇敢 H252 A252｜ブリザードランス','calyrexi','brave',{hp:252,atk:252},{cat:'phys',bp:120,type:'Ice',stab:6144}],
+    ['archa_draco','S','ブリジュラス｜控えめ H252 C252｜りゅうせいぐん','archaludon','modest',{hp:252,spa:252},{cat:'spec',bp:130,type:'Dragon',stab:6144}],
+    ['treads_spinner','S','テツノワダチ｜陽気 A252｜アイススピナー','irontreads','jolly',{atk:252,spe:252},{cat:'phys',bp:80,type:'Ice'}],
+    ['scizor_bp_band','S','ハッサム｜意地 H252 A252・こだわりハチマキ｜バレットパンチ（テクニシャン）','scizor','adamant',{hp:252,atk:252},{cat:'phys',bp:40,type:'Steel',stab:6144,bpMods:[6144],atkMods:[6144]}],
+    ['eter_dmax','S','ムゲンダイナ｜控えめ H252 C252｜ダイマックスほう','eternatus','modest',{hp:252,spa:252},{cat:'spec',bp:100,type:'Dragon',stab:6144}],
+    ['eter_dmax_hs','S','ムゲンダイナ｜臆病 H252 S252｜ダイマックスほう','eternatus','timid',{hp:252,spe:252},{cat:'spec',bp:100,type:'Dragon',stab:6144}],
+    ['gambit_kowtow','B','ドドゲザン｜意地 H252 A252｜ドゲザン','kingambit','adamant',{hp:252,atk:252},{cat:'phys',bp:85,type:'Dark',stab:6144}],
+    ['bundle_fd','S','テツノツツミ｜臆病 C252｜フリーズドライ','ironbundle','timid',{spa:252,spe:252},{cat:'spec',bp:70,type:'Ice',stab:6144}],
+    ['ghold_mir','S','サーフゴー｜控えめ H252 C252｜ゴールドラッシュ','gholdengo','modest',{hp:252,spa:252},{cat:'spec',bp:120,type:'Steel',stab:6144}],
+    ['urss_wb_band_d','D','一撃ウーラオス｜意地 A252・こだわりハチマキ｜あんこくきょうだ（急所）','urshifus','adamant',{atk:252,spe:252},{cat:'phys',bp:75,type:'Dark',stab:6144,atkMods:[6144],crit:true}],
+    ['groudon_pb_d','D','グラードン｜意地 H252 A252｜だんがいのつるぎ（全体）','groudon','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Ground',stab:6144,spread:true}],
+    ['gambit_kowtow_def_d','D','ドドゲザン｜意地 H252 A252・まけんき（いかくでA+2）｜ドゲザン','kingambit','adamant',{hp:252,atk:252},{cat:'phys',bp:85,type:'Dark',stab:6144,atkStage:2}]
   ].map(([key, group, label, sp, nat, ev, mv]) => Object.assign({key, group, label, sp, nat, ev, st: stats(sp, nat, ev)}, mv));
 
   const api = {E, SP, DM, NAT, stats, drfAtk, vsDrf, TARGETS, ATTACKS,
