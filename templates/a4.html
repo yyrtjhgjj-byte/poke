@@ -66,7 +66,7 @@ ul.pts{margin:0;padding-left:1.1em;display:grid;gap:.4mm}
 .match{display:grid;gap:.6mm;font-size:7.9pt}
 .note{font-size:7.6pt;color:var(--ink2)}
 .teams{display:grid;gap:.5mm;font-size:7.9pt}
-.teams div{display:grid;grid-template-columns:27mm minmax(0,1fr);gap:2mm}
+.teams div{display:grid;grid-template-columns:42mm minmax(0,1fr);gap:2mm}
 .teams b{font-weight:900}
 .foot{margin-top:auto;border-top:1.5px solid var(--ink);padding-top:1.5mm;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1mm 8mm;font-family:var(--f-mono);font-size:6.6pt;color:var(--ink3)}
 table.moves{table-layout:fixed}
@@ -133,8 +133,8 @@ table.dmg tbody th{font-weight:700;white-space:normal}
     <ol class="find">
       <li><div><b>先制で上位の竜・妖・氷を落とす。</b> 陽気ハチマキのロンドで（相手はH4振り）、{{kolist S1 rondo flutter_cs chienpao_as miraidon_cs koraidon_as}}。テラスタルフェアリーでも抜群のまま。優先度+1以下の先制技（こおりのつぶて・ふいうち等）より必ず先に動き、同じ+2のしんそくにも素早さで勝つ（{{stat S1 spe}}対{{spe dragonite jolly 252}}）。</div></li>
       <li><div><b>スキン化したすてみタックルは実質威力{{bp doubleedge skin}}の一致技。</b> ハチマキでH4の{{kolist S1 doubleedge koraidon_as miraidon_cs urshifur_as kyogre_cs calyrexs_cs}}。ただしフェアリーに無効、鋼に半減。</div></li>
-      <li><div><b>ダブルの「竜の加護」。</b> ドラゴンエール＋ピントレンズで竜の味方（ミライドン・コライドン・タケルライコ）が確定急所になる。1発目はメガネとほぼ同じ火力で、2発目以降は約2倍。エールは優先度0なので、急所は2ターン目から。</div></li>
       <li><div><b>輪舞ブイズ。</b> 隣のニンフィアは1回のロンドでA・C・S+2となり、すばやさは{{spe sylveon modest 252}}から{{spe sylveon modest 252 +2}}に上がって最速の黒バドレックス（{{spe calyrexs timid 252}}）も抜く。+2のハイパーボイス（全体）はミライドンまで確定1発。止め手はサイコフィールド・ねこだまし・ワイドガード・ものまねハーブ。</div></li>
+      <li><div><b>ダブルの「竜の加護」。</b> ドラゴンエール＋ピントレンズで竜の味方（ミライドン・コライドン・タケルライコ）が確定急所になる。1発目はメガネとほぼ同じ火力で、2発目以降は約2倍。エールは優先度0なので、急所は2ターン目から。</div></li>
       <li><div><b>最大の弱点はH{{base hp}}・B{{base def}}・D{{base spd}}の薄さ。</b> 無振りだと、パオジアンのつららおとしは持ち物の補正がなくても{{hit S1 pao_icicle_none ko}}、ミライドンのりゅうせいぐんは{{hit S1 mir_draco ko}}、ハバタクカミのムーンフォースは{{hit S1 fm_moon_timid ko}}。先制技では止まらないが、上から殴られると1発で落ちる。</div></li>
     </ol>
   </div>
@@ -281,9 +281,9 @@ table.dmg tbody th{font-weight:700;white-space:normal}
     </table>
     <div class="roles">
       <div><b>いかくサイクル</b>いかくを入れ、ロンドで先に退く。後続のすばやさも上がる。</div>
-      <div><b>竜の加護</b>ドラゴンエール＋ピントレンズで、竜の味方の攻撃がすべて急所になる。</div>
-      <div><b>妖・氷の先制処理</b>スキン型のロンドで、ハバタクカミ・パオジアン・エルフーンを先に削る。</div>
       <div><b>ブイズの強化</b>隣のニンフィアをA・C・S+2。止め手はサイコフィールド・ねこだまし・ワイドガード。</div>
+      <div><b>妖・氷の先制処理</b>スキン型のロンドで、ハバタクカミ・パオジアン・エルフーンを先に削る。</div>
+      <div><b>竜の加護</b>ドラゴンエール＋ピントレンズで、竜の味方の攻撃がすべて急所になる。</div>
     </div>
     <div class="cols" style="margin-top:1.8mm">
       <div>
@@ -312,9 +312,9 @@ table.dmg tbody th{font-weight:700;white-space:normal}
     <h2><span class="n">11</span>試作構築</h2>
     <div class="teams">
       <div><b>T-S1 バドザシ竜皮</b><span>ドラフィア（S-1）・ザシアン(王)・黒バドレックス・ディンルー・ヘイラッシャ・キラフロル</span></div>
-      <div><b>T-S2 晴れ輪舞</b><span>ドラフィア（S-4）・コライドン・ホウオウ・ハバタクカミ・ディンルー・キラフロル</span></div>
-      <div><b>T-D1 竜の加護</b><span>ドラフィア（D-2）・ミライドン・黒バドレックス・連撃ウーラオス・トルネロス・モロバレル</span></div>
-      <div><b>T-D2 二重いかく晴れ</b><span>ドラフィア（D-1）・ガオガエン・コライドン・ハバタクカミ・オーガポン（竈）・エルフーン</span></div>
+      <div><b>T-S3 ミライ白バド竜皮タスキ</b><span>ドラフィア（S-5）・ミライドン・白バドレックス・霊獣ランドロス・連撃ウーラオス・ハバタクカミ</span></div>
+      <div><b>T-D1 いかくロンド・バドザマ</b><span>ドラフィア（D-1）・ザマゼンタ(王)・黒バドレックス・ガオガエン・ゴリランダー・トルネロス</span></div>
+      <div><b>T-D2 二重いかく晴れ</b><span>ドラフィア（D-1）・ガオガエン・コライドン・ルナアーラ・ハバタクカミ・エルフーン</span></div>
       <div><b>T-D3 輪舞ブイズ</b><span>ドラフィア（D-4）・ニンフィア・ブースター・エーフィ・グラードン・ザシアン(王)</span></div>
     </div>
   </div>
