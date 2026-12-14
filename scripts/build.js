@@ -239,39 +239,19 @@ function cheer() {
   return h;
 }
 
-/* ---------- §3.5 輪舞の相棒比較（イーブイ系。種族値はこの表だけで使うので SP には入れない） ---------- */
-const EEV_BASE = {
-  eevee: [55, 55, 50, 45, 65, 55], vaporeon: [130, 65, 60, 110, 95, 65], jolteon: [65, 65, 60, 110, 95, 130], flareon: [65, 130, 60, 95, 110, 65],
-  espeon: [65, 65, 60, 130, 95, 110], umbreon: [95, 65, 110, 60, 130, 65], leafeon: [65, 110, 130, 60, 65, 95], glaceon: C.SP.glaceon.b, sylveon: C.SP.sylveon.b,
-};
-const eevStats = (sp, nat, ev) => Object.fromEntries(KEYS.map((k, i) => [k, E.calcStat(EEV_BASE[sp][i], ev[k] || 0, 31, C.NAT[nat][k] || 1, k === 'hp')]));
-const STORED = (n) => 20 + 20 * n;  // アシストパワー：上昇の合計段階 n
+/* ---------- §3.5 輪舞の相棒比較（イーブイ系。定義と計算は scripts/eevees.js、A4資料と共通） ---------- */
+const EEV = require('./eevees.js');
+const EEV_BASE = EEV.BASE, STORED = EEV.STORED;
 function eevees() {
-  const SPC = {hp: 4, spa: 252, spe: 252}, PHY = {hp: 4, atk: 252, spe: 252};
-  const rows = [
-    {sp: 'sylveon', jp: 'ニンフィア', t: 'Fairy', ab: 'フェアリースキン', nat: 'modest', ev: SPC, mv: 'ハイパーボイス（全体）', bp: 90, type: 'Fairy', bpMods: [4915], spread: true, tg: ['miraidon_cs']},
-    {sp: 'espeon', jp: 'エーフィ', t: 'Psychic', ab: 'マジックミラー', nat: 'timid', ev: SPC, mv: `アシストパワー（威力${STORED(6)}）`, bp: STORED(6), type: 'Psychic', tg: ['amoong_hb', 'miraidon_cs']},
-    {sp: 'glaceon', jp: 'グレイシア', t: 'Ice', ab: 'アイスボディ', nat: 'modest', ev: SPC, mv: 'ふぶき（全体）', bp: 110, type: 'Ice', spread: true, tg: ['rilla_ha', 'miraidon_cs']},
-    {sp: 'flareon', jp: 'ブースター', t: 'Fire', ab: 'もらいび', nat: 'adamant', ev: PHY, phys: true, mv: 'フレアドライブ', bp: 120, type: 'Fire', tg: ['zacianc_as', 'gholdengo_h']},
-    {sp: 'vaporeon', jp: 'シャワーズ', t: 'Water', ab: 'ちょすい', nat: 'modest', ev: SPC, mv: 'だくりゅう（全体）', bp: 90, type: 'Water', spread: true, tg: ['incin_hd']},
-    {sp: 'umbreon', jp: 'ブラッキー', t: 'Dark', ab: 'せいしんりょく', nat: 'modest', ev: {hp: 252, spa: 252}, mv: `アシストパワー（威力${STORED(6)}・不一致）`, bp: STORED(6), type: 'Psychic', tg: ['amoong_hb']},
-    {sp: 'jolteon', jp: 'サンダース', t: 'Electric', ab: 'ちくでん', nat: 'modest', ev: SPC, mv: '10まんボルト', bp: 90, type: 'Electric', tg: ['kyogre_cs']},
-    {sp: 'leafeon', jp: 'リーフィア', t: 'Grass', ab: 'ようりょくそ', nat: 'adamant', ev: PHY, phys: true, mv: 'リーフブレード', bp: 90, type: 'Grass', tg: ['urshifur_as']},
-    {sp: 'eevee', jp: 'イーブイ', t: 'Normal', ab: 'てきおうりょく', nat: 'adamant', ev: PHY, phys: true, mv: 'とっておき', bp: 140, type: 'Normal', stab: 8192, tg: ['miraidon_cs']},
-  ];
   const spe = {};
   let h = '<div class="scroll"><table class="tbl" id="tbl-eevees"><thead><tr><th>ポケモン</th><th class="num">素早さ<br><span class="muted">±0 → +2</span></th><th>+2の主力技</th><th>相手</th><th class="num">ダメージ</th></tr></thead><tbody>';
-  for (const r of rows) {
-    const st = eevStats(r.sp, r.nat, r.ev), n = r.tg.length;
-    spe[r.sp] = [st.spe, E.boost(st.spe, 2)];
-    const evs = KEYS.filter(k => r.ev[k]).map(k => LETTER[k] + r.ev[k]).join(' ');
-    r.tg.forEach((k, i) => {
-      const t = C.target(k);
-      const res = E.summarize(E.rolls({bp: r.bp, bpMods: r.bpMods || [], atk: r.phys ? st.atk : st.spa, atkStage: 2, def: r.phys ? t.st.def : t.st.spd, defStage: r.phys ? (t.defStage || 0) : 0,
-        stab: r.stab || (r.type === r.t ? 6144 : 4096), eff: E.eff(r.type, C.SP[t.sp].t), spread: !!r.spread, finalMods: t.final || []}), t.st.hp);
+  for (const r of EEV.rows()) {
+    const n = r.hits.length;
+    spe[r.sp] = [r.spe0, r.spe2];
+    r.hits.forEach((x, i) => {
       const rs = n > 1 ? ` rowspan="${n}"` : '';
-      h += '<tr>' + (i === 0 ? `<th class="rowh"${rs} style="white-space:normal">${r.jp} <span class="chip t-${r.t}">${JP[r.t]}</span><br><span class="muted xs">${r.ab}・${C.NAT[r.nat].jp} ${evs}</span></th><td class="num"${rs}>${st.spe} → ${E.boost(st.spe, 2)}</td><td${rs}>${r.mv}</td>` : '') +
-        `<td style="white-space:normal">${esc(t.label)}</td>${cell(res)}</tr>`;
+      h += '<tr>' + (i === 0 ? `<th class="rowh"${rs} style="white-space:normal">${r.jp} <span class="chip t-${r.t}">${JP[r.t]}</span><br><span class="muted xs">${r.ab}・${r.natJp} ${r.evs}</span></th><td class="num"${rs}>${r.spe0} → ${r.spe2}</td><td${rs}>${r.mv}</td>` : '') +
+        `<td style="white-space:normal">${esc(x.label)}</td>${cell(x.res)}</tr>`;
     });
   }
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表3-2</b>　ロンド1回（A・C・S+2）の後。持ち物なし。全体技はダブルの補正（×0.75）込み。アシストパワーは上昇1段階ごとに威力+20で、A・C・S+2の6段階で' + STORED(6) + '。</p>';
@@ -282,9 +262,9 @@ function eevees() {
     `<li><b>グレイシア</b>　全体技を持つブイズの中で最も火力が高く、+2のふぶきはゴリランダー（H252）も確定1発。竜・草・地面・飛行に抜群で、ミライドン・コライドン・ランドロスにまとめて通る。ゆきの外では命中70%で、鋼・炎・水には半減される。ロンドで撃つとじゃくてんほけんが発動する（§6.5 実験記録④）。</li>` +
     `<li><b>ブースター</b>　物理の相方。+2のフレアドライブは、ロンドが半減される鋼（ザシアン(王)・サーフゴー）を確定1発にし、ドラフィアと攻撃範囲が重ならない。特性もらいびで炎技を吸収する。反動があり、防御は${EEV_BASE.flareon[2]}と低い。</li>` +
     `<li><b>シャワーズ</b>　火力は控えめで、だくりゅう（全体）はガオガエン（HD特化）に乱数1発止まり。HP${EEV_BASE.vaporeon[0]}の耐久と、特性ちょすいでカイオーガのしおふきを吸収できる点で場に残る。</li>` +
-    `<li><b>ブラッキー</b>　攻撃役ではなく、上昇を運ぶ役。特性せいしんりょくでいかくとねこだましの怯みを受けず、バークアウトで相手のとくこうを下げ、バトンタッチでA・C・S+2を控えに渡す。+2でもすばやさは${s('umbreon')}と遅いが、タイプ不一致のアシストパワーでモロバレル（HB特化）を確定1発にする。</li>` +
+    `<li><b>ブラッキー</b>　攻撃役ではなく、上昇を運ぶ役。特性せいしんりょくでいかくとねこだましの怯みを受けず、バークアウトで相手のとくこうを下げ、バトンタッチでA・C・S+2を控えに渡す。+2でもすばやさは${s('umbreon')}と遅いが、タイプ不一致のアシストパワーでモロバレル（HB特化）を確定1発にする。表は火力をそろえて比べるためC252にしたが、実戦では耐久に振る。</li>` +
     `<li><b>サンダース・リーフィア・イーブイ</b>　サンダースは+2で${s('jolteon')}と最も速いが、ニンフィアの+2（${s('sylveon')}）でも最速の黒バドレックスを抜けるため差が生きにくく、でんき技は竜に半減される。リーフィアのリーフブレードは連撃ウーラオスを確定1発にするが、くさ技も竜・鋼・炎・飛行に半減される。イーブイはてきおうりょくのとっておきが強いが、ほかの技をすべて使うまで撃てない。</li></ul>` +
-    '<p class="prose small" style="margin-top:8px">相方の本命はニンフィアのまま。鋼が重い構築ではブースター、相手のいかく・ねこだましが重い構築ではブラッキーが候補になる。</p>';
+    '<p class="prose small" style="margin-top:8px">相方の本命はニンフィアのまま。鋼が重い構築ではブースター、ちょうはつ・キノコのほうしが重い構築ではエーフィ、いかく・ねこだましが重い構築ではブラッキー、ゆきの構築や水への打点がほしい構築ではグレイシアが候補になる。</p>';
   return h;
 }
 
@@ -450,7 +430,7 @@ function expSyl() {
   const newly = ko1[2].filter(n => !ko1[0].includes(n));
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-1</b>　フェアリースキン（威力×1.2）・タイプ一致・ダブルの全体技補正（×0.75）込み。「抜ける相手」は使用率上位の一般的な最速・準速のうち、+2後の素早さより遅い最も速い相手。</p>';
   h += `<p class="prose small" style="margin-top:10px">ロンド1回（+2）で、確定1発の相手に${newly.join('・')}が加わる。持ち物なしでもこの火力で、+2のすばやさ（無補正S252で${E.boost(s1, 2)}）は一覧のすべてを抜く。ロンド2回（+4）では${ko1[4].filter(n => !ko1[2].includes(n)).join('・') || '新たな確定1発はない'}${ko1[4].filter(n => !ko1[2].includes(n)).length ? 'も確定1発になる' : ''}。残る壁は鋼と炎（ガオガエン・ザマゼンタ・ザシアン・サーフゴー）で、ここはドラフィアのロンドも通りにくい。</p>`;
-  h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・しっぽアーマー（リキキリン）・まもるで攻撃版ロンドを防ぐ。接地した相手にはロンドが当たらず、上昇も起きない。最も分かりやすい止め方で、いかく版なら止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。ロンドはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
+  h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・テイルアーマー（リキキリン）・まもるで攻撃版ロンドを防ぐ。接地した相手にはロンドが当たらず、上昇も起きない。最も分かりやすい止め方で、いかく版なら止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。ロンドはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
   return h;
 }
 function expES() {
@@ -487,28 +467,14 @@ function expWP() {
   }
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-4</b>　ロンドは妖・氷に抜群なので、耐えればじゃくてんほけんが発動する。</p>';
   h += '<p class="prose small" style="margin-top:10px">D-4のロンドは、すばやさに振ったニンフィアを{{dmg D4 rondo sylveon_cs ko}}で倒し、H252のニンフィアも{{dmg D4 rondo sylveon_hc ko}}。補助型ならH4のニンフィアにも{{dmg D4S rondo sylveon_cs pct}}、H4のグレイシアには{{dmg D4S rondo glaceon_cs pct}}で、どちらもすばやさに振ったまま耐える。グレイシアは防御が高く、ゆきの下ならD-4のままでもH4で{{dmg D4 rondo glaceon_cs snow pct}}に収まる。</p>';
-  // (B) +4 の火力：ニンフィアのハイパーボイス・ドレインキッスと、グレイシアのふぶき
-  const syl = C.stats('sylveon', 'modest', {hp: 4, spa: 252, spe: 252}), gla = C.stats('glaceon', 'modest', {hp: 4, spa: 252, spe: 252});
-  const tg = ['miraidon_cs', 'miraidon_h', 'koraidon_as', 'rilla_ha', 'farigiraf_hb', 'incin_hd', 'calyrexi_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];
-  const sp4 = (t, a, bp, type, o) => E.summarize(E.rolls(Object.assign({bp, atk: a, atkStage: 4, def: t.st.spd, defStage: 0, stab: 6144, eff: E.eff(type, C.SP[t.sp].t), finalMods: t.final || []}, o || {})), t.st.hp);
-  const heal = (d, t) => Math.round(Math.min(d, t.st.hp) * 3 / 4);
-  const ko = {hv: [], bz: [], rest: [], restN: new Set()}; let healMir = 0;
+  // (B) +4 の火力：ニンフィアのハイパーボイス・ドレインキッスと、グレイシアのふぶき（計算は scripts/eevees.js の plus4）
+  const P4 = EEV.plus4(), rg = EEV.rg, syl = P4.syl, gla = P4.gla;
   h += `<div class="scroll" style="margin-top:16px"><table class="tbl"><thead><tr><th>相手</th><th class="num">ハイパーボイス（全体）<br><span class="muted">ニンフィア C+4</span></th><th class="num">ドレインキッス<br><span class="muted">ニンフィア C+4</span></th><th class="num">回復量<br><span class="muted">ドレインキッス</span></th><th class="num">ふぶき（全体）<br><span class="muted">グレイシア C+4</span></th></tr></thead><tbody>`;
-  for (const k of tg) {
-    const t = C.target(k);
-    const hv = sp4(t, syl.spa, 90, 'Fairy', {bpMods: [4915], spread: true}), dk = sp4(t, syl.spa, 50, 'Fairy'), bz = sp4(t, gla.spa, 110, 'Ice', {spread: true});
-    if (hv.ko.n === 1 && hv.ko.p >= 0.9999) ko.hv.push(C.SP[t.sp].jp); else { ko.rest.push(C.SP[t.sp].jp); ko.restN.add(hv.ko.text); }
-    if (bz.ko.n === 1 && bz.ko.p >= 0.9999) ko.bz.push(C.SP[t.sp].jp);
-    const h1 = heal(dk.min, t), h2 = heal(dk.max, t);
-    if (k === 'miraidon_cs') healMir = h1;
-    h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>${cell(hv)}${cell(dk)}<td class="num">${h1 === h2 ? h1 : h1 + '〜' + h2}</td>${cell(bz)}</tr>`;
-  }
-  const uniq = (a) => [...new Set(a)];
-  const sylHp = syl.hp, fd = sp4(C.target('kyogre_h'), gla.spa, 70, 'Ice', {eff: 2});
+  for (const {t, hv, dk, bz, h1, h2} of P4.rows) h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>${cell(hv)}${cell(dk)}<td class="num">${h1 === h2 ? h1 : h1 + '〜' + h2}</td>${cell(bz)}</tr>`;
   h += `</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-5</b>　+4はロンドの+2とじゃくてんほけんの+2。ニンフィア・グレイシアとも ひかえめ C252（とくこう${syl.spa}・${gla.spa}）。全体技はダブルの補正込み。回復量は与えたダメージ（相手のHPまで）の3/4。</p>`;
-  h += `<p class="prose small" style="margin-top:10px">+4のハイパーボイスは、表の${tg.length}体のうち${uniq(ko.hv).join('・')}を確定1発にし、残る${uniq(ko.rest).join('・')}も${ko.restN.size === 1 ? [...ko.restN][0] : '2発以上'}。ドレインキッスは単体技なのでワイドガードに止められず、補助型のロンドで削れたニンフィア（H4、HP${sylHp}）も、ミライドン（H4）を倒せば${healMir}回復し、HPの${Math.round(healMir / sylHp * 100)}%を取り戻す。+2のすばやさで相手より先に動けば、回復は相手の攻撃より先に入る。</p>`;
-  const sameKO = uniq(ko.bz).join('・') === uniq(ko.hv).join('・');
-  h += `<p class="prose small" style="margin-top:6px">グレイシアの+4のふぶきが確定1発にする相手は${sameKO ? 'ハイパーボイスと同じ' : uniq(ko.bz).join('・')}。ニンフィアにない打点はフリーズドライ（水に抜群）で、H252のカイオーガにも${Math.floor(fd.minPct)}〜${Math.ceil(fd.maxPct)}%（${fd.ko.text}）。</p>`;
+  h += `<p class="prose small" style="margin-top:10px">+4のハイパーボイスは、表の${P4.rows.length}体のうち${P4.koHv.join('・')}を確定1発にし、残る${P4.rest.join('・')}も${P4.restN.length === 1 ? P4.restN[0] : '2発以上'}。ドレインキッスは単体技なのでワイドガードに止められず、補助型のロンドで削れたニンフィア（H4、HP${syl.hp}）も、ミライドン（H4）を倒せば${P4.healMir}回復し、HPの${Math.round(P4.healMir / syl.hp * 100)}%を取り戻す。+2のすばやさで相手より先に動けば、回復は相手の攻撃より先に入る。</p>`;
+  const sameKO = P4.koBz.join('・') === P4.koHv.join('・');
+  h += `<p class="prose small" style="margin-top:6px">グレイシアの+4のふぶきが確定1発にする相手は${sameKO ? 'ハイパーボイスと同じ' : P4.koBz.join('・')}。ニンフィアにない打点は2つある。1つはフェアリー技を半減するモロバレル（HB特化）への抜群で、ふぶきは${rg(P4.amB)}、ハイパーボイスは${rg(P4.amH)}。もう1つはフリーズドライ（水に抜群）で、H252のカイオーガにも${rg(P4.fd)}。</p>`;
   h += '<p class="prose small" style="margin-top:6px">代わりに、味方撃ちのターンはドラフィアが相手を削らず、撃たれた味方はHPが減ったまま同じターンの攻撃を受ける。ねこだましで怯むとロンドもほけんも空振りになり、味方がまもるで防ぐと攻撃が成功しないので、上昇もほけんも起きない。相手のものまねハーブには、ほけんの分も含めたA・C+4・S+2をまとめて写される（§3.8）。</p>';
   return h;
 }

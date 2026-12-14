@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=block">
 <style>
-/* A4縦3枚の資料。npm run pdf で pdf/draffia-battle.pdf に書き出す。数値はWeb版と同じトークン。紙面には他の資料への言及を入れない。 */
+/* A4縦4枚の資料。npm run pdf で pdf/draffia-battle.pdf に書き出す。数値はWeb版と同じトークン。紙面には他の資料への言及を入れない。 */
 :root{
   --paper:#FFFFFF; --ink:#191C23; --ink2:#4E5565; --ink3:#7A8292; --rule:#D3D8E1; --rule2:#E6E9EF;
   --gold:#D9A520; --goldInk:#7E5E00; --goldWash:#FBF1D2; --indigo:#4A4CB0; --stamp:#BE3328;
@@ -52,10 +52,10 @@ td.n{font-family:var(--f-mono);white-space:nowrap}
 .tag{font-family:var(--f-mono);font-size:6.5pt;border:1px solid currentColor;border-radius:2px;padding:0 3px;margin-left:4px;color:var(--indigo);font-weight:600}
 .tag.main{color:var(--stamp)}
 table.sets{table-layout:fixed}
-table.sets th:nth-child(1){width:31mm}
+table.sets th:nth-child(1){width:32.5mm}
 table.sets th:nth-child(2){width:39mm}
 table.sets th:nth-child(3){width:25mm}
-table.sets th:nth-child(4),table.sets td:nth-child(4){width:60mm;white-space:nowrap}
+table.sets th:nth-child(4),table.sets td:nth-child(4){width:62.5mm;white-space:nowrap}
 ol.find{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:.9mm}
 ol.find li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2.5mm}
 ol.find li::before{counter-increment:f;content:"所見" counter(f);font-family:var(--f-mono);font-size:6.8pt;font-weight:600;color:var(--goldInk);border:1px solid var(--gold);border-radius:2px;padding:0 4px;height:fit-content;margin-top:.4mm;white-space:nowrap}
@@ -85,6 +85,18 @@ table.dmg tbody th{white-space:nowrap}
 table.moves tr.grp td{background:var(--goldWash);color:var(--goldInk);font-weight:700;font-size:7pt;letter-spacing:.1em;padding:.4mm 1.4mm}
 table.dmg td{font-family:var(--f-mono);white-space:nowrap;font-size:7.4pt}
 table.dmg tbody th{font-weight:700;white-space:normal}
+table.eev{table-layout:fixed}
+table.eev th:nth-child(1){width:17.5mm}
+table.eev th:nth-child(2){width:17.5mm}
+table.eev th:nth-child(4){width:39mm}
+table.eev th:nth-child(5){width:48mm}
+table.eev th,table.eev td{padding:.5mm 1.3mm;line-height:1.38}
+table.eev .to{color:var(--ink2);margin-left:4px;white-space:nowrap}
+.box{border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:2px;padding:1.6mm 3mm;margin-top:1.8mm}
+.box h3{margin-bottom:.6mm}
+.teams.wide div{grid-template-columns:56mm minmax(0,1fr)}
+.teams.wide b{white-space:nowrap}
+.teams .tg{font-family:var(--f-mono);font-size:6.6pt;color:var(--ink3);margin-left:4px;font-weight:600}
 </style>
 </head>
 <body>
@@ -122,7 +134,7 @@ table.dmg tbody th{font-weight:700;white-space:normal}
         <tr><th>相性</th><td>こおり・フェアリーへの相性は×2に置き換える（ザシアン(王)は×1、ドラゴン/こおりは×4）</td><td>—</td></tr>
         <tr><th>味方への効果</th><td>攻撃が成功すると（隣のイーブイ系を撃ったときも）、隣のイーブイ系のこうげき・とくこう・すばやさ+2</td><td>隣のイーブイ系のA・C・S+2のあと、控えと交代する（控えがいなければ交代だけしない）</td></tr>
         <tr><th>後続への効果</th><td>—</td><td>次に出るポケモンのS+1（イーブイ系ならA+1・C+1・S+2）</td></tr>
-        <tr><th>止められるもの</th><td>サイコフィールド（接地した相手）・しっぽアーマー・じょおうのいげん・ビビッドボディ・ファストガード・まもる・ねこだまし。防がれると味方への上昇も起きない。みがわり・ばけのかわはダメージを防ぐが、上昇は起きる</td><td>ちょうはつ・アンコール・ねこだまし。サイコフィールドやまもるでは止まらない</td></tr>
+        <tr><th>止められるもの</th><td>サイコフィールド（接地した相手）・テイルアーマー・じょおうのいげん・ビビッドボディ・ファストガード・まもる・ねこだまし。防がれると味方への上昇も起きない。みがわり・ばけのかわはダメージを防ぐが、上昇は起きる</td><td>ちょうはつ・アンコール・ねこだまし。サイコフィールドやまもるでは止まらない</td></tr>
       </tbody>
     </table>
     <p class="note" style="margin-top:1mm">「味方の場のイーブイの進化系」にドラフィア自身は含まず、イーブイは含む。したがってシングルで味方を強化できるのは、いかく版で後から出るイーブイ系だけである。隣の味方がまもるを使っていても上昇は届く。特性を消されたり変えられたりしても元の特性の働きのままで、ドラフィア以外が使うと失敗する。</p>
@@ -155,7 +167,7 @@ table.dmg tbody th{font-weight:700;white-space:normal}
     </div>
   </div>
 
-  <div class="foot"><span>ドラフィア徹底考察レポート</span><span>1 / 3</span></div>
+  <div class="foot"><span>ドラフィア徹底考察レポート</span><span>1 / 4</span></div>
 </section>
 
 <!-- ======================= 2枚目 ======================= -->
@@ -269,7 +281,7 @@ table.dmg tbody th{font-weight:700;white-space:normal}
     </table>
   </div>
 
-  <div class="foot"><span>ドラフィア徹底考察レポート</span><span>2 / 3</span></div>
+  <div class="foot"><span>ドラフィア徹底考察レポート</span><span>2 / 4</span></div>
 </section>
 
 <!-- ======================= 3枚目 ======================= -->
@@ -277,10 +289,12 @@ table.dmg tbody th{font-weight:700;white-space:normal}
   <div>
     <h2><span class="n">9</span>シングル（見せ合い6→3）</h2>
     <div class="match">
-      <p><b>使用率上位20体との対面</b>（本命S-1が1対1で向き合った場合）　有利5・五分5・不利10</p>
+      <p><b>使用率上位20体との対面</b>（本命S-1が満タンから1対1で向き合った場合）　有利5・五分5・不利10</p>
       <p><span class="v v-good">有利</span>コライドン、ミライドン、キラフロル、オーロンゲ、オーガポン</p>
       <p><span class="v v-mid">五分</span>パオジアン、ハバタクカミ、連撃ウーラオス、グライオン、カイオーガ</p>
       <p><span class="v v-bad">不利</span>ディンルー、黒バドレックス、霊獣ランドロス、ヘイラッシャ、ホウオウ、ザシアン(王)、カイリュー、アカツキガチグマ、ミミッキュ、キョジオーン</p>
+      <p style="margin-top:.6mm"><b>タスキ型との比較</b>　S-5（タスキ）なら有利9・五分3・不利8。S-1よりよくなるのはパオジアン・黒バドレックス・ハバタクカミ・カイリュー・ミミッキュ、悪くなるのはコライドン・グライオン。ハチマキ型は削れた相手の掃除に、タスキ型は先発の対面役に回すと、互いの取りこぼしを拾い合える。</p>
+      <p><b>21位以下の主な相手</b>　<span class="v v-bad">不利7</span>ルナアーラ、白バドレックス、ブリジュラス、テツノワダチ、ルギア、ハッサム、ドドゲザン　<span class="v v-good">有利3</span>ドオー、メタモン、テツノツツミ　<span class="v v-mid">五分2</span>ムゲンダイナ、サーフゴー</p>
     </div>
     <table class="sets" style="margin-top:1.5mm">
       <thead><tr><th>型</th><th>特性・性格・努力値</th><th>持ち物</th><th>技</th><th>役割</th></tr></thead>
@@ -306,10 +320,10 @@ table.dmg tbody th{font-weight:700;white-space:normal}
       </tbody>
     </table>
     <div class="roles">
-      <div><b>いかくサイクル</b>いかくを入れ、ロンドで先に退く。後続のすばやさも上がる。</div>
-      <div><b>ブイズの強化</b>隣のニンフィアをA・C・S+2。止め手はサイコフィールド・ねこだまし・ワイドガード。</div>
-      <div><b>妖・氷の先制処理</b>スキン型のロンドで、ハバタクカミ・パオジアン・エルフーンを先に削る。</div>
-      <div><b>竜の加護</b>ドラゴンエール＋ピントレンズで、竜の味方の攻撃がすべて急所になる。</div>
+      <div><b>いかくサイクル</b>いかくを入れ、ロンドで先に退く。後続のすばやさも上がる。クリアチャーム（白バドレックス・コライドンの約半数）・せいしんりょく（カイリュー）と、必ず急所に当たるウーラオスの専用技には効かない。</div>
+      <div><b>ブイズの強化</b>隣のイーブイ系をA・C・S+2。本命はニンフィア。止め手はサイコフィールド・ねこだまし・ワイドガード。</div>
+      <div><b>妖・氷の先制処理</b>スキン型のロンドで、ハバタクカミ・パオジアン・エルフーンを先に削る。優先度+2の誘導技でも、ドラフィアより遅い相手には吸われない。</div>
+      <div><b>竜の加護</b>ドラゴンエール＋ピントレンズで、竜の味方の攻撃がすべて急所になる。エールは優先度0なので、急所は2ターン目から。</div>
     </div>
     <div class="cols" style="margin-top:1.8mm">
       <div>
@@ -317,16 +331,20 @@ table.dmg tbody th{font-weight:700;white-space:normal}
         <ul class="pts">
           <li>白バドのランス：クリアチャームで128〜153%（いかく込み84〜101%）</li>
           <li>ミライドン（メガネ・テラス妖）のシャイン：確定1発</li>
-          <li>ザマゼンタ(王)のボディプレス（いかく無効）</li>
-          <li>サイコフィールド（イエッサン♀）：攻撃版ロンドと強化が止まる</li>
-          <li>ねこだまし（ガオガエン）・ちょうはつ・ものまねハーブ</li>
+          <li>ザマゼンタ(王)のボディプレス：いかくが効かず75〜90%</li>
+          <li>サイコフィールド（イエッサン♀）・テイルアーマー（リキキリン）：攻撃版のロンドとブイズへの上昇が止まる</li>
+          <li>ねこだまし（ガオガエン）はロンドを、ちょうはつ（トルネロス）はいかく版のロンドを止める</li>
+          <li>まけんき（ドドゲザン・コノヨザル）：いかくが逆効果になる</li>
+          <li>ものまねハーブ：ブイズへの上昇をそのまま写される</li>
+          <li>かがくへんかガス（マタドガス(ガラル)）：いかくもスキンも消える。ロンドは元の特性の働きのまま</li>
         </ul>
       </div>
       <div>
         <h3>相性のよい味方</h3>
         <ul class="pts">
-          <li>ミライドン・コライドン・タケルライコ：エールで確定急所</li>
+          <li>ザマゼンタ(王)：いかくロンドで着地させる先。弱点の氷・竜・妖を半減以下で受ける</li>
           <li>ガオガエン：弱点が重ならず、二重いかくサイクルを組める</li>
+          <li>ミライドン・コライドン・タケルライコ：エール＋ピントレンズで確定急所</li>
           <li>ニンフィア：ロンドでA・C・S+2を受け、全体技で押し切る</li>
           <li>ザシアン(王)：弱点の氷・竜・妖をすべて半減以下で受ける</li>
         </ul>
@@ -334,19 +352,47 @@ table.dmg tbody th{font-weight:700;white-space:normal}
     </div>
   </div>
 
+  <div class="foot"><span>ドラフィア徹底考察レポート</span><span>3 / 4</span></div>
+</section>
+
+<!-- ======================= 4枚目 ======================= -->
+<section class="page">
   <div>
-    <h2><span class="n">11</span>試作構築</h2>
-    <div class="teams">
-      <div><b>T-S1 バドザシ竜皮</b><span>ドラフィア（S-1）・ザシアン(王)・黒バドレックス・ディンルー・ヘイラッシャ・キラフロル</span></div>
-      <div><b>T-S3 ミライ白バド竜皮タスキ</b><span>ドラフィア（S-5）・ミライドン・白バドレックス・霊獣ランドロス・連撃ウーラオス・ハバタクカミ</span></div>
-      <div><b>T-D1 いかくロンド・バドザマ</b><span>ドラフィア（D-1）・ザマゼンタ(王)・黒バドレックス・ガオガエン・ゴリランダー・トルネロス</span></div>
-      <div><b>T-D2 二重いかく晴れ</b><span>ドラフィア（D-1）・ガオガエン・コライドン・ルナアーラ・ハバタクカミ・エルフーン</span></div>
-      <div><b>T-D3 輪舞ブイズ</b><span>ドラフィア（D-4）・ニンフィア・ブースター・エーフィ・グラードン・ザシアン(王)</span></div>
+    <h2><span class="n">11</span>輪舞の相棒（イーブイ系）</h2>
+    <table class="eev">
+      <thead><tr><th>ポケモン</th><th>すばやさ ±0→+2</th><th>+2での主力技 → 相手</th><th>ダメージ</th><th>持ち味</th></tr></thead>
+      <tbody>
+<tr><th>ニンフィア</th><td class="n">112→224</td><td>ハイパーボイス（全体）<span class="to">→ ミライドン（H4 CS）</span></td><td class="n">136〜162%（確定1発）</td><td>本命。全体技で竜・悪・格闘に抜群</td></tr><tr><th>エーフィ</th><td class="n">178→356</td><td>アシストパワー（威力140）<span class="to">→ モロバレル（HB特化）</span></td><td class="n">260〜307%（確定1発）</td><td>ちょうはつ・ほうしを跳ね返す</td></tr><tr><th>グレイシア</th><td class="n">117→234</td><td>ふぶき（全体）<span class="to">→ ゴリランダー（H252 A252）</span></td><td class="n">200〜236%（確定1発）</td><td>全体技で最大火力。味方撃ちも可</td></tr><tr><th>ブースター</th><td class="n">117→234</td><td>フレアドライブ<span class="to">→ ザシアン(王)（H4 AS）</span></td><td class="n">239〜283%（確定1発）</td><td>ロンドの通らない鋼を受け持つ</td></tr><tr><th>シャワーズ</th><td class="n">117→234</td><td>だくりゅう（全体）<span class="to">→ ガオガエン（HD特化）</span></td><td class="n">86〜102%（乱数1発 12.5%）</td><td>火力は控えめ。しおふきを吸収</td></tr><tr><th>ブラッキー</th><td class="n">85→170</td><td>アシストパワー（威力140・不一致）<span class="to">→ モロバレル（HB特化）</span></td><td class="n">117〜139%（確定1発）</td><td>いかく・ねこだましを受けず上昇を運ぶ</td></tr><tr><th>サンダース</th><td class="n">182→364</td><td>10まんボルト<span class="to">→ カイオーガ（H4 CS）</span></td><td class="n">129〜154%（確定1発）</td><td>最速だが速さの差が生きにくい</td></tr><tr><th>リーフィア</th><td class="n">147→294</td><td>リーフブレード<span class="to">→ 連撃ウーラオス（H4 AS）</span></td><td class="n">171〜203%（確定1発）</td><td>くさ技は半減されやすい</td></tr><tr><th>イーブイ</th><td class="n">107→214</td><td>とっておき<span class="to">→ ミライドン（H4 CS）</span></td><td class="n">117〜139%（確定1発）</td><td>とっておきは撃つまでが重い</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:.8mm">ロンドでA・C・S+2になったあと。ブラッキーはH252 C252、ほかはH4・攻撃側252・S252（性格補正あり）。全体技はダブルの補正込み。相方の本命はニンフィアで、鋼が重い構築ではブースター、ちょうはつ・キノコのほうしが重い構築ではエーフィ、いかく・ねこだましが重い構築ではブラッキー、ゆきの構築や水への打点がほしい構築ではグレイシアが候補になる。</p>
+    <div class="box">
+      <h3>味方撃ちのじゃくてんほけん</h3>
+      <ul class="pts">
+        <li>ロンドで隣のニンフィアかグレイシアを撃っても上昇は起きる。じゃくてんほけんを持たせればA・C+4・S+2。撃つ側は補助型（おだやか・こうげきの個体値0、A121）にし、H4のニンフィアは70〜85%、グレイシアは56〜69%で耐える。</li>
+        <li>+4のハイパーボイス（全体）はミライドン・コライドン・ゴリランダー・リキキリンを確定1発。ドレインキッスはワイドガードに止められず、ミライドンを倒せば132（HPの77%）回復する。</li>
+        <li>グレイシアの+4のふぶきは、フェアリー技を半減するモロバレル（HB特化）に252〜297%（確定1発）。フリーズドライはH252のカイオーガに142〜170%（確定1発）。</li>
+        <li>撃つターンは相手を削らない。ねこだましや味方のまもるで空振りになり、相手のものまねハーブにはA・C+4・S+2をまとめて写される。</li>
+      </ul>
     </div>
   </div>
 
   <div>
-    <h2><span class="n">12</span>予測（推計）</h2>
+    <h2><span class="n">12</span>試作構築</h2>
+    <div class="teams wide">
+      <div><b>T-S1 バドザシ竜皮<span class="tg">シングル</span></b><span>ドラフィア（S-1）・ザシアン(王)・黒バドレックス・ディンルー・ヘイラッシャ・キラフロル</span></div>
+      <div><b>T-S2 晴れ輪舞<span class="tg">シングル</span></b><span>ドラフィア（S-4）・コライドン・ホウオウ・ハバタクカミ・ディンルー・キラフロル</span></div>
+      <div><b>T-S3 ミライ白バド竜皮タスキ<span class="tg">シングル</span></b><span>ドラフィア（S-5）・ミライドン・白バドレックス・霊獣ランドロス・連撃ウーラオス・ハバタクカミ</span></div>
+      <div><b>T-D1 いかくロンド・バドザマ<span class="tg">ダブル</span></b><span>ドラフィア（D-1）・ザマゼンタ(王)・黒バドレックス・ガオガエン・ゴリランダー・トルネロス</span></div>
+      <div><b>T-D2 二重いかく晴れ<span class="tg">ダブル</span></b><span>ドラフィア（D-1）・ガオガエン・コライドン・ルナアーラ・ハバタクカミ・エルフーン</span></div>
+      <div><b>T-D2b 同・禁止級1体<span class="tg">ダブル</span></b><span>ドラフィア（D-1）・ガオガエン・コライドン・ハバタクカミ・オーガポン（竈）・エルフーン</span></div>
+      <div><b>T-D3 輪舞ブイズ<span class="tg">ダブル</span></b><span>ドラフィア（D-4）・ニンフィア・ブースター・エーフィ・グラードン・ザシアン(王)</span></div>
+      <div><b>T-D4 ミライドン竜の加護<span class="tg">ダブル</span></b><span>ドラフィア（D-2）・ミライドン・黒バドレックス・連撃ウーラオス・トルネロス・モロバレル</span></div>
+    </div>
+  </div>
+
+  <div>
+    <h2><span class="n">13</span>予測（推計）</h2>
     <div class="cols">
       <div>
         <h3>予想使用率順位</h3>
@@ -356,6 +402,7 @@ table.dmg tbody th{font-weight:700;white-space:normal}
             <tr><th>ダブル</th><td>初月 4〜10位 → 定着後 6〜12位</td></tr>
           </tbody>
         </table>
+        <p class="note" style="margin-top:.8mm">目安として、2026年12月14日の使用率では、シングルの20〜30位はキョジオーン・ドオー・ブリジュラス・ハッサムと並ぶ帯。ダブルの6〜12位は、禁止級を除けばエルフーン・ゴリランダー・パオジアン・ハバタクカミと並ぶ帯である。</p>
         <h3 style="margin-top:1.8mm">採用率の上位（推計）</h3>
         <table><thead><tr><th></th><th>シングル</th><th>ダブル</th></tr></thead><tbody><tr><th>特性</th><td>ドラゴンスキン（79%）</td><td>いかく（58%）</td></tr><tr><th>型</th><td>竜皮ハチマキ（34%）</td><td>いかくロンド（40%）</td></tr><tr><th>持ち物</th><td>こだわりハチマキ（34%）</td><td>おんみつマント（34%）</td></tr><tr><th>テラスタル</th><td>ドラゴン（38%）</td><td>はがね（31%）</td></tr></tbody></table>
       </div>
@@ -366,12 +413,13 @@ table.dmg tbody th{font-weight:700;white-space:normal}
           <li>優先度+1の先制技（こおりのつぶて・ふいうち）の価値が下がる</li>
           <li>鋼とてんねん（ザマゼンタ・ドドゲザン・ヘイラッシャ等）の需要が増える</li>
           <li>ダブルでサイコフィールド・ちょうはつ・ニンフィアが増える</li>
+          <li>ミライドン・コライドン・タケルライコの持ち物が、メガネやハチマキからピントレンズに分散する</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="foot"><span>計算：Lv50・個体値31・SVダメージ式（Smogon製計算機と13件照合）　環境：S41 レギュI（2026-12-14時点）</span><span>3 / 3</span></div>
+  <div class="foot"><span>計算：Lv50・個体値31・SVダメージ式（Smogon製計算機と13件照合）　環境：S41 レギュI（2026-12-14時点）</span><span>4 / 4</span></div>
 </section>
 </body>
 </html>
