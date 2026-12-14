@@ -1,7 +1,7 @@
 <div class="wrap">
 <header class="mast">
   <div>
-    <div class="labline"><span><b>RONDO LAB</b>　輪舞研究室</span><span>イーブイ系統分岐研究所</span><span>REPORT RL-2026-1103</span><span>REV.10</span></div>
+    <div class="labline"><span><b>RONDO LAB</b>　輪舞研究室</span><span>イーブイ系統分岐研究所</span><span>REPORT RL-2026-1103</span><span>REV.11</span></div>
     <h1 class="title"><span class="name">ドラフィア<span class="ruby">DRAFFIA</span></span><span class="doc">徹底考察レポート</span></h1>
     <p class="abstract-line">SV最終環境（ランクバトル シーズン41・レギュレーションI）を想定し、シングルとダブルでの性能、型、育成論、パーティ、採用率を検証した。数値はすべてLv50の実数値とSVのダメージ計算式による。</p>
     <div class="chips">
@@ -50,25 +50,39 @@
   <!-- 改訂記録：履歴なので数値は固定（トークンにしない）。新しい版を上に足し、最新だけ open で開いておく -->
   <details class="panel rev latest" open>
     <summary>
-      <span class="est">改訂 REV.10</span>
-      <span class="rev-title">REV.9既読者向け：判定と評価を見直し、味方撃ちの扱いを正した</span>
+      <span class="est">改訂 REV.11</span>
+      <span class="rev-title">REV.10既読者向け：特性をステップエールに替え、ロンドを1つの技にした</span>
       <span class="cap">2026.12.14</span>
     </summary>
     <div class="prose small">
-      <p>ロンドの仕様はv7のまま、考察を見直した。</p>
-      <p>味方を撃つスキン版ロンドの扱いを正した。相手のサイコフィールド・テイルアーマー・ファストガードが防ぐのは相手側に向けた技なので、味方を撃つロンドは止まらない。一方、先に動いた相手のこのゆびとまれ・いかりのこなには引き寄せられ、その場合じゃくてんほけんは発動しない。これに合わせて、補助型におくびょう（S178）の選択を加え、急所で味方を倒しうることも書いた（§3.4・§6.5）。</p>
-      <p>シングルの対面表（§2.1）は、テラスタルなしの基準にそろえてカイリューを不利から五分に、2番目に多いいしずえのめんの型に負けるオーガポンを有利から五分に改めた。対面表は有利5・五分5・不利10から、有利4・五分7・不利9になった。タスキ型の列（§6.4）では、ずぶといHB型に押し切られるキラフロルを有利から五分にした。</p>
-      <p>ダブルの関係表（§3.1）では、いかくが効かずD-1に打点のない特殊アタッカー、黒バドレックス・イーユイ・ウルガモスを有利から五分に改めた。これを受けて、ダブルの総合評価をA+からAに、予想順位（定着後）を6〜12位から10〜20位に下げた。シングルはB+・20〜30位のまま。</p>
-      <p>採用率の推計（§7.2）を、型の内訳と食い違わないように直した。タスキ型を12%から20%に上げ、すてみタックルは84%から62%にした。試作構築のT-D4は、ミライドンと同時に並べられないモロバレルをテツノカイナに替えた。ほかに、§2.3の霊獣ランドロス（いかく込みで確定2発）、ものまねハーブといかく版の扱い（§1.7）、オーロンゲの計算を主流のHD型にそろえたことなど、細かな誤りを直した。</p>
+      <p>仕様が変わった。通常特性はいかくから「ステップエール」に替わった。ドラフィアが踊り技（ドラゴニックロンド・りゅうのまい）を使って成功すると、場の味方のイーブイ系のこうげき・とくこう・すばやさが2段階上がる。隣の味方を撃ったとき、みがわりやばけのかわに当たったときも上がるが、技が防がれた・外れた・怯んだときと、特性を消されている間は上がらない。夢特性のドラゴンスキンは変わらない。</p>
+      <p>ドラゴニックロンドは特性による分岐をなくし、ドラゴン・物理・威力80・優先度+2の攻撃技1つにした（威力は75から80に上がった）。こおり・フェアリーに抜群、踊り技・非接触・単体攻撃は同じ。いかく版の「控えと入れ替わる」効果と後から出るポケモンへの上昇はなくなり、交代の手段はバトンタッチだけになった。イーブイ系への上昇は技ではなく特性の効果になったので、ドラゴンスキンのロンドではイーブイ系は上がらない。ドラフィア以外が使うと失敗する決まりもなくなり、メタモンが写したロンドも普通に働く。</p>
+      <p>シングルでは、威力80で確定数が良くなった（陽気ハチマキのロンドで、H4のコライドンは確定1発）。対面表（§2.1）の判定は有利4・五分7・不利9のまま。いかくの型（S-4）と晴れ輪舞の構築（T-S2）を外し、表2-1bのメタモンを有利から不利に改めた（写したロンドをスカーフで先に撃たれる）。表2-1bは有利3・五分2・不利7から、有利2・五分2・不利8になった。</p>
+      <p>ダブルは型を3つに組み直した。本命は、ロンドかりゅうのまいで隣のニンフィアを強化する輪舞ブイズ（D-1）で、味方撃ち補助（D-2）と竜皮アタッカー（D-3）が続く。関係表（§3.1）は、D-1とニンフィアの並びで「止められるか・倒せるか・返されるか」の3つを問う基準に改め、上位30体との関係は有利6・五分21・不利3になった。表3-1bは仕組みで効く3体に絞った。いかくを失った分を見込み、ダブルの総合評価をAからA-に、予想順位（定着後）を10〜20位から15〜25位に下げた。シングルはB+・20〜30位のまま。</p>
+      <p>あわせて、特性と技の説明（§1.4〜§1.7）、特性の選び方（§3.3）、注意点（§3.8）、育成論（§4）、試作構築（§5.2、ダブルはT-D1〜T-D4）、採用率の推計（§7.2）を新しい仕様に合わせて書き直した。</p>
     </div>
   </details>
 
   <details class="panel rev rev-past" style="margin-bottom:24px">
     <summary>
       <span class="est">改訂履歴</span>
-      <span class="rev-title">過去の改訂（REV.9〜v2）</span>
+      <span class="rev-title">過去の改訂（REV.10〜v2）</span>
     </summary>
     <div class="rev-list">
+      <details class="rev">
+        <summary>
+          <span class="est">改訂 REV.10</span>
+          <span class="rev-title">REV.9既読者向け：判定と評価を見直し、味方撃ちの扱いを正した</span>
+          <span class="cap">2026.12.14</span>
+        </summary>
+        <div class="prose small">
+          <p>ロンドの仕様はv7のまま、考察を見直した。</p>
+          <p>味方を撃つスキン版ロンドの扱いを正した。相手のサイコフィールド・テイルアーマー・ファストガードが防ぐのは相手側に向けた技なので、味方を撃つロンドは止まらない。一方、先に動いた相手のこのゆびとまれ・いかりのこなには引き寄せられ、その場合じゃくてんほけんは発動しない。これに合わせて、補助型におくびょう（S178）の選択を加え、急所で味方を倒しうることも書いた（§3.4・§6.5）。</p>
+          <p>シングルの対面表（§2.1）は、テラスタルなしの基準にそろえてカイリューを不利から五分に、2番目に多いいしずえのめんの型に負けるオーガポンを有利から五分に改めた。対面表は有利5・五分5・不利10から、有利4・五分7・不利9になった。タスキ型の列（§6.4）では、ずぶといHB型に押し切られるキラフロルを有利から五分にした。</p>
+          <p>ダブルの関係表（§3.1）では、いかくが効かずD-1に打点のない特殊アタッカー、黒バドレックス・イーユイ・ウルガモスを有利から五分に改めた。これを受けて、ダブルの総合評価をA+からAに、予想順位（定着後）を6〜12位から10〜20位に下げた。シングルはB+・20〜30位のまま。</p>
+          <p>採用率の推計（§7.2）を、型の内訳と食い違わないように直した。タスキ型を12%から20%に上げ、すてみタックルは84%から62%にした。試作構築のT-D4は、ミライドンと同時に並べられないモロバレルをテツノカイナに替えた。ほかに、§2.3の霊獣ランドロス（いかく込みで確定2発）、ものまねハーブといかく版の扱い（§1.7）、オーロンゲの計算を主流のHD型にそろえたことなど、細かな誤りを直した。</p>
+        </div>
+      </details>
       <details class="rev">
         <summary>
           <span class="est">改訂 REV.9</span>
@@ -1026,7 +1040,7 @@
           <div class="ctrl-grid">
             <div class="field span2"><label for="cd-preset">型のプリセット</label><select id="cd-preset"></select></div>
             <div class="field span2"><label for="cd-atk">相手の攻撃</label><select id="cd-atk"></select></div>
-            <div class="field"><label for="cd-nat">ドラフィアの性格</label><select id="cd-nat"><option value="careful" selected>しんちょう（D↑）</option><option value="impish">わんぱく（B↑）</option><option value="jolly">ようき（無補正）</option><option value="adamant">いじっぱり（無補正）</option></select></div>
+            <div class="field"><label for="cd-nat">ドラフィアの性格</label><select id="cd-nat"><option value="jolly" selected>ようき（無補正）</option><option value="adamant">いじっぱり（無補正）</option><option value="calm">おだやか（D↑）</option><option value="careful">しんちょう（D↑）</option><option value="impish">わんぱく（B↑）</option></select></div>
             <div class="field"><label for="cd-tera">ドラフィアのテラス</label><select id="cd-tera"><option value="">なし</option><option value="Steel">はがね</option><option value="Water">みず</option><option value="Fairy">フェアリー</option><option value="Fire">ほのお</option><option value="Ghost">ゴースト</option><option value="Normal">ノーマル</option><option value="Dragon">ドラゴン</option></select></div>
             <div class="field"><label for="cd-hp">H 努力値 <span class="mono" id="cd-hpv">{{!ev D1 hp}}</span></label><input id="cd-hp" type="range" min="0" max="252" step="4" value="{{ev D1 hp}}"></div>
             <div class="field"><label for="cd-def">B 努力値 <span class="mono" id="cd-defv">{{!ev D1 def}}</span></label><input id="cd-def" type="range" min="0" max="252" step="4" value="{{ev D1 def}}"></div>
@@ -1118,7 +1132,7 @@
   <div class="panel rankaxis">
     <!--@RANKAXIS-->
     <p class="small muted">初月は新規性で試されやすく、シングルは対策（タスキ、鋼、てんねん）が進むにつれて順位を落とすと見る。ただし優先度+2のロンドには先制技で対抗できないため、落ち幅は小さい。ダブルも初月は試されやすいが、ワイドガードやサイコフィールドでの止め方が知られると順位を下げる。それでも、ニンフィアと並ぶ輪舞ブイズに、竜皮型のエールでミライドン（1位）と組む価値も加わるため、中位より上にとどまる。</p>
-    <p class="small muted">目安として、2026年12月14日の使用率では、シングルの{{rank S settled}}はキョジオーン・ドオー・ブリジュラス・ハッサムと並ぶ帯。ダブルの{{rank D settled}}は、ハバタクカミ・トルネロス・タケルライコ・モロバレル・オーロンゲと並ぶ帯である。</p>
+    <p class="small muted">目安として、2026年12月14日の使用率では、シングルの{{rank S settled}}はキョジオーン・ドオー・ブリジュラス・ハッサムと並ぶ帯。ダブルの{{rank D settled}}は、タケルライコ・モロバレル・オーロンゲ・オーガポン・化身ランドロス・テツノカイナ・イーユイと並ぶ帯である。</p>
   </div>
 
   <h3 class="sub"><span class="n">7.2</span>採用率の推計 <span class="est">ラボ推計</span></h3>
