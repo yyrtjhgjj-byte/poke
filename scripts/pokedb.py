@@ -2,6 +2,7 @@
 
 使い方:
   python3 scripts/pokedb.py --rule 0 1002-00 0987-00 > out.json      # ページを取得して読む（0=シングル、1=ダブル）
+  python3 scripts/pokedb.py --rule 1 --season 25 0903-00 > out.json  # シーズンを指定する（既定は41）
   python3 scripts/pokedb.py --files dl/s_1002-00.html … > out.json    # 保存済みの HTML を読む
 
 取得は1件ごとに1.5秒あける。出力は {コード: {name, わざ, とくせい, せいかく, もちもの, テラスタイプ, 同じチーム}} の JSON。
@@ -75,8 +76,10 @@ def main(argv):
             with open(path, 'rb') as f:
                 out[code] = parse(f.read().decode('utf-8', 'replace'))
     elif argv[:1] == ['--rule'] and len(argv) > 2:
-        rule, season = argv[1], '41'
-        for i, code in enumerate(argv[2:]):
+        rule, season, codes = argv[1], '41', argv[2:]
+        if codes[:1] == ['--season'] and len(codes) > 2:
+            season, codes = codes[1], codes[2:]
+        for i, code in enumerate(codes):
             if i:
                 time.sleep(1.5)
             req = urllib.request.Request(URL.format(code=code, season=season, rule=rule),
