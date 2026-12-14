@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドラフィア（SV 環境変遷史）｜ポケモン対戦考察まとめWiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eef1f6;
+  --paper: #ffffff;
+  --ink: #1e2433;
+  --muted: #566075;
+  --border: #cfd7e6;
+  --border-light: #e5eaf3;
+  --wiki-blue: #23478a;
+  --wiki-blue-soft: #edf3fc;
+  --wiki-link: #1c54b2;
+  --warn-bg: #fff9e6;
+  --warn-bd: #e6bf4c;
+  --red: #c93346;
+  --teal: #158068;
+  --gold: #c98a10;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.72;
+  font-size: 14.5px;
+}
+
+/* Portal Nav (DRAFFIA ARCHIVE) */
+.portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  width: 100%;
+  background: rgba(15, 21, 38, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: 'Zen Kaku Gothic New', 'Zen Maru Gothic', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.portal-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.portal-brand {
+  font-family: 'Barlow Condensed', 'IBM Plex Mono', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-size: 14.5px;
+  color: #f6ca45;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: opacity .18s;
+}
+.portal-brand:hover { opacity: .86; }
+.portal-brand.is-home::after {
+  content: 'HOME';
+  font-size: 10px;
+  letter-spacing: .08em;
+  background: rgba(246, 202, 69, 0.2);
+  border: 1px solid rgba(246, 202, 69, 0.55);
+  color: #ffe285;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.portal-links {
+  display: flex;
+  align-items: center;
+  gap: 4px 6px;
+  flex-wrap: wrap;
+}
+.portal-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.portal-sep {
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 5px;
+}
+.portal-links a {
+  color: #d6dff5;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.portal-links a:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+.portal-links a.active {
+  background: #f6ca45;
+  color: #151c30;
+}
+.portal-links a.portal-main {
+  border: 1px solid rgba(246, 202, 69, 0.42);
+  background: rgba(246, 202, 69, 0.08);
+  color: #ffe594;
+  margin-left: 6px;
+  padding: 4px 12px;
+}
+.portal-links a.portal-main:hover {
+  background: rgba(246, 202, 69, 0.22);
+  border-color: #f6ca45;
+  color: #fff;
+}
+@media print {
+  .portal-nav { display: none !important; }
+}
+
+/* Wiki Header */
+.wiki-bar {
+  background: #fff;
+  border-bottom: 2px solid var(--wiki-blue);
+}
+.wiki-bar-in {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wiki-site {
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--wiki-blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wiki-site small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--wiki-blue-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.wiki-crumbs {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Main Wiki Sheet */
+.wiki-wrap {
+  max-width: 1080px;
+  margin: 18px auto 56px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 26px 30px 44px;
+  box-shadow: 0 4px 18px rgba(24, 34, 62, 0.06);
+}
+@media (max-width: 720px) {
+  .wiki-wrap { padding: 18px 15px 34px; margin: 10px 8px 40px; }
+}
+
+.page-title {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 3.6vw, 30px);
+  font-weight: 900;
+  border-bottom: 2px solid var(--wiki-blue);
+  padding-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.page-title .sub-en {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.wiki-notice {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-bd);
+  border-left: 5px solid var(--warn-bd);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin: 14px 0 18px;
+}
+
+/* Intro + Infobox layout */
+.top-split {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+@media (max-width: 820px) {
+  .top-split { grid-template-columns: 1fr; }
+}
+
+.toc {
+  background: #f8faff;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 12px 16px;
+  margin-top: 14px;
+  display: inline-block;
+  min-width: 260px;
+  max-width: 100%;
+}
+.toc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+.toc-toggle {
+  border: none;
+  background: none;
+  color: var(--wiki-link);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+.toc li { margin: 3px 0; }
+.toc a { color: var(--wiki-link); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc.collapsed ol { display: none; }
+
+/* Infobox */
+.infobox {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fbfcff;
+  font-size: 12.5px;
+}
+.ib-head {
+  background: var(--wiki-blue);
+  color: #fff;
+  padding: 8px 12px;
+  font-weight: 900;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ib-pic {
+  text-align: center;
+  padding: 14px 10px 8px;
+  background: radial-gradient(circle, #fff9e3 0%, #f1f5fc 75%);
+  border-bottom: 1px solid var(--border-light);
+}
+.ib-pic img {
+  width: 144px;
+  height: 116px;
+  image-rendering: pixelated;
+}
+.ib-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ib-table th {
+  width: 82px;
+  text-align: left;
+  background: var(--wiki-blue-soft);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--wiki-blue);
+  font-weight: 700;
+}
+.ib-table td {
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Section Headings */
+h2.wh {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--wiki-blue);
+  background: linear-gradient(90deg, var(--wiki-blue-soft), transparent);
+  border-left: 5px solid var(--wiki-blue);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 12px;
+  margin: 30px 0 14px;
+}
+h3.wh3 {
+  font-size: 15.5px;
+  font-weight: 900;
+  margin: 20px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tier {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  color: #fff;
+  letter-spacing: .04em;
+}
+.t-sp { background: #b91c1c; }
+.t-s  { background: #d94626; }
+.t-ap { background: #d97706; }
+.t-a  { background: #2563eb; }
+.t-am { background: #3b82f6; }
+.t-bp { background: #0d9488; }
+
+/* Chart Box */
+.chart-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 18px;
+  background: #fafcff;
+  margin: 14px 0 18px;
+}
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.lg-dot {
+  display: inline-block;
+  width: 12px; height: 12px; border-radius: 3px;
+  margin-right: 5px; vertical-align: -1px;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pt-hit { cursor: pointer; transition: r .15s; }
+.pt-hit:hover { r: 8; }
+.chart-readout {
+  margin-top: 10px;
+  padding: 10px 13px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--wiki-blue);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* Wiki Tables */
+.w-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 12px 0 18px;
+}
+.w-table th {
+  background: var(--wiki-blue-soft);
+  color: var(--wiki-blue);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 900;
+}
+.w-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  vertical-align: top;
+}
+.w-table tr:nth-child(even) td { background: #fafbfd; }
+.w-table .hl-row td { background: #fff5f5; }
+
+/* Reg Timeline Cards */
+.reg-block {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+.reg-block.peak {
+  border-color: #e5a3a9;
+  background: linear-gradient(180deg, #fffafa, #ffffff);
+}
+.reg-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.reg-chip {
+  background: var(--wiki-blue-soft);
+  color: var(--wiki-blue);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.reg-chip.hot { background: #fee2e2; color: #b91c1c; }
+.reg-block p { margin: 6px 0; }
+.reg-bullets {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+}
+.reg-bullets li { margin: 3px 0; }
+
+/* Column Box */
+.col-box {
+  background: #f5f7fc;
+  border: 1px solid #c7d4ec;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.col-box h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--wiki-blue);
+}
+
+/* Nerf Table badges */
+.prob {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.p-high { background: #fee2e2; color: #b91c1c; }
+.p-mid  { background: #fef3c7; color: #b45309; }
+.p-low  { background: #e0e7ff; color: #3730a3; }
+
+/* Comment section (Authentic Wiki vibe) */
+.cmt-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.cmt-fbtn {
+  border: 1px solid var(--border);
+  background: #f8fafd;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cmt-fbtn.active {
+  background: var(--wiki-blue);
+  color: #fff;
+  border-color: var(--wiki-blue);
+}
+.cmt-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.cmt-item {
+  border: 1px solid var(--border-light);
+  border-left: 3px solid #9eb4dc;
+  background: #fafbfd;
+  padding: 9px 13px;
+  border-radius: 4px;
+  font-size: 13.5px;
+}
+.cmt-item.hidden { display: none; }
+.cmt-head {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cmt-tag {
+  background: #e8eef9;
+  color: var(--wiki-blue);
+  font-weight: 900;
+  padding: 0 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+.cmt-form {
+  background: #f4f7fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 15px;
+  display: grid;
+  gap: 8px;
+}
+.cmt-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cmt-form input, .cmt-form select, .cmt-form textarea {
+  font-family: inherit;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 9px;
+  background: #fff;
+  color: var(--ink);
+}
+.cmt-form textarea { width: 100%; min-height: 62px; resize: vertical; }
+.cmt-submit {
+  justify-self: start;
+  background: var(--wiki-blue);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 7px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cmt-submit:hover { filter: brightness(1.12); }
+
+.strike { text-decoration: line-through; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav class="portal-nav" aria-label="ドラフィア ギャラリーナビ">
+  <div class="portal-inner">
+    <a href="index.html" class="portal-brand">DRAFFIA ARCHIVE</a>
+    <div class="portal-links">
+      <div class="portal-grp">
+        <a href="draffia-dex.html">図鑑</a>
+        <a href="draffia-card.html">ポケカ ex</a>
+        <a href="draffia-wiki.html" class="active">環境Wiki</a>
+        <a href="draffia-eevees.html">相関図＆物語</a>
+      </div>
+      <span class="portal-sep" aria-hidden="true"></span>
+      <div class="portal-grp">
+        <a href="draffia-guide.html">しょうかい</a>
+        <a href="draffia-battle-guide.html">バトルガイド</a>
+        <a href="draffia-a4.html">A4まとめ</a>
+        <a href="draffia-if.html">世界線</a>
+      </div>
+      <a href="draffia.html" class="portal-main" target="_blank" rel="noopener">考察レポート本編 ↗</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="wiki-bar">
+  <div class="wiki-bar-in">
+    <div class="wiki-site">ポケットモンスター 対戦考察まとめWiki <small>第9世代 / SV</small></div>
+    <div class="wiki-crumbs">トップ &gt; ポケモン個別考察 &gt; ドラゴンタイプ &gt; <strong>ドラフィア（環境変遷）</strong></div>
+  </div>
+</div>
+
+<article class="wiki-wrap">
+  <h1 class="page-title">
+    <span>ドラフィア（SV レギュA〜I 環境変遷）</span>
+    <span class="sub-en">Drakeon / Competitive History</span>
+  </h1>
+
+  <div class="wiki-notice">
+    <strong>概要：</strong>本記事は、イーブイの新規ドラゴン進化形『ドラフィア』が『スカーレット・バイオレット』のランクバトル初日（レギュレーションA）から現行の禁止級2体環境（レギュレーションI）まで参戦していた場合の<strong>環境変遷・対策史・次回作ナーフ予想</strong>を記録した対戦考察クロニクルです。
+  </div>
+
+  <div class="top-split">
+    <div>
+      <p>
+        イーブイ進化系（通称ブイズ）待望のドラゴンタイプにして、SV対戦史において<strong>「可愛らしい見た目に反して最もプレイヤーのヘイトを集めた種族値525」</strong>の筆頭。
+      </p>
+      <p>
+        種族値はブイズ伝統の配分（H95-A130-B65-C60-D65-S110）を一切崩さず、技範囲もブイズらしく極めて狭い（炎技・地面技なし）。しかしその狭さを補うために与えられた<strong>専用技『ドラゴニックロンド』</strong>（ドラゴン・物理・威力80・優先度+2・非接触・氷＆フェアリーに抜群）と<strong>通常特性『ステップエール』</strong>（踊り技成功で隣のブイズのA・C・S+2）が、ルールが変わるたびに形を変えて環境を揺さぶり続けた。
+      </p>
+      <p>
+        禁止級伝説が跋扈するレギュIではさすがに鋼タイプと数値の壁に阻まれ「強ポケの一角（シングル20〜30位／ダブル15〜25位）」に落ち着いたものの、<strong>禁止級・準伝が存在しないレギュAおよびレギュHでは使用率1位を独走</strong>。とくにレギュHはSNS上で「実質ドラフィア杯」と呼ばれ語り草になっている。
+      </p>
+
+      <div class="toc" id="tocBox">
+        <div class="toc-head">
+          <span>目次</span>
+          <button class="toc-toggle" id="tocToggle" type="button">[非表示]</button>
+        </div>
+        <ol>
+          <li><a href="#sec-chart">レギュレーション別 使用率順位の推移</a></li>
+          <li><a href="#sec-history">各レギュレーションでの軌跡（レギュA〜I）</a></li>
+          <li><a href="#sec-regh">特別コラム：レギュHはなぜ「地獄」と呼ばれたのか</a></li>
+          <li><a href="#sec-nerf">第10世代（次回作）ナーフ予想と影響度</a></li>
+          <li><a href="#sec-comments">対戦勢のコメント・当時の声</a></li>
+        </ol>
+      </div>
+    </div>
+
+    <aside class="infobox">
+      <div class="ib-head"><span>ドラフィア</span><span style="font-family:var(--mono);font-size:12px">Drakeon</span></div>
+      <div class="ib-pic">
+        <img src="data:image/png;base64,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" alt="ドラフィア">
+      </div>
+      <table class="ib-table">
+        <tr><th>タイプ</th><td>ドラゴン</td></tr>
+        <tr><th>種族値</th><td style="font-family:var(--mono);font-weight:700">95-130-65-60-65-110 (525)</td></tr>
+        <tr><th>特性</th><td>ステップエール<br>（夢）ドラゴンスキン</td></tr>
+        <tr><th>専用技</th><td>ドラゴニックロンド<br><small>竜/物/80/優+2/踊/非接触/氷妖抜群</small></td></tr>
+        <tr><th>最高順位</th><td>シングル <strong>1位</strong>（A / H）<br>ダブル <strong>1位</strong>（A / H）</td></tr>
+        <tr><th>現行評価<br>(レギュI)</th><td>シングル：<strong>B+</strong>（20〜30位）<br>ダブル：<strong>A-</strong>（15〜25位）</td></tr>
+      </table>
+    </aside>
+  </div>
+
+  <!-- 1. Chart -->
+  <h2 class="wh" id="sec-chart">1. レギュレーション別 使用率順位の推移</h2>
+  <p>各レギュレーションにおける想定使用率順位（上に行くほど上位）の推移。グラフ上の点をクリックすると、その時代の環境要約が表示されます。</p>
+
+  <div class="chart-box">
+    <div class="chart-legend">
+      <span><i class="lg-dot" style="background:#d9384a"></i>シングル使用率順位</span>
+      <span><i class="lg-dot" style="background:#2355c4"></i>ダブル使用率順位</span>
+      <span style="color:var(--muted);font-weight:500">※点をクリックで詳細表示</span>
+    </div>
+    <svg class="chart-svg" id="rankChart" viewBox="0 0 820 260" role="img" aria-label="レギュAからIまでの使用率順位グラフ"></svg>
+    <div class="chart-readout" id="chartReadout">
+      <strong>レギュH（禁止級・準伝・パラドックスなし）</strong>：シングル <strong>1位</strong> ／ ダブル <strong>1位</strong> — 禁止級勢の退場と同時に玉座へ帰還。ランクバトルが「ドラフィアを通すか、鋼とトリルで止めるか」の二択に収束した伝説のシーズン。
+    </div>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="w-table">
+      <thead>
+        <tr><th>レギュ</th><th>解禁要素</th><th>シングル順位 / 評価</th><th>ダブル順位 / 評価</th><th>当時の主な型・キーワード</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl-row"><td><strong>レギュA</strong></td><td>パルデア図鑑のみ</td><td><strong>1〜3位</strong> <span class="tier t-sp">S+</span></td><td><strong>1位</strong> <span class="tier t-sp">S+</span></td><td>鉢巻スキン・輪舞ニンフィア／暗黒の輪舞時代</td></tr>
+        <tr><td><strong>レギュB</strong></td><td>パラドックス解禁</td><td><strong>3〜6位</strong> <span class="tier t-s">S</span></td><td><strong>2〜4位</strong> <span class="tier t-s">S</span></td><td>ハバタクカミ＆ツツミ狩り／イエッサン♀対策急増</td></tr>
+        <tr><td><strong>レギュC</strong></td><td>準伝説（四災）解禁</td><td><strong>5〜10位</strong> <span class="tier t-ap">A+</span></td><td><strong>3〜6位</strong> <span class="tier t-ap">A+</span></td><td>パオジアン＆イーユイを先制縛り／リキキリン台頭</td></tr>
+        <tr><td><strong>レギュD</strong></td><td>HOME・ヒスイ組</td><td><strong>10〜18位</strong> <span class="tier t-a">A</span></td><td><strong>6〜12位</strong> <span class="tier t-a">A</span></td><td>竜舞ステップエール開拓／ウーラオスとの殴り合い</td></tr>
+        <tr><td><strong>レギュE・F</strong></td><td>DLC前後編すべて</td><td><strong>12〜20位</strong> <span class="tier t-am">A-</span></td><td><strong>8〜15位</strong> <span class="tier t-a">A</span></td><td>おんみつマント定着／<strong>味方撃ち弱保の発見</strong></td></tr>
+        <tr><td><strong>レギュG</strong></td><td>禁止級1体</td><td><strong>18〜28位</strong> <span class="tier t-bp">B+</span></td><td><strong>12〜20位</strong> <span class="tier t-am">A-</span></td><td>コライ・ミライへの先制ストッパー／タスキ型評価上昇</td></tr>
+        <tr class="hl-row"><td><strong>レギュH</strong></td><td>一般ポケのみ</td><td><strong>1位</strong> <span class="tier t-sp">S+</span></td><td><strong>1位</strong> <span class="tier t-sp">S+</span></td><td><strong>帝王の帰還</strong>／鋼3枚構築・ガチグマ＆サーフゴー包囲網</td></tr>
+        <tr><td><strong>レギュI</strong></td><td>禁止級2体（現行）</td><td><strong>20〜30位</strong> <span class="tier t-bp">B+</span></td><td><strong>15〜25位</strong> <span class="tier t-am">A-</span></td><td>鉢巻＆タスキの2軸／D-1輪舞・D-2味方撃ち・D-3竜皮</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. History -->
+  <h2 class="wh" id="sec-history">2. 各レギュレーションでの軌跡（レギュA〜I）</h2>
+
+  <div class="reg-block peak">
+    <h3 class="wh3">レギュレーションA：暗黒の輪舞時代 <span class="tier t-sp">S+</span></h3>
+    <div class="reg-meta">
+      <span class="reg-chip hot">シングル 1〜3位</span>
+      <span class="reg-chip hot">ダブル 1位</span>
+      <span class="reg-chip">「かわいいブイズ」の皮を被った災厄</span>
+    </div>
+    <p>発売直後、旅パで手持ちにニンフィアを入れて偶然進化させたトレーナーたちが「なんかイーブイから白くて小さいドラゴン出た！かわいい！」と歓喜したのも束の間、ランクバトル解禁3日目にして地獄が幕を開けた。</p>
+    <ul class="reg-bullets">
+      <li><strong>シングル</strong>：準伝もガチグマもいない環境で、A130からのドラゴンスキン鉢巻すてみタックル（実質威力216）と優先度+2ロンドを受けきれるポケモンが<strong>アーマーガア・ヘイラッシャ・ラウドボーン・デカヌチャン</strong>程度しか存在しなかった。サザンドラ・ガブリアス・ドラパルト・セグレイブといった600族ドラゴンが軒並み先制ロンドで狩られる事態に。</li>
+      <li><strong>ダブル</strong>：ガオガエンもゴリランダーも未解禁。初手「ドラフィア＋ニンフィア」がステップエールでA・C・S+2を乗せながらハイパーボイスを連打するだけでゲームが2ターンで終わるため、<strong>グレンアルマ＋イエッサン♀（サイコフィールド）</strong>と<strong>コノヨザル／サーフゴー</strong>が必死の包囲網を敷いた。</li>
+    </ul>
+  </div>
+
+  <div class="reg-block">
+    <h3 class="wh3">レギュレーションB〜C：パラドックス＆四災の「天敵狩り」 <span class="tier t-s">S</span> → <span class="tier t-ap">A+</span></h3>
+    <div class="reg-meta">
+      <span class="reg-chip">シングル 3〜10位</span>
+      <span class="reg-chip">ダブル 2〜6位</span>
+      <span class="reg-chip">高速インフレを逆手に取る</span>
+    </div>
+    <p>本来なら種族値525の中堅が駆逐されるはずのパラドックス＆四災解禁だが、よりによって環境トップに躍り出た<strong>ハバタクカミ・テツノツツミ・トドロクツキ・パオジアン・イーユイ</strong>のほぼ全員が、優先度+2のロンドで一撃圏内という奇跡の噛み合いが発生。「高速アタッカーを全部先制ワンパンする番人」として評価がむしろ盤石になった。</p>
+    <ul class="reg-bullets">
+      <li>一方で、<strong>ディンルー・タスキパオジアン・ハッサム・テツノカイナ・リキキリン（テイルアーマー）</strong>の参戦により、思考停止のロンド連打は通用しなくなり始めた。</li>
+      <li>「パオジアンのこおりのつぶて（優先度+1）の上からロンド（優先度+2）が刺さる」仕様が広く知れ渡り、パオジアン使いからは「氷タイプとは何だったのか」と怨嗟の声が上がった。</li>
+    </ul>
+  </div>
+
+  <div class="reg-block">
+    <h3 class="wh3">レギュレーションD〜F：戦術の成熟と「味方撃ち弱保」の発見 <span class="tier t-a">A</span></h3>
+    <div class="reg-meta">
+      <span class="reg-chip">シングル 10〜20位</span>
+      <span class="reg-chip">ダブル 6〜15位</span>
+      <span class="reg-chip hot">ダブル対策論がひっくり返った転換点</span>
+    </div>
+    <p>HOME解禁とDLC前後編により、<strong>ガオガエン・ゴリランダー・ウーラオス・霊獣ランドロス・ブリジュラス・オーガポン・タケルライコ</strong>ら歴戦の猛者が勢ぞろい。一時は「さすがにおんみつマントを持たないとねこだましで止まる」「サイコフィールドとテイルアーマーで対策完了」と見られていた。</p>
+    <ul class="reg-bullets">
+      <li>しかしレギュE中盤、ダブル勢から<strong>「A個体値0のドラフィアが、味方のじゃくてんほけんニンフィア（またはグレイシア）をロンドで殴ると、相手のサイコフィールド・テイルアーマー・ファストガード・このゆびとまれをすべてすり抜けて、1ターン目にA・C+4・S+2の怪物が爆誕する」</strong>という悪魔的コンボが報告され界隈が騒然となった。</li>
+      <li>さらに「りゅうのまい」でもステップエールが発動するため、まもる両選択や先制技封じを完全にスカす立ち回りが定着。この頃から<strong>ものまねハーブ</strong>によるカウンター対策が研究され始める。</li>
+    </ul>
+  </div>
+
+  <div class="reg-block">
+    <h3 class="wh3">レギュレーションG：禁止級解禁と「脆さ」の顕在化 <span class="tier t-bp">B+</span> / <span class="tier t-am">A-</span></h3>
+    <div class="reg-meta">
+      <span class="reg-chip">シングル 18〜28位</span>
+      <span class="reg-chip">ダブル 12〜20位</span>
+      <span class="reg-chip">タスキ型（S-5）の台頭</span>
+    </div>
+    <p>伝説のポケモンが1体解禁され、環境全体の耐久・火力ラインが跳ね上がる。H95-B65-D65の脆さと「鋼タイプにアイアンテールとすてみしか無い」弱点が、<strong>ザシアン・ザマゼンタ・白バドレックス</strong>相手に明確な壁となって立ちはだかった。</p>
+    <ul class="reg-bullets">
+      <li>それでも、シングル使用率トップの<strong>コライドン・ミライドン</strong>を優先度+2で強く縛れる唯一無二の性能は健在。鉢巻一本槍から、黒バドレックス・カイリュー・ミミッキュに対面で抗える<strong>きあいのタスキ型（S-5）</strong>が開拓された。</li>
+    </ul>
+  </div>
+
+  <div class="reg-block peak">
+    <h3 class="wh3">レギュレーションH：帝王の帰還「ドラフィア杯」 <span class="tier t-sp">S+</span></h3>
+    <div class="reg-meta">
+      <span class="reg-chip hot">シングル 1位独走</span>
+      <span class="reg-chip hot">ダブル 1位独走</span>
+      <span class="reg-chip hot">歴代最高ヘイト記録</span>
+    </div>
+    <p>禁止級・準伝・パラドックスが一斉に使用禁止となったレギュH。<strong>「種族値525のブイズ」という肩書きでレギュHにそのまま残留してしまったドラフィア</strong>は、当然のようにシングル・ダブル双方で使用率1位へ返り咲いた。</p>
+    <ul class="reg-bullets">
+      <li>禁止級のパワーが消えた世界で、優先度+2威力80・実質威力216のすてみタックル・隣のブイズに+6段階配布は完全に規格外。パーティの6枠中2〜3枠を「ドラフィア＋ニンフィア／グレイシア対策（サーフゴー・ブリジュラス・アーマーガア・モロバレル・ガオガエン・ポリゴン2等）」に割くのが前提の歪んだメタゲームが形成された。</li>
+    </ul>
+  </div>
+
+  <div class="reg-block">
+    <h3 class="wh3">レギュレーションI（現行）：強敵ひしめく二体伝説環境での定位置 <span class="tier t-bp">B+</span> / <span class="tier t-am">A-</span></h3>
+    <div class="reg-meta">
+      <span class="reg-chip">シングル 20〜30位（B+）</span>
+      <span class="reg-chip">ダブル 15〜25位（A-）</span>
+      <span class="reg-chip">健全な「強い個性枠」へ着地</span>
+    </div>
+    <p>禁止級2体ルールの現行環境では、ザマゼンタ(王)・ルナアーラ・白バドレックス・黒バドレックス・ディンルー・ヘイラッシャといった超重量級・超高速勢がひしめき、さすがのドラフィアも「入れ得の壊れ」ではなくなった。</p>
+    <ul class="reg-bullets">
+      <li>しかしシングルでは<strong>コライドン・ミライドン・パオジアン・ハバタクカミ</strong>への強烈な先制圧力を持つ高速ストッパー、ダブルでは<strong>輪舞ブイズ（D-1）・味方撃ち弱保（D-2）・竜皮アタッカー（D-3）</strong>の3型をチラつかせる唯一無二のゲームメイカーとして、上位の一角に居座り続けている。</li>
+    </ul>
+  </div>
+
+  <!-- 3. Reg H Column -->
+  <h2 class="wh" id="sec-regh">3. 特別コラム：レギュHはなぜ「地獄」と呼ばれたのか</h2>
+  <div class="col-box">
+    <h4>禁止級が消えた日に露呈した「種族値525のバグ」</h4>
+    <p>レギュHの主役だった<strong>カイリュー・ガチグマ（アカツキ）・サーフゴー・ブリジュラス・マスカーニャ・アシレーヌ・ガブリアス・セグレイブ・オオニューラ・ガオガエン</strong>と並べてみると、ドラフィアの異質さが一目でわかる。</p>
+    <ul class="reg-bullets">
+      <li><strong>ドラゴン・フェアリー・氷の一般エースが全員人質</strong>：ガブリアス・セグレイブ・キュウコン(アローラ)・アシレーヌ・マスカーニャ（変幻自在の氷／妖）・ドラパルトといったレギュHの花形アタッカーが、ドラフィアの優先度+2ロンド1本で行動前に縛られる。</li>
+      <li><strong>受け出しを許さない「すてみタックル」</strong>：半減できない中耐久組は鉢巻スキンすてみで軒並み吹き飛び、テラスを切らされる。結果として「持久力ブリジュラス」「鋼テラスカイリュー」「サーフゴー」「アーマーガア」「ヘイラッシャ」の採用率が異常に跳ね上がった。</li>
+      <li><strong>ダブルのブイズパがガチ構築の頂点に</strong>：禁止級の超火力全体技（アストラルビット・ブリザードランス・しおふき）が消えたことで、<strong>「D-1 ドラフィア＋ニンフィア／グレイシア／ブースター」</strong>の制圧力が相対的に頂点へ。とくにドラフィアの弱点であるサーフゴー・ブリジュラスを+2ブースターや+2ガチグマが焼く並びが完成し、「ブイズパにガチで怯える」という前代未聞の環境が生まれた。</li>
+    </ul>
+  </div>
+
+  <!-- 4. Gen 10 Nerf Predictions -->
+  <h2 class="wh" id="sec-nerf">4. 第10世代（次回作）ナーフ予想と影響度</h2>
+  <p>歴代シリーズでは「はやてのつばさ」「おやこあい」「ばけのかわ」「ダークホール」「ふとうのけん」など、一時代を築いた特性・専用技は次回作で容赦なく下方修正されてきた。ドラフィアもレギュA・Hでの暴れっぷりから、第10世代での調整はほぼ確実視されている。</p>
+
+  <div style="overflow-x:auto">
+    <table class="w-table">
+      <thead>
+        <tr><th>ナーフ案</th><th>予想度</th><th>変更イメージ</th><th>もし実施されたらどうなる？</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① ステップエールのS上昇を +2 → +1 に</strong></td>
+          <td><span class="prob p-high">本命 60%</span></td>
+          <td>味方ブイズの上昇を A+2・C+2・<strong>S+1</strong>（または全+1）へ引き下げ</td>
+          <td><strong>ブイズパの前提が一気に崩壊する致命傷。</strong>ニンフィア・グレイシア（最速112）が S+1 では 168 止まりとなり、最速135族（205）や黒バド（222）を抜けなくなる。おいかぜ必須になり採用率が急落。</td>
+        </tr>
+        <tr>
+          <td><strong>② ロンドの「味方対象」ではエール不発に</strong></td>
+          <td><span class="prob p-high">大本命 70%</span></td>
+          <td>「<strong>相手への</strong>攻撃が成功したとき」に限定（または踊り技の対象を制限）</td>
+          <td>サイコフィールド・テイルアーマー全貫通の「味方撃ちじゃくてんほけんコンボ（D-2）」が消滅。対戦バランス的には最も妥当で、まっとうな強ポケに収まる。</td>
+        </tr>
+        <tr>
+          <td><strong>③ ドラゴニックロンドの優先度 +2 → +1（または威力 80 → 60）</strong></td>
+          <td><span class="prob p-mid">対抗 35%</span></td>
+          <td>しんそく級から通常先制技へ格下げ、あるいは威力60化</td>
+          <td>優先度+1化するとパオジアンのつぶて・カイリューのしんそくに先手を取られ、シングル評価が B+ → C+ へ急落。威力60化は鉢巻でもコライ・ミライの確1圏外になり痛い。</td>
+        </tr>
+        <tr>
+          <td><strong>④ ステップエールを「戦闘中1回のみ」化</strong></td>
+          <td><span class="prob p-mid">中穴 25%</span></td>
+          <td>ふとうのけん／変幻自在方式の1回制限</td>
+          <td>初手1発目の爆発力は残るため意外と戦えるが、サイクルで何度もブイズをバフする動きは不可になる。</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ まさかの無修正（インフレに飲まれる）</strong></td>
+          <td><span class="prob p-low">大穴 15%</span></td>
+          <td>仕様据え置き。代わりに鋼・フェアリーの新強ポケが大量追加</td>
+          <td>「第10世代のインフレがヤバすぎてドラフィアすら中堅になった」という別の意味での恐怖シナリオ。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5. Comments -->
+  <h2 class="wh" id="sec-comments">5. 対戦勢のコメント・当時の声</h2>
+  <div class="cmt-filters" id="cmtFilters">
+    <button class="cmt-fbtn active" data-f="all" type="button">すべて表示</button>
+    <button class="cmt-fbtn" data-f="A" type="button">レギュA</button>
+    <button class="cmt-fbtn" data-f="E" type="button">レギュE・F</button>
+    <button class="cmt-fbtn" data-f="H" type="button">レギュH</button>
+    <button class="cmt-fbtn" data-f="I" type="button">レギュI</button>
+    <button class="cmt-fbtn" data-f="N" type="button">ネタ・雑談</button>
+  </div>
+
+  <div class="cmt-list" id="cmtList"></div>
+
+  <form class="cmt-form" id="cmtForm">
+    <strong style="font-size:13px;color:var(--wiki-blue)">コメントを書き込む（ページ内テスト投稿）</strong>
+    <div class="cmt-row">
+      <input type="text" id="cmtName" placeholder="名前（省略可：名無しのトレーナー）" style="flex:1;min-width:180px">
+      <select id="cmtTag">
+        <option value="I">レギュI</option>
+        <option value="H">レギュH</option>
+        <option value="A">レギュA</option>
+        <option value="E">レギュE・F</option>
+        <option value="N">ネタ・雑談</option>
+      </select>
+    </div>
+    <textarea id="cmtBody" placeholder="ドラフィアとの思い出・対策・怨嗟・愛をどうぞ…" required></textarea>
+    <button class="cmt-submit" type="submit">投稿する</button>
+  </form>
+</article>
+
+<script>
+// TOC toggle
+const tocBox = document.getElementById('tocBox');
+const tocToggle = document.getElementById('tocToggle');
+tocToggle.addEventListener('click', () => {
+  const c = tocBox.classList.toggle('collapsed');
+  tocToggle.textContent = c ? '[表示]' : '[非表示]';
+});
+
+// SVG Usage Rank Chart
+const REGS = [
+  {id:'A', label:'レギュA', s:2,  d:1,  note:'シングル1〜3位／ダブル1位 — パルデア初期の悪夢。鋼テラスアーマーガア・ヘイラッシャ以外で受けられず、ダブルは初手輪舞ニンフィアが2ターンで試合を畳んだ。'},
+  {id:'B', label:'レギュB', s:4,  d:3,  note:'シングル3〜6位／ダブル2〜4位 — ハバタクカミとテツノツツミを優先度+2ロンドで片っ端から刈り取る「パラドックス絶対殺すマン」として君臨。'},
+  {id:'C', label:'レギュC', s:7,  d:4,  note:'シングル5〜10位／ダブル3〜6位 — パオジアン・イーユイにも先制抜群だが、ディンルーとタスキパオ・リキキリンの参入で包囲網が形成され始める。'},
+  {id:'D', label:'レギュD', s:14, d:9,  note:'シングル10〜18位／ダブル6〜12位 — ウーラオス・ランドロス解禁。先制技封じに対して「りゅうのまい＋ステップエール」の別ルートが開拓された。'},
+  {id:'EF',label:'レギュE/F',s:16, d:11, note:'シングル12〜20位／ダブル8〜15位 — ガオガエン対策のおんみつマントが定着。さらにサイコフィールドを全貫通する「味方撃ちじゃくてんほけん」が発見され騒然となる。'},
+  {id:'G', label:'レギュG', s:23, d:16, note:'シングル18〜28位／ダブル12〜20位 — 禁止級1体解禁。数値の壁で単騎無双は終わるも、コライ・ミライへの先制ストッパーとタスキ型（S-5）で生き残る。'},
+  {id:'H', label:'レギュH', s:1,  d:1,  note:'シングル1位／ダブル1位 — 禁止級・準伝・パラドックス退場により帝王が帰還。「実質ドラフィア杯」と呼ばれ、歴代最大のヘイトを集めた伝説のレギュ。'},
+  {id:'I', label:'レギュI', s:25, d:20, note:'シングル20〜30位（B+）／ダブル15〜25位（A-） — 禁止級2体の現行環境。ザマゼンタ・ルナアーラ等の強敵に抑え込まれつつ、独自枠として確固たる居場所を維持。'}
+];
+
+const svg = document.getElementById('rankChart');
+const W = 820, H = 260, padL = 58, padR = 32, padT = 24, padB = 38;
+const plotW = W - padL - padR, plotH = H - padT - padB;
+const xAt = (i) => padL + (plotW * i) / (REGS.length - 1);
+const yAt = (rank) => padT + ((rank - 1) / 34) * plotH; // rank 1 at top, 35 at bottom
+
+let svgHtml = '';
+// Horizontal grid lines (rank 1, 10, 20, 30)
+[1, 10, 20, 30].forEach(r => {
+  const y = yAt(r);
+  svgHtml += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${r===1?'#e5b4b8':'#dce3f0'}" stroke-dasharray="${r===1?'':'4 4'}" />`;
+  svgHtml += `<text x="${padL-10}" y="${y+4}" text-anchor="end" font-size="11" font-family="IBM Plex Mono, monospace" fill="#566075">${r}位</text>`;
+});
+
+// Highlight Reg A and Reg H bands
+[0, 6].forEach(i => {
+  const x = xAt(i);
+  svgHtml += `<rect x="${x-26}" y="${padT-6}" width="52" height="${plotH+12}" rx="6" fill="rgba(217,56,74,0.08)" />`;
+});
+
+// X labels
+REGS.forEach((r, i) => {
+  const x = xAt(i);
+  svgHtml += `<text x="${x}" y="${H-12}" text-anchor="middle" font-size="12" font-weight="700" fill="${(i===0||i===6)?'#b91c1c':'#334155'}">${r.label}</text>`;
+});
+
+// Polylines
+const sPts = REGS.map((r, i) => `${xAt(i)},${yAt(r.s)}`).join(' ');
+const dPts = REGS.map((r, i) => `${xAt(i)},${yAt(r.d)}`).join(' ');
+svgHtml += `<polyline points="${sPts}" fill="none" stroke="#d9384a" stroke-width="3" stroke-linejoin="round" />`;
+svgHtml += `<polyline points="${dPts}" fill="none" stroke="#2355c4" stroke-width="3" stroke-linejoin="round" />`;
+
+// Points
+REGS.forEach((r, i) => {
+  const x = xAt(i);
+  svgHtml += `<circle class="pt-hit" data-i="${i}" cx="${x}" cy="${yAt(r.s)}" r="5.5" fill="#d9384a" stroke="#fff" stroke-width="2" />`;
+  svgHtml += `<circle class="pt-hit" data-i="${i}" cx="${x}" cy="${yAt(r.d)}" r="5.5" fill="#2355c4" stroke="#fff" stroke-width="2" />`;
+});
+svg.innerHTML = svgHtml;
+
+const readout = document.getElementById('chartReadout');
+svg.querySelectorAll('.pt-hit').forEach(c => {
+  c.addEventListener('click', () => {
+    const r = REGS[Number(c.dataset.i)];
+    readout.innerHTML = `<strong>${r.label}</strong>：${r.note}`;
+  });
+});
+
+// Comments Data
+const COMMENTS = [
+  {tag:'A', name:'パルデアの鋼使い', date:'2022-12-18', text:'頼むから誰か鋼テラスアーマーガア以外で鉢巻ドラフィアを受ける方法を教えてくれ。600族ドラゴン全員まとめて先制で処刑されてて草も生えない。'},
+  {tag:'A', name:'ブイズ愛好家', date:'2022-12-24', text:'ニンフィアと一緒に旅してたら可愛い白い子に進化したからランクマ連れてきただけなのに、ダブルで降参されまくって逆に申し訳なくなってきた。'},
+  {tag:'A', name:'パオ待機勢', date:'2023-02-10', text:'レギュBでハバタクカミが環境破壊すると思ってたのに、よりによって「優先度+2でフェアリー抜群」の綿毛玉が全部返り討ちにしてて笑うしかない。'},
+  {tag:'E', name:'VGC研究員', date:'2023-11-09', text:'【悲報】味方のじゃくてんほけんニンフィアをロンドで殴ると、相手のサイコフィールドもテイルアーマーもファストガードもこのゆびも全貫通して C+4 S+2 が完成する模様。仕様上バグじゃないのが一番タチ悪い。'},
+  {tag:'E', name:'ガエン職人', date:'2024-01-14', text:'いかく＋ねこだましで止まるやろwって思ってたら全員おんみつマント巻いてきやがった。しかも隣のグレイシア殴ってふぶき撃ってくるの犯罪だろ。'},
+  {tag:'H', name:'一般ポケ環境楽しみ勢', date:'2024-09-02', text:'やったー！禁止級も準伝もパラドックスもいない平和なレギュHだー！……と思って潜ったら、525族の顔した化け物が玉座で待ってて泣いた。'},
+  {tag:'H', name:'ブリジュラス過労死', date:'2024-09-19', text:'レギュHのダブル、ドラフィア＋ニンフィア＋ブースター＋ガチグマとかいう実質ブイズパがトップメタなの歴史的異常事態でしょ。なおリーフィアだけは縁側で寝てる模様。'},
+  {tag:'H', name:'ランクマ民', date:'2024-10-05', text:'図鑑とか設定見ると「自分の強さに気づかず破壊を起こす甘えん坊」らしいけど、リビングの壁どころかレギュHの環境ごと粉砕してるんだよなあ……。'},
+  {tag:'I', name:'盾の王の民', date:'2026-12-10', text:'ザマゼンタでロンドもすてみも受けきってボディプレスぶち込む瞬間がいちばん生を実感する。なお隣でC+4になったニンフィアのドレインキッスは見て見ぬふりをする。'},
+  {tag:'I', name:'シングル勢', date:'2026-12-12', text:'レギュIでやっと落ち着いたな〜と思ってたら、鉢巻読みで黒バド投げたところにタスキかみくだく飛んできて台パンした。タスキS-5考えたやつ出てこい。'},
+  {tag:'N', name:'色厳選廃人', date:'2026-12-13', text:'色違いの黒×濃紺がカッコよすぎてムーンボールで孵化厳選終わった。戦績？聞くな（なお国際孵化2匹目までニンフィア入れ忘れてエーフィになった模様）。'},
+  {tag:'N', name:'第10世代予想班', date:'2026-12-14', text:'次回作でステップエールのS上昇が+1になったらブイズパは終わるから、お願いだから「味方殴りで不発」くらいの手加減ナーフで許してあげてくれ……。'}
+];
+
+let curFilter = 'all';
+const cmtList = document.getElementById('cmtList');
+const TAG_LABEL = {A:'レギュA', E:'レギュE・F', H:'レギュH', I:'レギュI', N:'ネタ・雑談'};
+
+function renderComments() {
+  cmtList.innerHTML = COMMENTS.map((c, idx) => {
+    const hide = curFilter !== 'all' && c.tag !== curFilter ? ' hidden' : '';
+    const esc = (s) => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+    return `<div class="cmt-item${hide}">
+      <div class="cmt-head">
+        <strong>#${idx+1} ${esc(c.name)}</strong>
+        <span class="cmt-tag">${TAG_LABEL[c.tag] || c.tag}</span>
+        <span style="font-family:var(--mono)">${c.date}</span>
+      </div>
+      <div>${esc(c.text)}</div>
+    </div>`;
+  }).join('');
+}
+renderComments();
+
+document.querySelectorAll('#cmtFilters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#cmtFilters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curFilter = btn.dataset.f;
+    renderComments();
+  });
+});
+
+document.getElementById('cmtForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const body = document.getElementById('cmtBody').value.trim();
+  if (!body) return;
+  const name = document.getElementById('cmtName').value.trim() || '名無しのトレーナー';
+  const tag = document.getElementById('cmtTag').value;
+  const today = new Date().toISOString().slice(0, 10);
+  COMMENTS.push({tag, name, date: today, text: body});
+  document.getElementById('cmtBody').value = '';
+  curFilter = 'all';
+  document.querySelectorAll('#cmtFilters button').forEach(b => b.classList.toggle('active', b.dataset.f === 'all'));
+  renderComments();
+});
+</script>
+</body>
+</html>

@@ -84,9 +84,142 @@ ul.list li::before{content:"";width:2.4mm;height:2.4mm;border-radius:50%;backgro
 ul.list.gold li::before{background:var(--gold)}
 .memo{font-family:var(--f-hand);font-size:10.3pt;background:var(--goldSoft);border:1.5px dashed var(--gold);border-radius:3mm;padding:2.5mm 4mm;transform:rotate(-.8deg)}
 .memo small{font-family:var(--f-body);font-weight:700;color:var(--goldDeep);font-size:7.8pt;letter-spacing:.1em;display:block}
+
+/* Portal Nav (DRAFFIA ARCHIVE) */
+.portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  width: 100%;
+  background: rgba(15, 21, 38, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: 'Zen Kaku Gothic New', 'Zen Maru Gothic', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.portal-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.portal-brand {
+  font-family: 'Barlow Condensed', 'IBM Plex Mono', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-size: 14.5px;
+  color: #f6ca45;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: opacity .18s;
+}
+.portal-brand:hover { opacity: .86; }
+.portal-brand.is-home::after {
+  content: 'HOME';
+  font-size: 10px;
+  letter-spacing: .08em;
+  background: rgba(246, 202, 69, 0.2);
+  border: 1px solid rgba(246, 202, 69, 0.55);
+  color: #ffe285;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.portal-links {
+  display: flex;
+  align-items: center;
+  gap: 4px 6px;
+  flex-wrap: wrap;
+}
+.portal-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.portal-sep {
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 5px;
+}
+.portal-links a {
+  color: #d6dff5;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.portal-links a:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+.portal-links a.active {
+  background: #f6ca45;
+  color: #151c30;
+}
+.portal-links a.portal-main {
+  border: 1px solid rgba(246, 202, 69, 0.42);
+  background: rgba(246, 202, 69, 0.08);
+  color: #ffe594;
+  margin-left: 6px;
+  padding: 4px 12px;
+}
+.portal-links a.portal-main:hover {
+  background: rgba(246, 202, 69, 0.22);
+  border-color: #f6ca45;
+  color: #fff;
+}
+@media print {
+  .portal-nav { display: none !important; }
+}
+@media screen {
+  html, body { background: #1a2038; }
+  .page { margin: 22px auto; background-color: var(--cream); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42); border-radius: 3px; }
+  .page:last-of-type { margin-bottom: 44px; }
+}
+@media print {
+  html, body { background: var(--cream); }
+  .page { margin: 0; box-shadow: none; border-radius: 0; }
+}
 </style>
 </head>
 <body>
+<nav class="portal-nav" aria-label="ドラフィア ギャラリーナビ">
+  <div class="portal-inner">
+    <a href="index.html" class="portal-brand">DRAFFIA ARCHIVE</a>
+    <div class="portal-links">
+      <div class="portal-grp">
+        <a href="draffia-dex.html">図鑑</a>
+        <a href="draffia-card.html">ポケカ ex</a>
+        <a href="draffia-wiki.html">環境Wiki</a>
+        <a href="draffia-eevees.html">相関図＆物語</a>
+      </div>
+      <span class="portal-sep" aria-hidden="true"></span>
+      <div class="portal-grp">
+        <a href="draffia-guide.html" class="active">しょうかい</a>
+        <a href="draffia-battle-guide.html">バトルガイド</a>
+        <a href="draffia-a4.html">A4まとめ</a>
+        <a href="draffia-if.html">世界線</a>
+      </div>
+      <a href="draffia.html" class="portal-main" target="_blank" rel="noopener">考察レポート本編 ↗</a>
+    </div>
+  </div>
+</nav>
 
 <!-- ======================= 1枚目 ======================= -->
 <section class="page">

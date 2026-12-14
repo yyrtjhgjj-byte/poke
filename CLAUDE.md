@@ -123,6 +123,13 @@
 - ほかの PDF と同じく、Web版の存在や版表示（REV）は紙面に書かない。VOL.02 は特集の通し番号。
 - 種族値と合計、ロンドの威力は `{{!base …}}`・`{{!bp rondo}}` で自動。ロンドの命中・PP・優先度、特性の効果（「まもる中も届く」「対象は9種」など）、相棒4体・3つの戦い方の技構成・注目わざ・テラスタルの文は手書きなので、仕様や習得技を変えたら見直す。
 
+## ギャラリー「DRAFFIA ARCHIVE」（dist/ の手書きページ）
+
+- 依頼者が Gemini と作った遊びのページ（2026-12-15）。入口の `dist/index.html`、図鑑 `dist/draffia-dex.html`、カード `dist/draffia-card.html`、環境Wiki `dist/draffia-wiki.html`、相関図と物語 `dist/draffia-eevees.html` の5つ。どれも1枚で完結した HTML（画像は data URI、外から読むのは Google Fonts だけ）。
+- この5つにはテンプレートもビルドの手順もない。`npm run all` では作り直されないので、消したり上書きしたりしない。仕様や物語を変えても自動では追従しない（直すなら手で直す）。
+- PDF の4つのテンプレート（`a4`・`guide`・`battle-guide`・`ifworld`）の `<body>` の先頭に、ギャラリーと行き来する画面用のナビ（`.portal-nav`）と、画面で紙を並べて見せる `@media screen` の飾りが入っている。印刷では消える（`@media print`）ので PDF の紙面には出ない。各テンプレートで自分のページのリンクに `active` を付け、背景色は各テンプレートの変数（`--cream` か `--paper`）を使っている。ナビには考察レポート本編（`draffia.html`）へのリンクがあるが、画面だけなので「紙面に Web版の存在を書かない」決まりには当たらない。
+- アーティファクトには出していない（公開しているのは `dist/draffia.html` だけ）。
+
 ## ロンドのない世界線（PDF）
 
 - 「専用技ドラゴニックロンドを覚えなかったら」という仮定の考察（依頼者の思いつき、2026-11-05）。A4縦2枚。`templates/ifworld.html` → `scripts/ifworld.js` → `pdf/draffia-if-no-rondo.pdf`（印刷前のHTMLは `dist/draffia-if.html`、`npm run pdf` で続けて作る）。
