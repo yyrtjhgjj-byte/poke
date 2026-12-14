@@ -33,7 +33,7 @@ scripts/
   look.py      PC・スマホ幅で描画し、エラーとはみ出しを確認
   review-pack.js  ピア・レビュー資料を review/ に書き出す（前書き＋本文§0〜§7の全文）
   analysis/    型を詰めるときに使った探索スクリプト
-research/    環境データ（使用率・ルール）のスナップショットと出典
+research/    環境データ（使用率・ルール）のスナップショットと出典。調べ物の前にまずここを見る（一覧は research/README.md）
 notes/       仮定、結論、採用率推計の根拠、計算スナップショット、本文中の計算値一覧（claims.md）
 dist/        完成したHTML（Web版）と、PDF の印刷前HTML
 pdf/         PDF の成果物（npm run pdf / npm run all で更新。中身は pdf/README.md）

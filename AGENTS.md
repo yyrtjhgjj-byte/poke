@@ -11,3 +11,4 @@ PC の Antigravity では、Claude Code と Gemini が同じフォルダで作�
 4. 同じファイルを2体で同時に直さない。ファイルを直す前に、どちらが直すかを依頼者に確かめる。
 5. コミット・push・`main` へのマージ・アーティファクトの更新は Claude Code が行う。Gemini は行わない。
 6. `spec/lore.md`（§8 記録庫の原文）は、依頼者の指示なしに直さない。
+7. 調べ物をしたくなったら、Web を見る前に、まず `research/` に残っていないかを見る（一覧は `research/README.md`。判定や計算の根拠は `notes/`）。新しく調べたら、結果を `research/` か `notes/` に残す。
