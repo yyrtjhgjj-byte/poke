@@ -35,7 +35,7 @@
     const atkMods = [];
     if (o.item === 'band' && cat === 'phys') atkMods.push(6144);
     const tgt = o.target;
-    const defTypes = tgt.tera ? [tgt.tera] : SP[tgt.sp].t;
+    const defTypes = tgt.tera ? [tgt.tera] : (tgt.types || SP[tgt.sp].t);  // types：オーガポンのめんなど、図鑑と違うタイプ
     const ef = E.eff(type, defTypes, {rondo: !!mv.rondo});
     const finalMods = [];
     if (tgt.reflect && !o.crit && cat === 'phys') finalMods.push(tgt.reflect === 'double' ? 2732 : 2048);
@@ -158,7 +158,11 @@
     ['volcarona_cs','volcarona','timid',{hp:4,spa:252,spe:252},'ウルガモス（H4 CS）'],
     ['urshifus_as','urshifus','adamant',{hp:4,atk:252,spe:252},'一撃ウーラオス（H4 AS）'],
     ['groudon_ha','groudon','adamant',{hp:252,atk:252},'グラードン（H252 A252）'],
-    ['terapagos_hc','terapagos','modest',{hp:252,spa:252},'テラパゴス（H252 C252・テラスシェル）',{final:[2048]}]
+    ['terapagos_hc','terapagos','modest',{hp:252,spa:252},'テラパゴス（H252 C252・テラスシェル）',{final:[2048]}],
+    ['ogerpon_hf','ogerpon','jolly',{hp:4,atk:252,spe:252},'オーガポン（かまどのめん・くさ／ほのお・H4 AS）',{types:['Grass','Fire']}],
+    // av：とつげきチョッキ（特殊技を受けるとくぼう×1.5。pair・eevees.js が見る）
+    ['rilla_av','rillaboom','adamant',{hp:252,atk:252},'ゴリランダー（H252 A252・とつげきチョッキ）',{av:true}],
+    ['incin_hdav','incineroar','careful',{hp:252,spd:252,def:4},'ガオガエン（HD特化・とつげきチョッキ）',{av:true}]
   ].map(([key, sp, nat, ev, label, extra]) => Object.assign({key, sp, nat, ev, label, st: stats(sp, nat, ev)}, extra || {}));
 
   const ATTACKS = [
@@ -204,6 +208,8 @@
     ['cs_barrage_lo_d','D','黒バドレックス｜臆病 C252・いのちのたま｜アストラルビット（全体）','calyrexs','timid',{spa:252,spe:252},{cat:'spec',bp:120,type:'Ghost',stab:6144,spread:true,finalMods:[5324]}],
     ['ci_lance_d','D','白バドレックス｜勇敢 H252 A252｜ブリザードランス（全体）','calyrexi','brave',{hp:252,atk:252},{cat:'phys',bp:120,type:'Ice',stab:6144,spread:true}],
     ['zama_bp_d','D','ザマゼンタ(王)｜わんぱく H252 B252・B+1｜ボディプレス','zamazentac','impish',{hp:252,def:252},{cat:'phys',bp:80,type:'Fighting',stab:6144,bodyPress:true,atkStage:1}],
+    ['kyo_spout_mw_d','D','カイオーガ｜控えめ C252・しんぴのしずく・雨｜しおふき（全体）','kyogre','modest',{spa:252,spe:252},{cat:'spec',bp:150,type:'Water',stab:6144,bpMods:[4915],weather:6144,spread:true}],
+    ['pao_spinner_d','D','パオジアン｜陽気 A252・きあいのタスキ｜アイススピナー','chienpao','jolly',{atk:252,spe:252},{cat:'phys',bp:80,type:'Ice',stab:6144,ruinDef:true}],
     ['kyo_spout_d','D','カイオーガ｜控えめ C252・こだわりメガネ・雨｜しおふき（全体）','kyogre','modest',{spa:252,spe:252},{cat:'spec',bp:150,type:'Water',stab:6144,atkMods:[6144],weather:6144,spread:true}],
     ['bolt_draco_d','D','タケルライコ｜控えめ H252 C252｜りゅうせいぐん','ragingbolt','modest',{hp:252,spa:252},{cat:'spec',bp:130,type:'Dragon',stab:6144}],
     ['bolt_pulse_boost_d','D','タケルライコ｜控えめ H252 C252・ブーストエナジー（とくこう×1.3）｜りゅうのはどう','ragingbolt','modest',{hp:252,spa:252},{cat:'spec',bp:85,type:'Dragon',stab:6144,atkMods:[5325]}],
@@ -211,7 +217,7 @@
     ['tornadus_bleak_d','D','トルネロス｜臆病 C252｜こがらしあらし（全体）','tornadus','timid',{spa:252,spe:252},{cat:'spec',bp:100,type:'Flying',stab:6144,spread:true}],
     ['ursaluna_facade_d','D','ガチグマ｜意地 H252 A252・こんじょう｜からげんき','ursaluna','adamant',{hp:252,atk:252},{cat:'phys',bp:140,type:'Normal',stab:6144,atkMods:[6144]}],
     ['lunala_mg_d','D','ルナアーラ｜控えめ H252 C252｜シャドーレイ','lunala','modest',{hp:252,spa:252},{cat:'spec',bp:100,type:'Ghost',stab:6144}],
-    ['chiyu_dp_d','D','イーユイ｜臆病 C252｜あくのはどう','chiyu','timid',{spa:252,spe:252},{cat:'spec',bp:80,type:'Dark',stab:6144,beads:true}],
+    ['chiyu_dp_d','D','イーユイ｜控えめ C252｜あくのはどう','chiyu','modest',{spa:252,spe:252},{cat:'spec',bp:80,type:'Dark',stab:6144,beads:true}],
     ['ursr_cc','S','連撃ウーラオス｜意地 A252・こだわりスカーフ｜インファイト','urshifur','adamant',{atk:252,spe:252},{cat:'phys',bp:120,type:'Fighting',stab:6144}],
     ['lunala_moon','S','ルナアーラ｜控えめ H252 C252｜ムーンフォース','lunala','modest',{hp:252,spa:252},{cat:'spec',bp:95,type:'Fairy'}],
     ['ci_lance','S','白バドレックス｜勇敢 H252 A252｜ブリザードランス','calyrexi','brave',{hp:252,atk:252},{cat:'phys',bp:120,type:'Ice',stab:6144}],
@@ -240,7 +246,7 @@
     ['kor_flare_d','D','コライドン｜意地 A252・晴れ｜フレアドライブ（テラスなし）','koraidon','adamant',{atk:252,spe:252},{cat:'phys',bp:120,type:'Fire',stab:4096,atkMods:[5461],weather:6144}],
     ['landoi_ep_d','D','化身ランドロス｜控えめ C252・ちからずく・いのちのたま｜だいちのちから','landoi','modest',{spa:252,spe:252},{cat:'spec',bp:90,type:'Ground',stab:6144,bpMods:[5325],finalMods:[5324]}],
     ['landoi_sb_d','D','化身ランドロス｜控えめ C252・ちからずく・いのちのたま｜ヘドロばくだん','landoi','modest',{spa:252,spe:252},{cat:'spec',bp:90,type:'Poison',stab:4096,bpMods:[5325],finalMods:[5324]}],
-    ['chiyu_oh_d','D','イーユイ｜臆病 C252｜オーバーヒート','chiyu','timid',{spa:252,spe:252},{cat:'spec',bp:130,type:'Fire',stab:6144,beads:true}],
+    ['chiyu_oh_d','D','イーユイ｜控えめ C252｜オーバーヒート','chiyu','modest',{spa:252,spe:252},{cat:'spec',bp:130,type:'Fire',stab:6144,beads:true}],
     ['urss_pj_d','D','一撃ウーラオス｜意地 A252・こだわりハチマキ｜どくづき','urshifus','adamant',{atk:252,spe:252},{cat:'phys',bp:80,type:'Poison',atkMods:[6144]}],
     ['groudon_hs_d','D','グラードン｜意地 H252 A252・晴れ｜ヒートスタンプ（テラスなし）','groudon','adamant',{hp:252,atk:252},{cat:'phys',bp:120,type:'Fire',weather:6144}],
     ['zama_hslam_d','D','ザマゼンタ(王)｜わんぱく H252 B252｜ヘビーボンバー','zamazentac','impish',{hp:252,def:252},{cat:'phys',bp:120,type:'Steel',stab:6144}],
@@ -257,15 +263,16 @@
   const PARTNER = {sp: 'sylveon', nat: 'modest', ev: {hp: 4, spa: 252, spe: 252}};
   PARTNER.st = stats(PARTNER.sp, PARTNER.nat, PARTNER.ev);
   function vsPartner(p) { return vsDrf(p, {st: PARTNER.st, tera: 'Fairy'}); }
-  // ロンド（型 id）と、ステップエールで+2になったニンフィアのハイパーボイス（全体）・ドレインキッス。o: {intim, norondo, dk, screen}
+  // ロンド（型 id）と、ステップエールで+2になったニンフィアのハイパーボイス（全体）・ドレインキッス。o: {intim, norondo, dk, screen, av, stage}
   function pair(id, tgt, o) {
     o = o || {};
     const fin = tgt.final || [];
-    const r1 = o.norondo ? null : drfAtk(Object.assign({move: 'rondo', target: {sp: tgt.sp, st: tgt.st, final: fin, defStage: tgt.defStage || 0}}, id, {atkStage: o.intim ? -1 : 0}));
+    const r1 = o.norondo ? null : drfAtk(Object.assign({move: 'rondo', target: {sp: tgt.sp, st: tgt.st, types: tgt.types, final: fin, defStage: tgt.defStage || 0}}, id, {atkStage: o.intim ? -1 : 0}));
     const fm = (r1 ? [] : fin).slice(); if (o.screen) fm.push(2732);
-    const t = SP[tgt.sp].t;
-    const hv = o.dk ? E.rolls({bp: 50, atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, stab: 6144, eff: E.eff('Fairy', t), finalMods: fm})
-      : E.rolls({bp: 90, bpMods: [4915], atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, stab: 6144, eff: E.eff('Fairy', t), spread: true, finalMods: fm});
+    const t = tgt.types || SP[tgt.sp].t;
+    const dm = (o.av || tgt.av) ? [6144] : [];  // とつげきチョッキ：とくぼう×1.5
+    const hv = o.dk ? E.rolls({bp: 50, atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, defMods: dm, stab: 6144, eff: E.eff('Fairy', t), finalMods: fm})
+      : E.rolls({bp: 90, bpMods: [4915], atk: PARTNER.st.spa, atkStage: o.stage === undefined ? 2 : o.stage, def: tgt.st.spd, defMods: dm, stab: 6144, eff: E.eff('Fairy', t), spread: true, finalMods: fm});
     const a = r1 ? r1.rolls : [0];
     let n = 0; for (const x of a) for (const y of hv) if (x + y >= tgt.st.hp) n++;
     const s2 = E.summarize(hv, tgt.st.hp);

@@ -64,7 +64,7 @@ function dmg(args) {
   if (!C.DM[move]) fail('技 ' + move + ' がない');
   if (!t0) fail('相手 ' + tk + ' がない（TARGETS）');
   const o = {st, skin: s.skin, move, item: s.item || '', tera: s.tera || null, atkStage: s.atkStage || 0, stellar: true};
-  const tgt = {sp: t0.sp, st: t0.st, final: t0.final, defStage: t0.defStage || 0};
+  const tgt = {sp: t0.sp, st: t0.st, types: t0.types, final: t0.final, defStage: t0.defStage || 0};
   let f = 'pct';
   for (const a of rest) {
     if (FMTS.has(a)) f = a;
@@ -193,7 +193,7 @@ function pair(args) {
   const o = {stage: 2}; let f = 'p';
   for (const a of rest) {
     if (['p', 'hv', 'sum'].includes(a)) f = a;
-    else if (['intim', 'norondo', 'dk', 'screen'].includes(a)) o[a] = true;
+    else if (['intim', 'norondo', 'dk', 'screen', 'av'].includes(a)) o[a] = true;
     else if (a.startsWith('stage=')) o.stage = +a.slice(6);
     else fail('pair の指定 ' + a);
   }

@@ -19,11 +19,11 @@ const ROWS = [
     short: '本命。全体技で竜・悪・格闘に抜群'},
   {sp: 'espeon', jp: 'エーフィ', t: 'Psychic', ab: 'マジックミラー', nat: 'timid', ev: SPC, mv: `アシストパワー（威力${STORED(6)}）`, bp: STORED(6), type: 'Psychic', tg: ['amoong_hb', 'miraidon_cs'],
     short: 'ちょうはつ・ほうしを跳ね返す'},
-  {sp: 'glaceon', jp: 'グレイシア', t: 'Ice', ab: 'アイスボディ', nat: 'modest', ev: SPC, mv: 'ふぶき（全体）', bp: 110, type: 'Ice', spread: true, tg: ['rilla_ha', 'miraidon_cs'],
+  {sp: 'glaceon', jp: 'グレイシア', t: 'Ice', ab: 'アイスボディ', nat: 'modest', ev: SPC, mv: 'ふぶき（全体）', bp: 110, type: 'Ice', spread: true, tg: ['rilla_av', 'miraidon_cs'],
     short: '全体技で最大火力。味方撃ちも可'},
   {sp: 'flareon', jp: 'ブースター', t: 'Fire', ab: 'もらいび', nat: 'adamant', ev: PHY, phys: true, mv: 'フレアドライブ', bp: 120, type: 'Fire', tg: ['zacianc_as', 'gholdengo_h'],
     short: 'ロンドの通らない鋼を受け持つ'},
-  {sp: 'vaporeon', jp: 'シャワーズ', t: 'Water', ab: 'ちょすい', nat: 'modest', ev: SPC, mv: 'だくりゅう（全体）', bp: 90, type: 'Water', spread: true, tg: ['incin_hd'],
+  {sp: 'vaporeon', jp: 'シャワーズ', t: 'Water', ab: 'ちょすい', nat: 'modest', ev: SPC, mv: 'だくりゅう（全体）', bp: 90, type: 'Water', spread: true, tg: ['incin_hdav'],
     short: '火力は控えめ。しおふきを吸収'},
   {sp: 'umbreon', jp: 'ブラッキー', t: 'Dark', ab: 'せいしんりょく', nat: 'modest', ev: {hp: 252, spa: 252}, mv: `アシストパワー（威力${STORED(6)}・不一致）`, bp: STORED(6), type: 'Psychic', tg: ['amoong_hb'],
     short: 'いかく・ねこだましを受けず上昇を運ぶ'},
@@ -42,7 +42,7 @@ function rows() {
     const hits = r.tg.map(k => {
       const t = C.target(k);
       const res = E.summarize(E.rolls({bp: r.bp, bpMods: r.bpMods || [], atk: r.phys ? st.atk : st.spa, atkStage: 2, def: r.phys ? t.st.def : t.st.spd, defStage: r.phys ? (t.defStage || 0) : 0,
-        stab: r.stab || (r.type === r.t ? 6144 : 4096), eff: E.eff(r.type, C.SP[t.sp].t), spread: !!r.spread, finalMods: t.final || []}), t.st.hp);
+        stab: r.stab || (r.type === r.t ? 6144 : 4096), eff: E.eff(r.type, C.SP[t.sp].t), spread: !!r.spread, defMods: (!r.phys && t.av) ? [6144] : [], finalMods: t.final || []}), t.st.hp);
       return {key: k, label: t.label, res};
     });
     const evs = KEYS.filter(k => r.ev[k]).map(k => LETTER[k] + r.ev[k]).join(' ');
@@ -52,10 +52,10 @@ function rows() {
 
 /* §6.5 実験記録④：ロンド（+2）とじゃくてんほけん（+2）で C+4 になったニンフィア・グレイシアの火力。
    Web版（build.js の表6-5と文）と A4資料が同じ値を使う。 */
-const WP_TG = ['miraidon_cs', 'miraidon_h', 'koraidon_as', 'rilla_ha', 'farigiraf_hb', 'incin_hd', 'calyrexi_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];
+const WP_TG = ['miraidon_cs', 'miraidon_h', 'koraidon_as', 'rilla_av', 'farigiraf_hb', 'incin_hdav', 'calyrexi_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];
 function plus4() {
   const syl = C.stats('sylveon', 'modest', {hp: 4, spa: 252, spe: 252}), gla = C.stats('glaceon', 'modest', {hp: 4, spa: 252, spe: 252});
-  const sp4 = (t, a, bp, type, o) => E.summarize(E.rolls(Object.assign({bp, atk: a, atkStage: 4, def: t.st.spd, defStage: 0, stab: 6144, eff: E.eff(type, C.SP[t.sp].t), finalMods: t.final || []}, o || {})), t.st.hp);
+  const sp4 = (t, a, bp, type, o) => E.summarize(E.rolls(Object.assign({bp, atk: a, atkStage: 4, def: t.st.spd, defStage: 0, stab: 6144, eff: E.eff(type, C.SP[t.sp].t), defMods: t.av ? [6144] : [], finalMods: t.final || []}, o || {})), t.st.hp);
   const heal = (d, t) => Math.round(Math.min(d, t.st.hp) * 3 / 4);
   const ok1 = (r) => r.ko.n === 1 && r.ko.p >= 0.9999;
   const uniq = (a) => [...new Set(a)];
