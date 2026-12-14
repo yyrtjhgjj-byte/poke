@@ -116,6 +116,42 @@
   });
   atSel.value = 'ci_lance_d';
 
+  /* 型のプリセット：src/sets.js の型を入力欄に写す。入力を手で変えたら「—」に戻す */
+  var SETS = (window.RondoSets || {}).SETS || {};
+  var EVL = {hp: 'H', atk: 'A', def: 'B', spa: 'C', spd: 'D', spe: 'S'};
+  function evText(s, keys) { return keys.filter(function (k) { return s.ev[k]; }).map(function (k) { return EVL[k] + s.ev[k]; }).join(' ') || '無振り'; }
+  function hasOpt(sel, v) { return Array.prototype.some.call(sel.options, function (o) { return o.value === String(v); }); }
+  function fillPreset(sel, list) {
+    [['', '—']].concat(list).forEach(function (p) {
+      if (p[0] && !SETS[p[0]]) return;
+      var o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o);
+    });
+  }
+  var caPre = $('ca-preset'), cdPre = $('cd-preset');
+  fillPreset(caPre, ['S1', 'S2', 'S3', 'S5', 'D3', 'D4', 'D4S'].map(function (k) { return [k, SETS[k] ? SETS[k].label : k]; }));
+  fillPreset(cdPre, [['S1', 'S-1・S-5（' + (SETS.S1 ? evText(SETS.S1, ['hp', 'def', 'spd']) : '') + '）'], ['S4', null], ['D1', null]].map(function (p) {
+    return [p[0], p[1] || (SETS[p[0]] ? SETS[p[0]].label + '（' + evText(SETS[p[0]], ['hp', 'def', 'spd']) + '）' : p[0])];
+  }));
+  function setSel(sel, v) { if (hasOpt(sel, v)) sel.value = String(v); }
+  caPre.addEventListener('change', function () {
+    var id = caPre.value, s = SETS[id]; if (!s) return;
+    setSel($('ca-ab'), s.skin ? 'skin' : 'intim'); setSel($('ca-nat'), s.nat);
+    $('ca-ev').value = s.ev.atk || 0; setSel($('ca-iv'), s.iv && s.iv.atk !== undefined ? s.iv.atk : 31);
+    setSel($('ca-item'), s.item || ''); setSel($('ca-tera'), s.tera || ''); setSel($('ca-stage'), s.atkStage || 0);
+    $('ca-dbl').checked = id.charAt(0) === 'D';
+  });
+  cdPre.addEventListener('change', function () {
+    var id = cdPre.value, s = SETS[id]; if (!s) return;
+    setSel($('cd-nat'), s.nat);
+    $('cd-hp').value = s.ev.hp || 0; $('cd-def').value = s.ev.def || 0; $('cd-spd').value = s.ev.spd || 0;
+    $('cd-intim').checked = !!s.intim;
+    if (!$('cd-dbl').disabled) $('cd-dbl').checked = id.charAt(0) === 'D';
+  });
+  [[caPre, ['ca-ab', 'ca-nat', 'ca-iv', 'ca-ev', 'ca-item', 'ca-tera', 'ca-stage', 'ca-dbl']], [cdPre, ['cd-nat', 'cd-hp', 'cd-def', 'cd-spd', 'cd-intim']]].forEach(function (g) {
+    g[1].forEach(function (id) { ['input', 'change'].forEach(function (ev) { $(id).addEventListener(ev, function () { g[0].value = ''; }); }); });
+  });
+  setSel(caPre, 'S1'); setSel(cdPre, 'D1');
+
   var calcMode = 'atk';
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-calcmode]'));
   modeBtns.forEach(function (b) {

@@ -12,7 +12,7 @@ const CHAPTERS = {abstract: '§0 要旨', specimen: '§1 検体', singles: '§2 
 
 function fail(msg) { throw new Error('トークン: ' + msg); }
 function setOf(id) { const s = SETS[id]; if (!s) fail(`型 ${id} がない（src/sets.js）`); return s; }
-function setStats(id) { const s = setOf(id); return C.stats('draffia', s.nat, s.ev); }
+function setStats(id) { const s = setOf(id); return C.stats('draffia', s.nat, s.ev, s.iv); }
 function pctStr(p) { const v = Math.round(p * 1000) / 10; return (Number.isInteger(v) ? v.toFixed(0) : v.toFixed(1)) + '%'; }
 function range(r) { return `${Math.floor(r.minPct)}〜${Math.ceil(r.maxPct)}%`; }
 function ko(r, inline) {

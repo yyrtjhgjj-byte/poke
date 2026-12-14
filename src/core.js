@@ -134,6 +134,8 @@
     ['clodsire_hb','clodsire','impish',{hp:252,def:252},'ドオー（HB特化）'],
     ['sylveon_hc','sylveon','modest',{hp:252,spa:252},'ニンフィア（H252 C252）'],
     ['glaceon_hc','glaceon','modest',{hp:252,spa:252},'グレイシア（H252 C252）'],
+    ['sylveon_cs','sylveon','modest',{hp:4,spa:252,spe:252},'ニンフィア（H4 C252 S252）'],
+    ['glaceon_cs','glaceon','modest',{hp:4,spa:252,spe:252},'グレイシア（H4 C252 S252）'],
     ['kyogre_h','kyogre','modest',{hp:252,spa:252},'カイオーガ（H252 C252）'],
     ['grimmsnarl_hd','grimmsnarl','careful',{hp:252,spd:252},'オーロンゲ（HD特化）'],
     ['glimmora_hb','glimmora','bold',{hp:252,def:252},'キラフロル（HB特化）'],

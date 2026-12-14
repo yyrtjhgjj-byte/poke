@@ -24,13 +24,13 @@ md += `## 検体\n\n- 種族値 H${sp.b.join('/')}（合計 ${sp.b.reduce((a, b)
 
 md += `## 実数値\n\n| 型 | 性格 | 努力値 | H-A-B-C-D-S |\n|---|---|---|---|\n`;
 for (const [id, s] of Object.entries(SETS)) {
-  const st = C.stats('draffia', s.nat, s.ev);
+  const st = C.stats('draffia', s.nat, s.ev, s.iv);
   md += `| ${id} ${s.label} | ${C.NAT[s.nat].jp} | ${evStr(s.ev)} | ${['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => st[k]).join('-')} |\n`;
 }
 
 md += `\n## 与ダメージ（ドラフィア → 相手）\n\n`;
 for (const id of OFF) {
-  const s = SETS[id], st = C.stats('draffia', s.nat, s.ev);
+  const s = SETS[id], st = C.stats('draffia', s.nat, s.ev, s.iv);
   md += `### ${s.label}\n\n| 相手 | ${MOVES.map(m => C.DM[m].jp).join(' | ')} |\n|---|${MOVES.map(() => '---').join('|')}|\n`;
   for (const t of C.TARGETS) {
     const tg = {sp: t.sp, st: t.st, final: t.final, defStage: t.defStage || 0};
@@ -41,7 +41,7 @@ for (const id of OFF) {
 
 md += `## 被ダメージ（相手 → ドラフィア）\n\n| 相手の攻撃 | ${DEF.map(defLabel).join(' | ')} |\n|---|${DEF.map(() => '---').join('|')}|\n`;
 for (const p of C.ATTACKS) {
-  md += `| ${p.label} | ${DEF.map(id => pct(C.vsDrf(p, {st: C.stats('draffia', SETS[id].nat, SETS[id].ev), intim: !!SETS[id].intim}))).join(' | ')} |\n`;
+  md += `| ${p.label} | ${DEF.map(id => pct(C.vsDrf(p, {st: C.stats('draffia', SETS[id].nat, SETS[id].ev, SETS[id].iv), intim: !!SETS[id].intim}))).join(' | ')} |\n`;
 }
 
 md += `\n## すばやさ\n\n`;

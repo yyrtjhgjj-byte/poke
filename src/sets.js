@@ -13,6 +13,7 @@
     D1:  {label: 'D-1 いかくロンド', nat: 'careful', ev: {hp: 252, def: 60, spd: 196}, skin: false, intim: true},
     D3:  {label: 'D-3 竜皮アタッカー（クリアチャーム）', nat: 'jolly', ev: {hp: 4, atk: 252, spe: 252}, skin: true, item: ''},
     D4:  {label: 'D-4 輪舞ブイズ（おんみつマント）', nat: 'jolly', ev: {hp: 4, atk: 252, spe: 252}, skin: true, item: ''},
+    D4S: {label: 'D-4 味方撃ち補助（おだやか・こうげきの個体値0）', nat: 'calm', ev: {hp: 252, spd: 252}, iv: {atk: 0}, skin: true, item: ''},
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = {SETS};
   else root.RondoSets = {SETS};
