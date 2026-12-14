@@ -29,6 +29,13 @@ if (wRows.length < 8) throw new Error('表2-1bの行数が想定外: ' + wRows.l
 const watch = VORD.map(c => wRows.filter(r => r.cls === c)).filter(g => g.length)
   .map(g => `<span class="v ${g[0].cls}">${g[0].label}${g.length}</span>${g.map(r => r.name).join('、')}`).join('　');
 
+/* ダブル関係表（Web版 §3.1 の tbl-d-rel）：有利・不利の相手と五分の数 */
+const dRows = [...tblOf('tbl-d-rel').matchAll(/<th class="rowh">([^<]+)<\/th><td><span class="v (v-good|v-mid|v-bad)">([^<]+)<\/span>/g)].map(m => ({name: m[1], cls: m[2], label: m[3]}));
+if (dRows.length !== 30) throw new Error('関係表の行数が想定外: ' + dRows.length);
+const dOf = (c) => dRows.filter(r => r.cls === c);
+const drel = ['v-good', 'v-bad'].filter(c => dOf(c).length).map(c => `<span class="v ${c}">${dOf(c)[0].label}${dOf(c).length}</span>${dOf(c).map(r => r.name).join('、')}`).join('　')
+  + `　ほかの${dOf('v-mid').length}体は五分（相方／警戒の${dOf('v-mid').filter(r => r.label !== '五分').length}体を含む）。`;
+
 /* 実験③（tbl-exp5）：タスキ型S-5の判定と、S-1から入れ替わる相手 */
 const RK = {'v-good': 2, 'v-mid': 1, 'v-bad': 0};
 const xRows = [...tblOf('tbl-exp5').matchAll(/<th class="rowh">([^<]+)<\/th><td><span class="v (v-good|v-mid|v-bad) c1">[^<]+<\/span><\/td><td><span class="v (v-good|v-mid|v-bad) c5">([^<]+)<\/span>/g)]
@@ -66,7 +73,7 @@ for (const k of ['特性', '型', '持ち物', 'テラスタル']) adopt += `<tr
 adopt += '</tbody></table>';
 
 const sprite = `<img src="data:image/png;base64,${fs.readFileSync(P('assets/draffia.png')).toString('base64')}" width="150" height="121" alt="ドラフィアの外観">`;
-const parts = {SPRITE: sprite, MATCH_TALLY: tally, MATCH_LIST: list, ADOPT_TOP: adopt, MOVES: moveRows, WATCH: watch, EXP5: exp5, EEVEES: eev,
+const parts = {SPRITE: sprite, DREL: drel, MATCH_TALLY: tally, MATCH_LIST: list, ADOPT_TOP: adopt, MOVES: moveRows, WATCH: watch, EXP5: exp5, EEVEES: eev,
   WP_KO: P4.koHv.join('・'), WP_HEAL: `${P4.healMir}（HPの${Math.round(P4.healMir / P4.syl.hp * 100)}%）`, WP_AM: EEV.rg(P4.amB), WP_FD: EEV.rg(P4.fd)};
 for (const k in parts) {
   const tag = `<!--@${k}-->`;
