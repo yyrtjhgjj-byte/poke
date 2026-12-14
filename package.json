@@ -7,9 +7,10 @@
     "validate": "node scripts/validate.js",
     "build": "node scripts/build.js",
     "snapshot": "node scripts/snapshot.js",
-    "all": "npm run validate && npm run build && npm run snapshot && npm run pdf",
+    "all": "npm run validate && npm run build && npm run snapshot && npm run pdf && npm run review",
     "look": "python3 scripts/look.py",
-    "pdf": "node scripts/a4.js && node scripts/guide.js && node scripts/ifworld.js"
+    "pdf": "node scripts/a4.js && node scripts/guide.js && node scripts/ifworld.js",
+    "review": "node scripts/review-pack.js"
   },
   "devDependencies": {
     "@smogon/calc": "0.12.0"

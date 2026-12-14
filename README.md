@@ -24,24 +24,27 @@ src/
 templates/
   head.html  タイトルとCSS（デザイントークン）
   body.html  本文。考察の文章、生成表のプレースホルダ（<!--@NAME-->）、数値トークン（{{…}}）
+  review.md  ピア・レビュー資料の前書き（依頼文・仕様・前提・論点）
 scripts/
   build.js     表を計算し、トークンを解決して dist/draffia.html と notes/claims.md を書き出す
   tokens.js    数値トークンの解決（書式は CLAUDE.md）
   validate.js  Smogon計算機との照合（13件）
   snapshot.js  主要な計算結果を notes/calc-snapshot.md に書き出す
   look.py      PC・スマホ幅で描画し、エラーとはみ出しを確認
+  review-pack.js  ピア・レビュー資料を review/ に書き出す（前書き＋本文§0〜§7の全文）
   analysis/    型を詰めるときに使った探索スクリプト
 research/    環境データ（使用率・ルール）のスナップショットと出典
 notes/       仮定、結論、採用率推計の根拠、計算スナップショット、本文中の計算値一覧（claims.md）
 dist/        完成したHTML（Web版）と、PDF の印刷前HTML
 pdf/         PDF の成果物（npm run pdf / npm run all で更新。中身は pdf/README.md）
+review/      ほかの AI にレビューを頼むための資料（npm run review / npm run all で更新）
 ```
 
 ## 使い方
 
 ```bash
 npm install            # 照合用の @smogon/calc を入れる
-npm run all            # 照合 → ビルド → スナップショット → PDF
+npm run all            # 照合 → ビルド → スナップショット → PDF → レビュー資料
 python3 scripts/look.py   # 任意。要 Playwright
 ```
 
