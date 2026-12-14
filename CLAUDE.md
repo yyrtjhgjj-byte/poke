@@ -53,12 +53,14 @@
 
 ## 性能変更の手順
 
+**始める前に `LESSONS.md` を読む**（REV.8〜REV.10 の教訓。判定を書くときのチェックリスト、同じ事実を書いている場所の地図、仕組みでつまずいたところ）。
+
 1. `spec/draffia.md` に新仕様を追記（原文は残す）。
 2. `src/data.js` の `SP.draffia`（`b` 種族値、`t` タイプ、`skin` 変換先）と `DM`（技）を更新。
    - 専用技の挙動：`src/core.js` の `drfAtk`（`mv.rondo` 分岐。ロンドは物理技）と `src/engine.js` の `eff(…, {rondo})`（妖・氷を×2に上書き）。
 3. 型の配分を変えるなら `src/sets.js`。ダブル耐久型は `scripts/analysis/opt.js` で探索できる。
 4. `npm run all`：照合 13/13 → `dist/draffia.html` と `notes/claims.md` → `notes/calc-snapshot.md` → `pdf/` の PDF 3点。
-5. `git diff notes/claims.md` で、本文中のどの数値が変わったかを見る。値の前後の判定（有利・不利、「耐える」「抜ける」などの言い回し）が数値と食い違っていないかを確認し、`templates/body.html` を直す。
+5. `git diff notes/claims.md` で、本文中のどの数値が変わったかを見る。値の前後の判定（有利・不利、「耐える」「抜ける」などの言い回し）が数値と食い違っていないかを確認し、`templates/body.html` を直す。判定ラベルを変えたら `node scripts/verdict-diff.js` で、変わった判定と、その相手の名前が出てくる行・表のまとめ文を出し、すべて読む（公開中の版と比べるなら `node scripts/verdict-diff.js <commit>`）。
 6. 主観の値（総合評価、予想順位、レーダー、採用率）は `src/report.config.js` で見直す。採用率は項目ごとに多い順に並べる（「その他」は末尾。崩れるとビルドが止まる）。特性の割合は型の内訳と矛盾させない（例：スキンの型の合計がスキンの割合を超えない）。
 7. `python3 scripts/look.py` は1回だけ。エラーとはみ出しがなければ公開する。Python の playwright が無い環境では `pip install playwright` のうえ `--chrome /opt/pw-browsers/chromium` を付ける。
 8. PDF は手順4の `npm run all` で `pdf/` に作り直される（PDF だけなら `npm run pdf`）。はみ出しが 0 でなければ直す。

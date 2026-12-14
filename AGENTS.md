@@ -12,3 +12,4 @@ PC の Antigravity では、Claude Code と Gemini が同じフォルダで作�
 5. コミット・push・`main` へのマージ・アーティファクトの更新は Claude Code が行う。Gemini は行わない。
 6. `spec/lore.md`（§8 記録庫の原文）は、依頼者の指示なしに直さない。
 7. 調べ物をしたくなったら、Web を見る前に、まず `research/` に残っていないかを見る（一覧は `research/README.md`。判定や計算の根拠は `notes/`）。新しく調べたら、結果を `research/` か `notes/` に残す。
+8. 性能の変更や考察の見直しをする前に、`LESSONS.md`（これまでの教訓）を読む。判定を変えたら `node scripts/verdict-diff.js` で、直す必要がありそうな箇所を出す。
