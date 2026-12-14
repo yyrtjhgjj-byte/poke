@@ -4,8 +4,11 @@
 
 | ファイル | 内容 | 元のテンプレート |
 |---|---|---|
-| `draffia-battle.pdf` | 対戦向けの資料（A4縦4枚）。1枚目：専用技・主要所見・対策、2枚目：特性とタイプ・すばやさ・習得技の評価・与／被ダメージ・持ち物、3枚目：シングル・ダブルの型と相手（21位以下、タスキ型との比較、要注意の相手、相性のよい味方）、4枚目：輪舞の相棒（イーブイ系9体）・味方撃ちのじゃくてんほけん・試作構築8つ・予測 | `templates/a4.html`（`scripts/a4.js`） |
+| `draffia-battle.pdf` | 対戦向けの資料（A4縦4枚）。1枚目：専用技・主要所見・対策、2枚目：特性とタイプ・すばやさ・習得技の評価・与／被ダメージ・持ち物、3枚目：シングル・ダブルの型と相手（21位以下、タスキ型との比較、要注意の相手、相性のよい味方）、4枚目：輪舞の相棒（イーブイ系9体）・味方撃ちのじゃくてんほけん・試作構築6つ・予測 | `templates/a4.html`（`scripts/a4.js`） |
 | `draffia-guide.pdf` | しょうかいガイド（A4縦2枚）。対戦に詳しくない人向けの「こういうポケモンです」 | `templates/guide.html`（`scripts/guide.js`） |
+| `draffia-battle-guide.pdf` | バトルガイド（A4縦2枚）。しょうかいガイドの続きの、対戦に詳しくない人向けのバトル特集。専用技・2つの特性・ダブルの相棒・3つの戦い方・注目わざ・テラスタル | `templates/battle-guide.html`（`scripts/battle-guide.js`） |
 | `draffia-if-no-rondo.pdf` | ロンドのない世界線（A4縦2枚）。専用技ドラゴニックロンドを覚えなかったら、という仮定の考察。評価・対面・技の評価・型をロンドありと比べる | `templates/ifworld.html`（`scripts/ifworld.js`） |
 
-印刷前のHTML（`dist/draffia-a4.html`・`dist/draffia-guide.html`・`dist/draffia-if.html`）は確認用の中間ファイル。
+印刷前のHTML（`dist/draffia-a4.html`・`dist/draffia-guide.html`・`dist/draffia-if.html`・`dist/draffia-battle-guide.html`）は確認用の中間ファイル。
+
+`draffia-battle.pdf`（A4資料）と `draffia-battle-guide.pdf`（バトルガイド）は別物。

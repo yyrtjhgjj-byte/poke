@@ -28,7 +28,9 @@ fs.writeFileSync(P('dist/draffia-guide.html'), html);
   const page = await browser.newPage();
   await page.goto('file://' + P('dist/draffia-guide.html'), {waitUntil: 'networkidle'});
   await page.evaluate(() => document.fonts.ready);
-  const fonts = await page.evaluate(() => ['Zen Maru Gothic', 'Dela Gothic One', 'Yomogi'].map(f => [f, document.fonts.check(`12px "${f}"`)]));
+  // Google Fonts から読めたか（読めないと IPA ゴシックで代わりに出る）。document.fonts.check は
+  // 分割されたフォントの使っていない範囲まで見て false を返すので、読み込めた面があるかで見る
+  const fonts = await page.evaluate((list) => list.map(f => [f, [...document.fonts].some(x => x.family.replace(/["']/g, '') === f && x.status === 'loaded')]), ['Zen Maru Gothic', 'Dela Gothic One', 'Yomogi']);
   const over = await page.evaluate(() => [...document.querySelectorAll('.page')].map(p => p.scrollHeight - p.clientHeight));
   fs.mkdirSync(P('pdf'), {recursive: true});
   await page.pdf({path: P('pdf/draffia-guide.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true});

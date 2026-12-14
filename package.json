@@ -9,7 +9,7 @@
     "snapshot": "node scripts/snapshot.js",
     "all": "npm run validate && npm run build && npm run snapshot && npm run pdf && npm run review",
     "look": "python3 scripts/look.py",
-    "pdf": "node scripts/a4.js && node scripts/guide.js && node scripts/ifworld.js",
+    "pdf": "node scripts/a4.js && node scripts/guide.js && node scripts/ifworld.js && node scripts/battle-guide.js",
     "review": "node scripts/review-pack.js"
   },
   "devDependencies": {

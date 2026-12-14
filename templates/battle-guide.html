@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ドラフィア バトルガイド — SPECIAL BATTLE FEATURE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=block">
+<style>
+/* 公式風バトルガイド（A4縦2枚）。しょうかいガイドのあとに公開されるバトル特集プロモ資料。 */
+:root{
+  --navy:#0B112B;
+  --navy2:#162052;
+  --navy3:#233070;
+  --paper:#F5F7FC;
+  --card:#FFFFFF;
+  --ink:#10162E;
+  --ink2:#3D4663;
+  --ink3:#697394;
+  --gold:#F5B800;
+  --gold2:#FFD84D;
+  --goldDeep:#B37700;
+  --goldWash:#FFF6D6;
+  --dragon:#4F46E5;
+  --dragon2:#3730A3;
+  --dragonWash:#EEF0FF;
+  --fairy:#E11D74;
+  --fairyWash:#FCE7F3;
+  --ice:#0284C7;
+  --iceWash:#E0F2FE;
+  --fire:#EA580C;
+  --water:#2563EB;
+  --elec:#CA8A04;
+  --grass:#16A34A;
+  --psy:#9333EA;
+  --steel:#475569;
+  --normal:#64748B;
+  --line:#D5DCEB;
+  --f-disp:'Dela Gothic One','IPAGothic',sans-serif;
+  --f-body:'Zen Kaku Gothic New','IPAPGothic','IPAGothic',sans-serif;
+  --f-num:'Barlow Condensed','Arial Narrow',sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  background:#1A2038;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:8.7pt;
+  line-height:1.48;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+@media print{html,body{background:var(--paper)}}
+p{margin:0}
+.page{
+  width:210mm;
+  height:297mm;
+  margin:0 auto;
+  padding:7.8mm 10mm 7mm;
+  display:flex;
+  flex-direction:column;
+  gap:3.6mm;
+  overflow:hidden;
+  break-after:page;
+  position:relative;
+  background:
+    linear-gradient(135deg, rgba(79,70,229,.035) 25%, transparent 25%) -8px 0/16px 16px,
+    linear-gradient(225deg, rgba(245,184,0,.04) 25%, transparent 25%) -8px 0/16px 16px,
+    var(--paper);
+}
+.page::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3.2mm;
+  background:linear-gradient(90deg, var(--gold) 0%, var(--gold2) 32%, var(--dragon) 32%, var(--dragon) 82%, var(--fairy) 82%, var(--ice) 100%);
+}
+.page:last-child{break-after:auto}
+.page.p2{gap:4.6mm}
+
+/* ===== 共通パーツ ===== */
+.num{font-family:var(--f-num);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.sec-bar{
+  display:flex;
+  align-items:center;
+  gap:2.5mm;
+  margin-bottom:1.8mm;
+}
+.sec-tag{
+  background:var(--navy);
+  color:var(--gold2);
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:9.3pt;
+  letter-spacing:.08em;
+  padding:.55mm 3mm .55mm 2.6mm;
+  transform:skewX(-12deg);
+  display:inline-block;
+  flex-shrink:0;
+}
+.sec-tag span{display:inline-block;transform:skewX(12deg)}
+.sec-title{
+  font-family:var(--f-disp);
+  font-weight:400;
+  font-size:12.6pt;
+  color:var(--navy);
+  line-height:1.15;
+  margin:0;
+}
+.sec-rule{
+  flex:1;
+  height:2px;
+  background:linear-gradient(90deg, var(--navy) 0%, var(--gold) 65%, transparent 100%);
+}
+.tchip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:7.3pt;
+  font-weight:900;
+  letter-spacing:.04em;
+  color:#fff;
+  padding:.3mm 2.1mm;
+  transform:skewX(-10deg);
+  line-height:1.25;
+  white-space:nowrap;
+}
+.tchip b{display:inline-block;transform:skewX(10deg);font-weight:900}
+.t-dragon{background:var(--dragon)}
+.t-fairy{background:var(--fairy)}
+.t-ice{background:var(--ice)}
+.t-fire{background:var(--fire)}
+.t-water{background:var(--water)}
+.t-elec{background:var(--elec)}
+.t-grass{background:var(--grass)}
+.t-psy{background:var(--psy)}
+.t-steel{background:var(--steel)}
+.t-normal{background:var(--normal)}
+.t-gold{background:var(--gold);color:var(--navy)}
+
+/* ===== 1ページ目：ヒーローバナー ===== */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(circle at 80% 48%, rgba(255,216,77,.30) 0%, rgba(245,184,0,.10) 34%, transparent 62%),
+    linear-gradient(118deg, #090E24 0%, #141D4B 56%, #242E75 100%);
+  color:#fff;
+  padding:5mm 5.8mm 4.4mm;
+  border:2px solid var(--navy);
+  box-shadow:5px 5px 0 var(--gold);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  right:0;bottom:0;
+  width:10mm;height:10mm;
+  background:linear-gradient(135deg, transparent 50%, var(--gold) 50%);
+  pointer-events:none;
+}
+.hero-bg-slashes{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+}
+.hero-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 58mm;
+  gap:4mm;
+  align-items:center;
+}
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:2mm;
+  margin-bottom:1.8mm;
+}
+.k-pill{
+  background:var(--gold);
+  color:var(--navy);
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:8.5pt;
+  letter-spacing:.09em;
+  padding:.45mm 2.6mm;
+  transform:skewX(-12deg);
+}
+.k-pill span{display:inline-block;transform:skewX(12deg)}
+.k-sub{
+  font-size:7.6pt;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:#CBD5F5;
+}
+.hero h1{
+  margin:0;
+  display:flex;
+  align-items:baseline;
+  gap:3mm;
+  line-height:1;
+}
+.hero h1 .jp{
+  font-family:var(--f-disp);
+  font-weight:400;
+  font-size:32pt;
+  letter-spacing:.03em;
+  color:#fff;
+  text-shadow:0 2px 0 var(--dragon2), 0 0 18px rgba(255,216,77,.30);
+}
+.hero h1 .tag{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:15.5pt;
+  letter-spacing:.06em;
+  color:var(--gold2);
+  border-bottom:2.5px solid var(--gold);
+  padding-bottom:.4mm;
+}
+.hero-catch{
+  margin-top:2mm;
+  font-size:11.4pt;
+  font-weight:900;
+  color:var(--gold2);
+  letter-spacing:.02em;
+}
+.hero-lead{
+  margin-top:1.4mm;
+  font-size:8.5pt;
+  line-height:1.52;
+  color:#E5EBFF;
+}
+.hero-stage{
+  position:relative;
+  height:45mm;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-vortex{
+  position:absolute;
+  inset:-4mm -4mm;
+  width:calc(100% + 8mm);
+  height:calc(100% + 8mm);
+  pointer-events:none;
+}
+.hero-stage img{
+  position:relative;
+  z-index:2;
+  width:160px;
+  height:auto;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 0 10px rgba(255,216,77,.58)) drop-shadow(0 5px 8px rgba(0,0,0,.55));
+}
+.stat-badge{
+  position:absolute;
+  z-index:3;
+  background:rgba(11,17,43,.94);
+  border:1.5px solid var(--gold);
+  padding:.75mm 2.2mm;
+  transform:skewX(-10deg);
+  box-shadow:2px 2px 0 rgba(245,184,0,.45);
+}
+.stat-badge .in{transform:skewX(10deg);display:flex;align-items:baseline;gap:1.5mm}
+.stat-badge .lb{font-size:6.8pt;font-weight:700;color:#CBD5F5}
+.stat-badge .vl{font-family:var(--f-num);font-style:italic;font-weight:800;font-size:14pt;line-height:1;color:var(--gold2)}
+.sb-atk{top:0;right:0}
+.sb-spe{bottom:0;left:-2mm}
+
+.hero-strip{
+  position:relative;
+  z-index:2;
+  margin-top:3.2mm;
+  padding-top:2.5mm;
+  border-top:1px solid rgba(255,255,255,.18);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2.4mm;
+}
+.hs-item{
+  background:rgba(255,255,255,.07);
+  border-left:2.5px solid var(--gold);
+  padding:1.1mm 2.2mm;
+}
+.hs-item small{
+  display:block;
+  font-size:6.4pt;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:#A5B4FC;
+}
+.hs-item b{
+  display:block;
+  font-size:8.3pt;
+  font-weight:900;
+  color:#fff;
+  margin-top:.2mm;
+}
+
+/* ===== 1ページ目：専用技スポットライト ===== */
+.move-box{
+  background:var(--card);
+  border:2px solid var(--navy);
+  box-shadow:4px 4px 0 var(--navy);
+  overflow:hidden;
+}
+.move-head{
+  background:linear-gradient(96deg, var(--navy) 0%, var(--navy2) 62%, var(--dragon) 100%);
+  color:#fff;
+  padding:2.8mm 4.2mm;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:3mm;
+  border-bottom:2.5px solid var(--gold);
+}
+.move-title-wrap{display:flex;align-items:center;gap:2.6mm}
+.move-label{
+  background:var(--gold);
+  color:var(--navy);
+  font-size:7pt;
+  font-weight:900;
+  padding:.5mm 2mm;
+  transform:skewX(-10deg);
+}
+.move-label span{display:inline-block;transform:skewX(10deg)}
+.move-name{
+  font-family:var(--f-disp);
+  font-weight:400;
+  font-size:16pt;
+  letter-spacing:.03em;
+  line-height:1.1;
+}
+.move-specs{
+  display:flex;
+  align-items:center;
+  gap:1.9mm;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.mspec{
+  background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.26);
+  padding:.55mm 1.9mm;
+  display:flex;
+  align-items:baseline;
+  gap:1mm;
+}
+.mspec small{font-size:6.5pt;color:#CBD5F5;font-weight:700}
+.mspec b{font-family:var(--f-num);font-style:italic;font-weight:800;font-size:11.5pt;line-height:1;color:#fff}
+.mspec.hi{
+  background:var(--gold);
+  border-color:var(--gold2);
+}
+.mspec.hi small{color:var(--navy)}
+.mspec.hi b{color:var(--navy);font-size:12.5pt}
+
+.move-body{padding:3mm 4mm 3.4mm;display:flex;flex-direction:column;gap:2.6mm}
+.move-pillars{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2.8mm;
+}
+.pillar{
+  border:1.5px solid var(--line);
+  border-top:3px solid var(--dragon);
+  background:#FAFBFF;
+  padding:2.3mm 2.6mm;
+  display:flex;
+  flex-direction:column;
+  gap:1mm;
+}
+.pillar.p-gold{border-top-color:var(--gold);background:#FFFDF5}
+.pillar.p-break{border-top-color:var(--fairy);background:#FFF8FB}
+.pillar-top{display:flex;align-items:center;justify-content:space-between;gap:1mm}
+.pillar-num{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:9pt;
+  color:var(--dragon);
+  letter-spacing:.06em;
+}
+.pillar.p-gold .pillar-num{color:var(--goldDeep)}
+.pillar.p-break .pillar-num{color:var(--fairy)}
+.pillar h3{
+  margin:0;
+  font-size:9pt;
+  font-weight:900;
+  color:var(--navy);
+  line-height:1.28;
+}
+.pillar p{
+  font-size:7.9pt;
+  line-height:1.45;
+  color:var(--ink2);
+}
+.pillar strong{color:var(--navy)}
+
+.battle-log{
+  background:linear-gradient(90deg, #0D1433 0%, #1B2559 100%);
+  color:#fff;
+  padding:2mm 3.4mm;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:2.8mm;
+  border-left:4px solid var(--gold);
+}
+.bl-badge{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:8pt;
+  letter-spacing:.08em;
+  color:var(--navy);
+  background:var(--gold2);
+  padding:.45mm 2mm;
+  transform:skewX(-10deg);
+  white-space:nowrap;
+}
+.bl-badge span{display:inline-block;transform:skewX(10deg)}
+.bl-text{font-size:8.2pt;font-weight:700;line-height:1.3;white-space:nowrap}
+.bl-text em{font-style:normal;color:var(--gold2);font-weight:900}
+.bl-eff{
+  display:flex;
+  align-items:center;
+  gap:1.4mm;
+}
+.eff-tag{
+  font-size:7.5pt;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(90deg, var(--fairy), #F43F5E);
+  padding:.55mm 2.2mm;
+  transform:skewX(-10deg);
+  white-space:nowrap;
+}
+.eff-tag span{display:inline-block;transform:skewX(10deg)}
+
+/* ===== 1ページ目：2大特性カード ===== */
+.ab-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3.6mm;
+}
+.ab-card{
+  background:var(--card);
+  border:2px solid var(--navy);
+  box-shadow:3.5px 3.5px 0 var(--navy);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.ab-head{
+  padding:2.3mm 3.4mm;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2mm;
+}
+.ab-card.cheer .ab-head{
+  background:linear-gradient(100deg, #0F173B 0%, #24307A 100%);
+  color:#fff;
+  border-bottom:2.5px solid var(--gold);
+}
+.ab-card.skin .ab-head{
+  background:linear-gradient(100deg, #271042 0%, #5B21B6 100%);
+  color:#fff;
+  border-bottom:2.5px solid #C4B5FD;
+}
+.ab-role{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:7.5pt;
+  letter-spacing:.08em;
+  padding:.4mm 2mm;
+  transform:skewX(-10deg);
+}
+.ab-role span{display:inline-block;transform:skewX(10deg)}
+.ab-card.cheer .ab-role{background:var(--gold);color:var(--navy)}
+.ab-card.skin .ab-role{background:#E9D5FF;color:#3B0764}
+.ab-head h3{
+  margin:0;
+  font-family:var(--f-disp);
+  font-weight:400;
+  font-size:12.8pt;
+  letter-spacing:.02em;
+}
+.ab-sub{
+  font-size:6.9pt;
+  font-weight:700;
+  opacity:.85;
+  display:block;
+}
+.ab-body{
+  padding:2.6mm 3.3mm 2.9mm;
+  display:flex;
+  flex-direction:column;
+  gap:2mm;
+  flex:1;
+}
+.ab-catch{
+  font-size:8.9pt;
+  font-weight:900;
+  color:var(--navy);
+  line-height:1.28;
+}
+.ab-card.skin .ab-catch{color:#4C1D95}
+.boost-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.8mm;
+}
+.boost-pill{
+  background:var(--goldWash);
+  border:1.5px solid var(--gold);
+  padding:1mm 1.5mm;
+  text-align:center;
+}
+.boost-pill small{display:block;font-size:6.9pt;font-weight:900;color:var(--navy)}
+.boost-pill b{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:11.5pt;
+  color:var(--goldDeep);
+  line-height:1.05;
+}
+.skin-formula{
+  background:#F5F3FF;
+  border:1.5px solid #A78BFA;
+  padding:1.5mm 2.5mm;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.8mm;
+}
+.sf-left{font-size:7.6pt;font-weight:900;color:#3B0764;line-height:1.35}
+.sf-arrow{font-family:var(--f-num);font-weight:800;font-size:12pt;color:#7C3AED}
+.sf-right{text-align:right;line-height:1.2}
+.sf-right .up{display:block;font-size:7.2pt;font-weight:900;color:#5B21B6;margin-top:.6mm}
+.ab-body p{
+  font-size:8pt;
+  line-height:1.46;
+  color:var(--ink2);
+}
+.ab-tip{
+  margin-top:auto;
+  font-size:7.4pt;
+  font-weight:700;
+  color:var(--navy);
+  background:#F1F5FE;
+  border-left:3px solid var(--dragon);
+  padding:1.1mm 2.1mm;
+  line-height:1.4;
+}
+.ab-card.skin .ab-tip{background:#FAF5FF;border-left-color:#7C3AED;color:#3B0764}
+
+/* ===== 1ページ目下部：バトル能力プロフィールバー ===== */
+.spec-bar{
+  background:var(--navy);
+  color:#fff;
+  border:2px solid var(--navy);
+  box-shadow:3.5px 3.5px 0 var(--gold);
+  padding:2.6mm 3.8mm;
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:4mm;
+  align-items:center;
+}
+.spec-bar-title{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:8.2pt;
+  letter-spacing:.1em;
+  color:var(--gold2);
+  margin-bottom:1.2mm;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+}
+.spec-bar-title span{font-family:var(--f-body);font-style:normal;font-size:7.2pt;color:#CBD5F5;font-weight:700}
+.s-meters{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:1.8mm;
+}
+.sm{
+  background:rgba(255,255,255,.07);
+  border-top:2px solid #64748B;
+  padding:1.1mm 1.2mm 1.3mm;
+  text-align:center;
+}
+.sm.hi{
+  background:rgba(245,184,0,.18);
+  border-top-color:var(--gold2);
+}
+.sm small{display:block;font-size:6.3pt;font-weight:700;color:#CBD5F5}
+.sm b{display:block;font-family:var(--f-num);font-style:italic;font-weight:800;font-size:12.5pt;line-height:1.05;color:#fff}
+.sm.hi b{color:var(--gold2)}
+.sm i{
+  display:block;
+  height:3px;
+  margin-top:.8mm;
+  background:rgba(255,255,255,.15);
+  overflow:hidden;
+}
+.sm i em{display:block;height:100%;background:#818CF8}
+.sm.hi i em{background:linear-gradient(90deg, var(--gold), var(--gold2))}
+
+.match-mini{
+  border-left:1px solid rgba(255,255,255,.2);
+  padding-left:3.6mm;
+  display:flex;
+  flex-direction:column;
+  gap:1.5mm;
+}
+.mm-row{display:flex;align-items:center;gap:1.4mm;flex-wrap:wrap}
+.mm-lb{font-size:7.1pt;font-weight:900;color:#CBD5F5;min-width:11mm}
+.mm-note{font-size:7.2pt;color:#FFE47A;font-weight:700;line-height:1.35}
+
+/* ===== 2ページ目：トップ帯 ===== */
+.p2-banner{
+  background:linear-gradient(105deg, var(--navy) 0%, var(--navy2) 66%, var(--dragon) 100%);
+  color:#fff;
+  padding:2.8mm 4.6mm;
+  border:2px solid var(--navy);
+  box-shadow:3.5px 3.5px 0 var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:3mm;
+}
+.p2-banner h1{
+  margin:0;
+  font-family:var(--f-disp);
+  font-weight:400;
+  font-size:14.2pt;
+  letter-spacing:.02em;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.p2-banner h1 small{
+  display:block;
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:8pt;
+  letter-spacing:.12em;
+  color:var(--gold2);
+  margin-bottom:.3mm;
+}
+.p2-banner .right-note{
+  font-size:7.7pt;
+  font-weight:700;
+  color:#E0E7FF;
+  text-align:right;
+  line-height:1.38;
+  white-space:nowrap;
+}
+
+/* ===== 2ページ目：ダブルバトル コンボ図＆パートナー ===== */
+.combo-flow{
+  background:var(--navy);
+  color:#fff;
+  padding:2.3mm 3.4mm;
+  border:2px solid var(--navy);
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr;
+  align-items:center;
+  gap:2mm;
+}
+.cf-step{
+  background:rgba(255,255,255,.08);
+  border-top:2.5px solid var(--gold);
+  padding:1.5mm 2.2mm;
+}
+.cf-step.s2{border-top-color:var(--gold2);background:rgba(245,184,0,.15)}
+.cf-step.s3{border-top-color:#F472B6;background:rgba(225,29,116,.16)}
+.cf-step small{
+  display:block;
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:7.4pt;
+  letter-spacing:.08em;
+  color:var(--gold2);
+}
+.cf-step b{display:block;font-size:8.2pt;font-weight:900;margin-top:.15mm}
+.cf-step span{display:block;font-size:7.1pt;color:#D8E0FF;margin-top:.25mm;line-height:1.34}
+.cf-arr{
+  font-family:var(--f-num);
+  font-weight:800;
+  font-size:14pt;
+  color:var(--gold2);
+}
+
+.partners{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2.4mm;
+  margin-top:2.2mm;
+}
+.pcard{
+  background:var(--card);
+  border:1.5px solid var(--navy);
+  box-shadow:2.5px 2.5px 0 var(--line);
+  padding:2.5mm 2.6mm;
+  display:flex;
+  flex-direction:column;
+  gap:.8mm;
+}
+.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:1mm}
+.pcard h3{margin:0;font-size:9.3pt;font-weight:900;color:var(--navy)}
+.pcard .role{font-size:7pt;font-weight:900;color:var(--dragon)}
+.pcard.pf .role{color:var(--fairy)}
+.pcard.pi .role{color:var(--ice)}
+.pcard.pfr .role{color:var(--fire)}
+.pcard.pp .role{color:var(--psy)}
+.pcard p{font-size:7.5pt;line-height:1.44;color:var(--ink2)}
+
+.cheer-tip{
+  margin-top:2.3mm;
+  background:linear-gradient(100deg, #FFF8DC 0%, #FFFDF5 66%, #EEF0FF 100%);
+  border:2px solid var(--goldDeep);
+  box-shadow:3px 3px 0 var(--gold);
+  padding:2.4mm 3.4mm;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:3.2mm;
+}
+.ct-emblem{
+  background:linear-gradient(135deg, var(--navy), var(--dragon));
+  color:var(--gold2);
+  padding:1.6mm 2.6mm;
+  text-align:center;
+  transform:skewX(-8deg);
+  border:1.5px solid var(--gold);
+}
+.ct-emblem .in{transform:skewX(8deg)}
+.ct-emblem small{display:block;font-family:var(--f-num);font-weight:800;font-size:7pt;letter-spacing:.08em}
+.ct-emblem b{display:block;font-size:8.8pt;font-weight:900;color:#fff;margin-top:.15mm}
+.cheer-tip h4{margin:0 0 .45mm;font-size:9.1pt;font-weight:900;color:var(--navy)}
+.cheer-tip p{font-size:7.6pt;line-height:1.44;color:var(--ink2)}
+.ct-stat{
+  background:var(--navy);
+  color:#fff;
+  padding:1.6mm 2.8mm;
+  text-align:center;
+  border-left:3px solid var(--gold2);
+  min-width:34mm;
+}
+.ct-stat small{display:block;font-size:6.4pt;color:#CBD5F5;font-weight:700}
+.ct-stat b{
+  display:block;
+  font-size:9.6pt;
+  font-weight:900;
+  color:var(--gold2);
+  line-height:1.25;
+}
+.ct-stat span{display:block;font-size:6.8pt;color:#F9A8D4;font-weight:700;margin-top:.2mm}
+
+/* ===== 2ページ目：3つの活躍スタイル ===== */
+.styles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2.8mm;
+}
+.scard{
+  background:var(--card);
+  border:2px solid var(--navy);
+  box-shadow:3px 3px 0 var(--navy);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.scard-head{
+  padding:2.1mm 2.8mm;
+  color:#fff;
+  background:var(--navy);
+  border-bottom:2.5px solid var(--gold);
+}
+.scard.s-single .scard-head{background:linear-gradient(100deg, #271042, #5B21B6);border-bottom-color:#C4B5FD}
+.scard.s-double .scard-head{background:linear-gradient(100deg, #0D1433, #233070);border-bottom-color:var(--gold)}
+.scard.s-cheer .scard-head{background:linear-gradient(100deg, #0B253A, #0369A1);border-bottom-color:#38BDF8}
+.scard-head small{
+  display:block;
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:7.2pt;
+  letter-spacing:.08em;
+  color:var(--gold2);
+}
+.scard.s-single .scard-head small{color:#E9D5FF}
+.scard.s-cheer .scard-head small{color:#7DD3FC}
+.scard-head h3{margin:.25mm 0 0;font-size:9.6pt;font-weight:900;line-height:1.2}
+.scard-body{
+  padding:2.5mm 2.8mm 2.8mm;
+  display:flex;
+  flex-direction:column;
+  gap:1.8mm;
+  flex:1;
+}
+.s-meta{
+  font-size:7.3pt;
+  line-height:1.38;
+  color:var(--ink);
+  background:#F4F6FC;
+  padding:1.2mm 2mm;
+  border-left:2.5px solid var(--navy);
+}
+.s-meta b{color:var(--dragon2)}
+.s-moves{display:flex;flex-wrap:wrap;gap:1.1mm}
+.smv{
+  font-size:7.1pt;
+  font-weight:900;
+  background:#fff;
+  border:1px solid var(--navy);
+  padding:.3mm 1.7mm;
+  color:var(--navy);
+}
+.smv.key{background:var(--goldWash);border-color:var(--goldDeep);color:var(--navy)}
+.scard-body p{font-size:7.6pt;line-height:1.45;color:var(--ink2)}
+
+/* ===== 2ページ目：注目わざ & テラスタル ===== */
+.bottom-two{
+  display:grid;
+  grid-template-columns:1.16fr 1fr;
+  gap:3.2mm;
+}
+.panel{
+  background:var(--card);
+  border:1.5px solid var(--navy);
+  padding:2.8mm 3.2mm;
+  display:flex;
+  flex-direction:column;
+  gap:1.8mm;
+}
+.panel h3{
+  margin:0;
+  font-size:9.1pt;
+  font-weight:900;
+  color:var(--navy);
+  border-bottom:1.5px solid var(--line);
+  padding-bottom:.9mm;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.panel h3 small{font-family:var(--f-num);font-style:italic;font-size:7.5pt;color:var(--dragon);letter-spacing:.06em}
+.m-list{display:flex;flex-direction:column;gap:1.2mm}
+.m-row{
+  display:grid;
+  grid-template-columns:26mm minmax(0,1fr);
+  gap:1.8mm;
+  align-items:baseline;
+  font-size:7.6pt;
+  line-height:1.4;
+}
+.m-row b{font-weight:900;color:var(--navy)}
+.m-row span{color:var(--ink2)}
+.tera-list{display:flex;flex-direction:column;gap:1.6mm}
+.tera-row{
+  display:grid;
+  grid-template-columns:19mm minmax(0,1fr);
+  gap:2.2mm;
+  align-items:center;
+  font-size:7.6pt;
+  line-height:1.4;
+}
+.tera-desc{color:var(--ink2)}
+.tera-desc strong{color:var(--navy)}
+
+/* ===== 締めバナー & フッター ===== */
+.outro{
+  background:linear-gradient(100deg, var(--navy) 0%, #1F2B6B 72%, var(--goldDeep) 100%);
+  color:#fff;
+  padding:2.6mm 4mm;
+  display:grid;
+  grid-template-columns:22mm 1fr auto;
+  align-items:center;
+  gap:3.2mm;
+  border:1.5px solid var(--navy);
+}
+.outro-thumb{
+  width:22mm;
+  height:13.5mm;
+  overflow:hidden;
+  border:1.5px solid var(--gold2);
+}
+.outro-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:54% 38%;
+  display:block;
+}
+.outro-txt b{display:block;font-size:9.1pt;font-weight:900;color:var(--gold2);letter-spacing:.02em}
+.outro-txt span{display:block;font-size:7.6pt;color:#E5EBFF;margin-top:.3mm}
+.outro-stamp{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:10.2pt;
+  letter-spacing:.06em;
+  color:var(--navy);
+  background:var(--gold2);
+  padding:.9mm 2.6mm;
+  transform:skewX(-10deg);
+}
+.outro-stamp span{display:inline-block;transform:skewX(10deg)}
+
+.foot{
+  margin-top:auto;
+  border-top:1.5px solid var(--navy);
+  padding-top:1.3mm;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:7.1pt;
+  font-weight:700;
+  color:var(--ink3);
+}
+.foot .pg{
+  font-family:var(--f-num);
+  font-style:italic;
+  font-weight:800;
+  font-size:9.4pt;
+  color:var(--navy);
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= 1ページ目 ======================= -->
+<section class="page">
+  <div class="hero">
+    <svg class="hero-bg-slashes" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="480,0 560,0 440,320 360,320" fill="#F5B800"/>
+      <polygon points="585,0 618,0 498,320 465,320" fill="#818CF8"/>
+      <polygon points="650,0 740,0 620,320 530,320" fill="#FFFFFF"/>
+    </svg>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <span class="k-pill"><span>BATTLE SPOTLIGHT // VOL.02</span></span>
+          <span class="tchip t-dragon"><b>ドラゴン</b></span>
+          <span class="k-sub">りんぶポケモン バトル特集</span>
+        </div>
+        <h1><span class="jp">ドラフィア</span><span class="tag">BATTLE GUIDE</span></h1>
+        <div class="hero-catch">その可憐なステップが、戦場の常識をひっくり返す！</div>
+        <p class="hero-lead">ニンフィアと寄り添う甘えん坊な素顔から一転――ひとたびバトルが始まれば、黄金の竜気をまとった超速の舞い手に変貌！ 弱点タイプすら打ち砕く先制専用技と、イーブイたちの秘めた力を解放する新特性で、バトルの主役を奪い取ろう！</p>
+      </div>
+      <div class="hero-stage">
+        <svg class="hero-vortex" viewBox="0 0 240 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE47A" stop-opacity=".95"/>
+              <stop offset="55%" stop-color="#F5B800" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="120" cy="108" rx="92" ry="44" transform="rotate(-14 120 108)" fill="none" stroke="url(#gGold)" stroke-width="5.5" stroke-dasharray="150 28 44 22"/>
+          <ellipse cx="120" cy="104" rx="72" ry="32" transform="rotate(-14 120 104)" fill="none" stroke="#FFE47A" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="90 24"/>
+          <path d="M26 124 Q90 165 186 112 Q218 94 202 68" fill="none" stroke="#FFD84D" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <polygon points="205,40 210,50 220,52 211,58 213,68 205,62 197,68 199,58 190,52 200,50" fill="#FFE47A" opacity=".9"/>
+          <polygon points="36,54 39,60 45,62 40,66 41,72 36,68 31,72 32,66 27,62 33,60" fill="#93C5FD" opacity=".85"/>
+        </svg>
+        <!--@SPRITE-->
+        <div class="stat-badge sb-atk"><div class="in"><span class="lb">こうげき</span><span class="vl">{{!base atk}}</span></div></div>
+        <div class="stat-badge sb-spe"><div class="in"><span class="lb">すばやさ</span><span class="vl">{{!base spe}}</span></div></div>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="hs-item"><small>SIGNATURE MOVE</small><b>ドラゴニックロンド</b></div>
+      <div class="hs-item"><small>NEW ABILITY</small><b>ステップエール</b></div>
+      <div class="hs-item"><small>HIDDEN ABILITY</small><b>ドラゴンスキン</b></div>
+      <div class="hs-item"><small>PLAY STYLE</small><b>超速先制 ＆ 仲間超強化</b></div>
+    </div>
+  </div>
+
+  <!-- SECTION 01 -->
+  <div>
+    <div class="sec-bar">
+      <span class="sec-tag"><span>CHECK 01</span></span>
+      <h2 class="sec-title">専用技『ドラゴニックロンド』の衝撃！</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="move-box">
+      <div class="move-head">
+        <div class="move-title-wrap">
+          <span class="move-label"><span>専用技</span></span>
+          <span class="move-name">ドラゴニックロンド</span>
+        </div>
+        <div class="move-specs">
+          <span class="tchip t-dragon"><b>ドラゴン</b></span>
+          <span class="tchip t-fire"><b>物理</b></span>
+          <div class="mspec"><small>威力</small><b>{{!bp rondo}}</b></div>
+          <div class="mspec"><small>命中</small><b>100</b></div>
+          <div class="mspec"><small>PP</small><b>5</b></div>
+          <div class="mspec hi"><small>優先度</small><b>+2</b></div>
+        </div>
+      </div>
+
+      <div class="move-body">
+        <div class="move-pillars">
+          <div class="pillar p-gold">
+            <div class="pillar-top"><span class="pillar-num">POINT 01</span><span class="tchip t-gold"><b>優先度 +2</b></span></div>
+            <h3>通常の先制技を置き去りにする超速の一撃！</h3>
+            <p>『しんそく』と同じ<strong>優先度 +2</strong>で飛び出す圧倒的スピード！ 素早い強敵にも行動の隙を与えず、高いこうげきから先手必勝のダメージを叩き込む！</p>
+          </div>
+          <div class="pillar p-break">
+            <div class="pillar-top"><span class="pillar-num">POINT 02</span><div><span class="tchip t-ice"><b>こおり</b></span> <span class="tchip t-fairy"><b>フェアリー</b></span></div></div>
+            <h3>天敵2タイプに「効果ばつぐん」！</h3>
+            <p>本来ドラゴン技が効かない<strong>フェアリータイプ</strong>にも、弱点の<strong>こおりタイプ</strong>にも<strong>効果ばつぐん（×2）</strong>！ ドラゴンの天敵を切り札で返り討ちにできる！</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-top"><span class="pillar-num">POINT 03</span><span class="tchip t-dragon"><b>踊り・非接触</b></span></div>
+            <h3>非接触の黄金の竜気 ＆ 踊りコンボ！</h3>
+            <p>尾の房から放つ黄金の渦は<strong>非接触攻撃</strong>。「ゴツゴツメット」や「さめはだ」の反撃を気にせず連打でき、さらに<strong>踊り技</strong>のため『ステップエール』も発動する！</p>
+          </div>
+        </div>
+
+        <div class="battle-log">
+          <span class="bl-badge"><span>BATTLE SCENE</span></span>
+          <div class="bl-text">▶ ドラフィアの <em>ドラゴニックロンド！</em> 黄金の渦が先制攻撃！</div>
+          <div class="bl-eff">
+            <span class="tchip t-ice"><b>こおり</b></span>
+            <span class="tchip t-fairy"><b>フェアリー</b></span>
+            <span class="eff-tag"><span>こうかは ばつぐんだ！</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div>
+    <div class="sec-bar">
+      <span class="sec-tag"><span>CHECK 02</span></span>
+      <h2 class="sec-title">戦局を塗り替える、2つの強力な特性！</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="ab-grid">
+      <div class="ab-card cheer">
+        <div class="ab-head">
+          <div>
+            <span class="ab-sub">通常特性（新特性）</span>
+            <h3>ステップエール</h3>
+          </div>
+          <span class="ab-role"><span>DOUBLE ACE</span></span>
+        </div>
+        <div class="ab-body">
+          <div class="ab-catch">踊るだけで、隣のイーブイ系が劇的パワーアップ！</div>
+          <div class="boost-row">
+            <div class="boost-pill"><small>こうげき</small><b>+2 UP!!</b></div>
+            <div class="boost-pill"><small>とくこう</small><b>+2 UP!!</b></div>
+            <div class="boost-pill"><small>すばやさ</small><b>+2 UP!!</b></div>
+          </div>
+          <p>『ドラゴニックロンド』や『りゅうのまい』などの<strong>踊り技</strong>を成功させると、味方の場にいるイーブイや進化形（自身を除く）の3能力が<strong>一気に2段階アップ</strong>！ 攻撃と超強化を同じターンに決める爽快感は別格！</p>
+          <div class="ab-tip">POINT：隣の味方が『まもる』を使っていてもエールは届く！ 安全に最強エースを育て上げよう！</div>
+        </div>
+      </div>
+
+      <div class="ab-card skin">
+        <div class="ab-head">
+          <div>
+            <span class="ab-sub">隠れ特性</span>
+            <h3>ドラゴンスキン</h3>
+          </div>
+          <span class="ab-role"><span>SINGLE STRIKER</span></span>
+        </div>
+        <div class="ab-body">
+          <div class="ab-catch">ノーマル技が強力なドラゴン技へ大変身！</div>
+          <div class="skin-formula">
+            <div class="sf-left"><span class="tchip t-normal"><b>ノーマル技</b></span><br>すてみタックル・からげんき 等</div>
+            <div class="sf-arrow">▶</div>
+            <div class="sf-right"><span class="tchip t-dragon"><b>ドラゴンタイプに変化！</b></span><span class="up">さらに威力パワーアップ!!</span></div>
+          </div>
+          <p>ノーマルタイプの技がすべて<strong>ドラゴンタイプ</strong>に変わり、さらに威力が<strong>1.2倍</strong>にパワーアップ！ 『すてみタックル』や状態異常時の『からげんき』が、頼もしい超火力の主力技に化ける！</p>
+          <div class="ab-tip">POINT：豪快な『すてみタックル』× 超速『ドラゴニックロンド』の2枚看板で相手を圧倒！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SPEC PROFILE BAR -->
+  <div class="spec-bar">
+    <div>
+      <div class="spec-bar-title">BATTLE STATUS PROFILE <span>ブイズ随一の攻撃＆素早さ配分（合計 {{!base total}}）</span></div>
+      <div class="s-meters">
+        <div class="sm"><small>HP</small><b>{{!base hp}}</b><i><em style="width:calc({{!base hp}} / 140 * 100%)"></em></i></div>
+        <div class="sm hi"><small>こうげき</small><b>{{!base atk}}</b><i><em style="width:calc({{!base atk}} / 140 * 100%)"></em></i></div>
+        <div class="sm"><small>ぼうぎょ</small><b>{{!base def}}</b><i><em style="width:calc({{!base def}} / 140 * 100%)"></em></i></div>
+        <div class="sm"><small>とくこう</small><b>{{!base spa}}</b><i><em style="width:calc({{!base spa}} / 140 * 100%)"></em></i></div>
+        <div class="sm"><small>とくぼう</small><b>{{!base spd}}</b><i><em style="width:calc({{!base spd}} / 140 * 100%)"></em></i></div>
+        <div class="sm hi"><small>すばやさ</small><b>{{!base spe}}</b><i><em style="width:calc({{!base spe}} / 140 * 100%)"></em></i></div>
+      </div>
+    </div>
+    <div class="match-mini">
+      <div class="mm-row"><span class="mm-lb">半減</span><span class="tchip t-fire"><b>ほのお</b></span><span class="tchip t-water"><b>みず</b></span><span class="tchip t-elec"><b>でんき</b></span><span class="tchip t-grass"><b>くさ</b></span></div>
+      <div class="mm-row"><span class="mm-lb">弱点</span><span class="tchip t-ice"><b>こおり</b></span><span class="tchip t-dragon"><b>ドラゴン</b></span><span class="tchip t-fairy"><b>フェアリー</b></span></div>
+      <div class="mm-note">★ 弱点3タイプすべてに、先制『ロンド』で抜群！</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>ドラフィア バトルガイド  //  SPECIAL BATTLE FEATURE</span>
+    <span class="pg">PAGE 01 / 02</span>
+  </div>
+</section>
+
+<!-- ======================= 2ページ目 ======================= -->
+<section class="page p2">
+  <div class="p2-banner">
+    <h1><small>BATTLE STYLE &amp; PARTNER GUIDE</small>仲間と輝くタッグ戦術 ＆ バトルの楽しみ方！</h1>
+    <div class="right-note">イーブイたちと息を合わせるもよし、<br>ドラゴンの力で駆け抜けるもよし！</div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div>
+    <div class="sec-bar">
+      <span class="sec-tag"><span>CHECK 03</span></span>
+      <h2 class="sec-title">ダブルバトルの華！『ステップエール』連携パートナー</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="combo-flow">
+      <div class="cf-step">
+        <small>STEP 01 // 先制ステップ</small>
+        <b>ドラフィアが華麗に踊る！</b>
+        <span>『ドラゴニックロンド』や『りゅうのまい』で踊りを披露！</span>
+      </div>
+      <div class="cf-arr">▶</div>
+      <div class="cf-step s2">
+        <small>STEP 02 // 特性発動！</small>
+        <b>ステップエールが響き渡る！</b>
+        <span>隣のイーブイ系のこうげき・とくこう・すばやさがぐーんとアップ！</span>
+      </div>
+      <div class="cf-arr">▶</div>
+      <div class="cf-step s3">
+        <small>STEP 03 // 同一ターン</small>
+        <b>相棒が一気に攻め立てる！</b>
+        <span>速さも火力も跳ね上がった相棒が、息ぴったりの連携で圧倒！</span>
+      </div>
+    </div>
+
+    <div class="partners">
+      <div class="pcard pf">
+        <div class="pcard-top"><h3>ニンフィア</h3><span class="tchip t-fairy"><b>フェアリー</b></span></div>
+        <div class="role">運命のベストパートナー！</div>
+        <p>進化の鍵でもある最高の相棒。特攻＆素早さが上がった『ハイパーボイス』で相手2体を一掃！</p>
+      </div>
+      <div class="pcard pi">
+        <div class="pcard-top"><h3>グレイシア</h3><span class="tchip t-ice"><b>こおり</b></span></div>
+        <div class="role">氷雪の華麗なエース！</div>
+        <p>控えめだった素早さがぐーんと上昇！ 強烈な『ふぶき』や『フリーズドライ』で戦場を凍らせる！</p>
+      </div>
+      <div class="pcard pfr">
+        <div class="pcard-top"><h3>ブースター</h3><span class="tchip t-fire"><b>ほのお</b></span></div>
+        <div class="role">はがねを焼き払う相棒！</div>
+        <p>ドラゴンを半減するはがねタイプも、強化された高火力のほのお技で一掃！ 頼もしい相棒だ！</p>
+      </div>
+      <div class="pcard pp">
+        <div class="pcard-top"><h3>エーフィ</h3><span class="tchip t-psy"><b>エスパー</b></span></div>
+        <div class="role">軽やかな電光石火！</div>
+        <p>特性『マジックミラー』でいやな変化技を跳ね返す！ もともと高い素早さがさらに加速し主導権を握る！</p>
+      </div>
+    </div>
+
+    <div class="cheer-tip">
+      <div class="ct-emblem"><div class="in"><small>PARTNER TIP</small><b>注目ポイント</b></div></div>
+      <div>
+        <h4>すべてのイーブイ系がパートナー候補！『まもる』中にもエールが届く！</h4>
+        <p>シャワーズ・サンダース・ブラッキー・リーフィア、さらには進化前のイーブイにも『ステップエール』はしっかり発動！ 隣の味方が『まもる』を使っているターンでも能力は上がるので、安全にパワーアップして次のターンに一気に仕掛ける連携も楽しめるぞ！</p>
+      </div>
+      <div class="ct-stat">
+        <small>イーブイ＋進化形</small>
+        <b>全9種が対象！</b>
+        <span>『まもる』中も届く！</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div>
+    <div class="sec-bar">
+      <span class="sec-tag"><span>CHECK 04</span></span>
+      <h2 class="sec-title">キミはどう戦う？ ドラフィアの3つの活躍スタイル！</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="styles">
+      <div class="scard s-single">
+        <div class="scard-head">
+          <small>STYLE 01 // SINGLE BATTLE</small>
+          <h3>超速・超火力エーススタイル</h3>
+        </div>
+        <div class="scard-body">
+          <div class="s-meta"><b>特性：</b>ドラゴンスキン</div>
+          <div class="s-moves">
+            <span class="smv key">ドラゴニックロンド</span>
+            <span class="smv key">すてみタックル</span>
+            <span class="smv">かみくだく</span>
+            <span class="smv">りゅうのまい</span>
+          </div>
+          <p>隠れ特性でドラゴン技になった『すてみタックル』の豪快な一撃と、先制の『ドラゴニックロンド』で攻め切る王道アタッカー！ 相手より先に動いて爽快に勝負を決めよう！</p>
+        </div>
+      </div>
+
+      <div class="scard s-double">
+        <div class="scard-head">
+          <small>STYLE 02 // DOUBLE BATTLE</small>
+          <h3>イーブイ連携・輪舞スタイル</h3>
+        </div>
+        <div class="scard-body">
+          <div class="s-meta"><b>特性：</b>ステップエール</div>
+          <div class="s-moves">
+            <span class="smv key">ドラゴニックロンド</span>
+            <span class="smv key">りゅうのまい</span>
+            <span class="smv">まもる</span>
+            <span class="smv">てだすけ</span>
+          </div>
+          <p>大好きなニンフィアたちと並んで踊るだけで、チーム全体のスピードとパワーが急上昇！ 攻撃と強化を両立する『ドラゴニックロンド』と『りゅうのまい』を使い分けよう！</p>
+        </div>
+      </div>
+
+      <div class="scard s-cheer">
+        <div class="scard-head">
+          <small>STYLE 03 // TEAM SUPPORT</small>
+          <h3>仲間を輝かせるエールスタイル</h3>
+        </div>
+        <div class="scard-body">
+          <div class="s-meta"><b>特性：</b>ステップエール ／ ドラゴンスキン</div>
+          <div class="s-moves">
+            <span class="smv key">ドラゴンエール</span>
+            <span class="smv">てだすけ</span>
+            <span class="smv">あくび</span>
+            <span class="smv">バトンタッチ</span>
+          </div>
+          <p>味方を急所に当たりやすくする『ドラゴンエール』や『てだすけ』『あくび』などサポート技も充実！ 強力なドラゴンポケモンたちの頼もしい相棒としても大活躍できる！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 05 -->
+  <div class="bottom-two">
+    <div class="panel">
+      <h3>バトルを広げる注目わざ <small>PICKUP MOVES</small></h3>
+      <div class="m-list">
+        <div class="m-row"><b>すてみタックル</b><span>隠れ特性『ドラゴンスキン』なら、強烈なドラゴンタイプの主力技に大化け！</span></div>
+        <div class="m-row"><b>りゅうのまい</b><span>自分の攻撃・素早さを上げながら、『ステップエール』も同時に発動できる！</span></div>
+        <div class="m-row"><b>ドラゴンエール</b><span>味方の攻撃が急所に当たりやすくなる大技！ ドラゴン仲間ならさらに効果アップ！</span></div>
+        <div class="m-row"><b>からげんき</b><span>状態異常のときに威力が倍増！ ピンチをチャンスに変える頼もしい一撃！</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>テラスタルで広がる戦術 <small>TERASTAL</small></h3>
+      <div class="tera-list">
+        <div class="tera-row"><span class="tchip t-dragon"><b>ドラゴン</b></span><span class="tera-desc"><strong>得意技を極める！</strong> 『ドラゴニックロンド』やスキン技の威力をさらにパワーアップ！</span></div>
+        <div class="tera-row"><span class="tchip t-steel"><b>はがね</b></span><span class="tera-desc"><strong>鉄壁の守り！</strong> 弱点のこおり・ドラゴン・フェアリーのすべてを半減で受け止める！</span></div>
+        <div class="tera-row"><span class="tchip t-fairy"><b>フェアリー</b></span><span class="tera-desc"><strong>相棒とおそろい！</strong> ニンフィアと同じタイプになり、ドラゴン技を無効にして逆転！</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="outro">
+    <div class="outro-thumb"><!--@ILLUST--></div>
+    <div class="outro-txt">
+      <b>かわいいだけじゃない――黄金の旋風で、勝利の輪舞を踊りきれ！</b>
+      <span>お気に入りのイーブイたちや頼もしい仲間と、ドラフィアならではの華麗なバトルを楽しもう！</span>
+    </div>
+    <div class="outro-stamp"><span>READY TO BATTLE!</span></div>
+  </div>
+
+  <div class="foot">
+    <span>ドラフィア バトルガイド  //  SPECIAL BATTLE FEATURE</span>
+    <span class="pg">PAGE 02 / 02</span>
+  </div>
+</section>
+
+</body>
+</html>
