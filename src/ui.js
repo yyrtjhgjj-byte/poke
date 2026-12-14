@@ -180,7 +180,7 @@
     var nat = $('ca-nat').value, st = C.stats('draffia', nat, {hp: 4, atk: ev, spe: 252}, {atk: iv});
     var t0 = C.target(tgSel.value);
     if (lastTarget !== t0.key) { $('ca-dstage').value = t0.defStage || 0; lastTarget = t0.key; }
-    var tgt = {sp: t0.sp, st: t0.st, tera: ttSel.value || null, defStage: +$('ca-dstage').value, final: $('ca-nofinal').checked ? null : t0.final,
+    var tgt = {sp: t0.sp, st: t0.st, types: t0.types, tera: ttSel.value || null, defStage: +$('ca-dstage').value, final: $('ca-nofinal').checked ? null : t0.final,
       ruin: $('ca-ruin').checked, snow: $('ca-snow').checked, reflect: $('ca-ref').checked ? ($('ca-dbl').checked ? 'double' : 'single') : null};
     var skin = $('ca-ab').value === 'skin';
     var mv = mvSel.value, m = C.DM[mv];
@@ -192,7 +192,7 @@
     var notes = [];
     notes.push(JP[r.type] + (r.skinned ? '（スキン変換・×1.2）' : ''));
     notes.push('物理');
-    var tTypes = tgt.tera ? [tgt.tera] : C.SP[t0.sp].t;
+    var tTypes = tgt.tera ? [tgt.tera] : (t0.types || C.SP[t0.sp].t);
     var rondoBoost = m.rondo && r.eff > 0 && tTypes.some(function (t) { return t === 'Fairy' || t === 'Ice'; });
     notes.push('相性 ×' + r.eff + (rondoBoost ? '（輪舞補正込み）' : ''));
     notes.push('タイプ一致 ×' + (r.stab / 4096).toFixed(2).replace(/0$/, ''));

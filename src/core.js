@@ -159,10 +159,11 @@
     ['urshifus_as','urshifus','adamant',{hp:4,atk:252,spe:252},'一撃ウーラオス（H4 AS）'],
     ['groudon_ha','groudon','adamant',{hp:252,atk:252},'グラードン（H252 A252）'],
     ['terapagos_hc','terapagos','modest',{hp:252,spa:252},'テラパゴス（H252 C252・テラスシェル）',{final:[2048]}],
-    ['ogerpon_hf','ogerpon','jolly',{hp:4,atk:252,spe:252},'オーガポン（かまどのめん・くさ／ほのお・H4 AS）',{types:['Grass','Fire']}],
-    // av：とつげきチョッキ（特殊技を受けるとくぼう×1.5。pair・eevees.js が見る）
+    ['ogerpon_hf','ogerpon','jolly',{hp:4,atk:252,spe:252},'オーガポン（かまどのめん・くさ／ほのお・H4 AS）',{types:['Grass','Fire'], short:'かまどのめんのオーガポン'}],
+    // av：とつげきチョッキ（特殊技を受けるとくぼう×1.5。pair・eevees.js・build.js の表3-3・表6-1 が見る）
     ['rilla_av','rillaboom','adamant',{hp:252,atk:252},'ゴリランダー（H252 A252・とつげきチョッキ）',{av:true}],
-    ['incin_hdav','incineroar','careful',{hp:252,spd:252,def:4},'ガオガエン（HD特化・とつげきチョッキ）',{av:true}]
+    ['incin_hdav','incineroar','careful',{hp:252,spd:252,def:4},'ガオガエン（HD特化・とつげきチョッキ）',{av:true}],
+    ['ironhands_av','ironhands','adamant',{hp:252,atk:252},'テツノカイナ（H252 A252・とつげきチョッキ）',{av:true}]
   ].map(([key, sp, nat, ev, label, extra]) => Object.assign({key, sp, nat, ev, label, st: stats(sp, nat, ev)}, extra || {}));
 
   const ATTACKS = [

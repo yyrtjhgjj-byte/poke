@@ -83,7 +83,7 @@ function archive() {
   return h;
 }
 const typeChips = () => C.SP.draffia.t.map(t => `<span class="chip t-${t}">${JP[t]}</span>`).join(' ');
-function tgt(key, extra) { const t = C.target(key); return Object.assign({sp: t.sp, st: t.st, final: t.final, defStage: t.defStage || 0, label: t.label}, extra || {}); }
+function tgt(key, extra) { const t = C.target(key); return Object.assign({sp: t.sp, st: t.st, types: t.types, final: t.final, defStage: t.defStage || 0, label: t.label}, extra || {}); }
 const atk = (o) => C.drfAtk(o);
 const MOVE_JP = {rondo: 'ロンド', doubleedge: 'すてみ', bodyslam: 'のしかかり', crunch: 'かみくだく', facade: 'からげんき', lastresort: 'とっておき', irontail: 'アイアンテール', trailblaze: 'くさわけ'};
 
@@ -214,11 +214,11 @@ function cheer() {
   const mir = C.stats('miraidon', 'modest', {hp: 4, spa: 252, spe: 252});
   const kor = C.stats('koraidon', 'adamant', {hp: 4, atk: 252, spe: 252});
   const pc = (r, hp) => { const s = E.summarize(r, hp); return `<td class="num">${fmtPct(s.minPct)}–${fmtPct(s.maxPct)}%<span class="ko ${koClass(s.ko)}">${shortKO(s.ko)}</span></td>`; };
-  const tg = ['incin_hd', 'calyrexs_cs', 'rilla_ha', 'amoong_hb', 'calyrexi_ha', 'ironhands_ha', 'farigiraf_hb', 'kingambit_ha', 'zamazenta_hb'];
+  const tg = ['incin_hdav', 'calyrexs_cs', 'rilla_av', 'amoong_hb', 'calyrexi_ha', 'ironhands_av', 'farigiraf_hb', 'kingambit_ha', 'zamazenta_hb'];
   let h = '<div class="scroll"><table class="tbl"><thead><tr><th>ミライドン りゅうせいぐん →</th><th class="num">メガネ<br><span class="muted">1発目</span></th><th class="num">メガネ<br><span class="muted">2発目（C-2）</span></th><th class="num">レンズ＋エール<br><span class="muted">1発目（急所）</span></th><th class="num">レンズ＋エール<br><span class="muted">2発目（急所）</span></th></tr></thead><tbody>';
   for (const k of tg) {
     const t = C.target(k), ef = E.eff('Dragon', C.SP[t.sp].t);
-    const base = {bp: 130, atk: mir.spa, def: t.st.spd, stab: 6144, eff: ef, defStage: 0};
+    const base = {bp: 130, atk: mir.spa, def: t.st.spd, defMods: t.av ? [6144] : [], stab: 6144, eff: ef, defStage: 0};
     const a = E.rolls(Object.assign({}, base, {atkMods: [6144, 5461]}));
     const b = E.rolls(Object.assign({}, base, {atkMods: [6144, 5461], atkStage: -2}));
     const c = E.rolls(Object.assign({}, base, {atkMods: [5461], crit: true}));
@@ -361,8 +361,8 @@ function training() {
       L('D2', 'rondo', 'glaceon_hc'), L('D2', 'rondo', 'glaceon_hc', {snow: true}, null, 'ゆき')]],
      [`被ダメージ（${evStr('D2', ['hp', 'def', 'spd'])}）`, [D('D2', 'fm_moon_timid'), D('D2', 'mir_gleam_specs_d'), D('D2', 'cs_barrage_specs_d'), D('D2', 'kyo_spout_d'), D('D2', 'ci_lance_d'), D('D2', 'pao_icicle_none')]]]);
   const hh = (mv, k) => L('D3', mv, k, null, {hh: true}, 'てだすけ');
-  h += trainCard('4.7', 'D-3', '竜皮アタッカー', 'D3', [['特性', 'ドラゴンスキン'], ['持ち物', 'クリアチャーム']],
-    '<p>クリアチャームは火力が上がらない代わりに、ガオガエンとランドロスのいかくを無効化する。いかく1回で火力は2/3になるため、ダブルでは珠より安定する。</p><p>てだすけを受けたロンドは、{{kolist D3 rondo miraidon_cs whims_h koraidon_as hh}}。技の1枠をドラゴンエールにすると、ピントレンズの竜の味方を確定急所にできる（§3.6）。</p>',
+  h += trainCard('4.7', 'D-3', '竜皮アタッカー', 'D3', [['特性', 'ドラゴンスキン'], ['持ち物', 'クリアチャーム ／ いのちのたま ／ きあいのタスキ']],
+    '<p>クリアチャームは火力が上がらない代わりに、ガオガエンとランドロスのいかくを無効化する。いかく1回で火力は2/3になるため、ダブルでは珠より安定する。</p><p>てだすけを受けたロンドは、{{kolist D3 rondo miraidon_cs whims_h koraidon_as hh}}。技の1枠をドラゴンエールにすると、ピントレンズの竜の味方を確定急所にできる（§3.6）。エールを入れるなら、優先度0のエールを撃つ前に上から落とされないよう、きあいのタスキを持たせる（§5.2 T-D4）。</p>',
     [['与ダメージ（陽気・補正なし）', [L('D3', 'rondo', 'flutter_cs'), L('D3', 'rondo', 'chienpao_as'), L('D3', 'rondo', 'whims_h'), L('D3', 'rondo', 'grimmsnarl_hd'), L('D3', 'doubleedge', 'incin_hb'), L('D3', 'doubleedge', 'incin_hb', null, {atkStage: -1}, 'いかく後'),
       L('D3', 'doubleedge', 'rilla_ha'), L('D3', 'doubleedge', 'urshifur_as'), L('D3', 'doubleedge', 'tornadus_h'), L('D3', 'doubleedge', 'amoong_hb'), L('D3', 'crunch', 'calyrexs_cs'), L('D3', 'crunch', 'lunala_hb')]],
      ['てだすけ込み', [hh('rondo', 'miraidon_cs'), hh('rondo', 'koraidon_as'), hh('rondo', 'whims_h'), hh('rondo', 'bolt_h'), hh('rondo', 'calyrexi_ha')]]]);
@@ -403,23 +403,24 @@ function expSyl() {
     '<li><b>りゅうのまい</b>：自分を対象にする踊り技なので、相手のまもる・サイコフィールド・テイルアーマー・誘導に止められない。優先度0で、隣のイーブイ系より先に動けば同じターンから乗る（陽気のS' + ST.D1.spe + 'は、エーフィ・サンダース以外より速い）。ちょうはつには止められる。</li>' +
     '<li><b>シングル</b>：隣がいないため、上昇は起きない。</li>' +
     '<li><b>バトンタッチ</b>：イーブイ系はバトンタッチを覚えるので、受け取った上昇を控えに引き継げる。</li></ul></div></div>';
-  const tg = ['koraidon_as', 'urshifur_as', 'chienpao_as', 'miraidon_cs', 'ironhands_ha', 'ogerpon_as', 'rilla_ha', 'tornadus_h', 'calyrexs_cs', 'farigiraf_hb', 'incin_hd', 'calyrexi_ha', 'kingambit_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];
+  const tg = ['koraidon_as', 'urshifur_as', 'chienpao_as', 'miraidon_cs', 'ironhands_av', 'ogerpon_as', 'ogerpon_hf', 'rilla_av', 'tornadus_h', 'calyrexs_cs', 'farigiraf_hb', 'incin_hdav', 'calyrexi_ha', 'kingambit_ha', 'zamazenta_hb', 'zacianc_as', 'gholdengo_h'];
   const cols = [['±0', 0, '上昇なし'], ['+2', 2, '上昇1回'], ['+4', 4, '上昇2回']];
-  const ko1 = {}; cols.forEach(([, st]) => { ko1[st] = []; });
+  const ko1 = {}, not4 = []; cols.forEach(([, st]) => { ko1[st] = []; });
+  const nm = (t) => t.short || C.SP[t.sp].jp;
   h += `<div class="scroll" style="margin-top:16px"><table class="tbl"><thead><tr><th>ハイパーボイス（全体）→<br><span class="muted">ニンフィア 控えめC252・持ち物なし</span></th>${cols.map(([l, , n]) => `<th class="num">C${l}<br><span class="muted">${n}</span></th>`).join('')}</tr></thead><tbody>`;
   for (const k of tg) {
-    const t = C.target(k), ef = E.eff('Fairy', C.SP[t.sp].t);
+    const t = C.target(k), ef = E.eff('Fairy', t.types || C.SP[t.sp].t);
     h += `<tr><th class="rowh" style="white-space:normal">${esc(t.label)}</th>`;
     for (const [, st] of cols) {
-      const s = E.summarize(E.rolls({bp: 90, bpMods: [4915], atk: syl.spa, atkStage: st, def: t.st.spd, defStage: 0, stab: 6144, eff: ef, spread: true, finalMods: t.final || []}), t.st.hp);
-      if (s.ko && s.ko.n === 1 && s.ko.p >= 0.9999) ko1[st].push(C.SP[t.sp].jp);
+      const s = E.summarize(E.rolls({bp: 90, bpMods: [4915], atk: syl.spa, atkStage: st, def: t.st.spd, defStage: 0, defMods: t.av ? [6144] : [], stab: 6144, eff: ef, spread: true, finalMods: t.final || []}), t.st.hp);
+      if (s.ko && s.ko.n === 1 && s.ko.p >= 0.9999) ko1[st].push(nm(t)); else if (st === 4) not4.push(nm(t) + (s.ko && s.ko.n === 1 ? `（${s.ko.text.replace(/\((.*)\)/, ' $1')}）` : ''));
       h += `<td class="num">${fmtPct(s.minPct)}–${fmtPct(s.maxPct)}%<span class="ko ${koClass(s.ko)}">${shortKO(s.ko)}</span></td>`;
     }
     h += '</tr>';
   }
   const newly = ko1[2].filter(n => !ko1[0].includes(n));
   h += '</tbody></table></div><p class="cap" style="margin-top:8px"><b>表6-1</b>　フェアリースキン（威力×1.2）・タイプ一致・ダブルの全体技補正（×0.75）込み。「抜ける相手」は使用率上位の一般的な最速・準速のうち、+2後の素早さより遅い最も速い相手。</p>';
-  h += `<p class="prose small" style="margin-top:10px">上昇1回（+2）で、確定1発の相手に${newly.join('・')}が加わる。持ち物なしでもこの火力で、+2のすばやさ（無補正S252で${E.boost(s1, 2)}）は一覧のすべてを抜く。上昇2回（+4）では${ko1[4].filter(n => !ko1[2].includes(n)).join('・') || '新たな確定1発はない'}${ko1[4].filter(n => !ko1[2].includes(n)).length ? 'も確定1発になる' : ''}。残る壁は鋼と炎（ガオガエン・ザマゼンタ・ザシアン・サーフゴー）で、ここはドラフィアのロンドも通りにくい。</p>`;
+  h += `<p class="prose small" style="margin-top:10px">上昇1回（+2）で、確定1発の相手に${newly.join('・')}が加わる。持ち物なしでもこの火力で、+2のすばやさ（無補正S252で${E.boost(s1, 2)}）は一覧のすべてを抜く。上昇2回（+4）では${ko1[4].filter(n => !ko1[2].includes(n)).join('・') || '新たな確定1発はない'}${ko1[4].filter(n => !ko1[2].includes(n)).length ? 'も確定1発になる' : ''}。+4でも確定1発にならないのは${not4.join('・')}。なかでも鋼（ザマゼンタ・ザシアン・サーフゴー）は、ドラフィアのロンドも半減で通りにくい。</p>`;
   h += '<p class="prose small" style="margin-top:6px">止め方は5つある。①サイコフィールド（イエッサン♀）・テイルアーマー（リキキリン）・まもるで、相手に向けたロンドを防ぐ。ただし、りゅうのまいと、味方のイーブイ系を撃つロンド（§6.5）は止まらない。②ねこだましでドラフィアを怯ませる（おんみつマントで防げる）。ちょうはつは、りゅうのまいだけを止める。③上がったニンフィアに、鋼・毒の打点やくろいきり・ほえるで対応する。④ものまねハーブ（とくせい「びんじょう」も同じ）で、上がった分をそのまま写す。⑤ワイドガードで全体技のハイパーボイスを防ぐか、おいかぜ・トリックルームで素早さの上昇を無駄にする。ステップエールはすばやさだけでなくこうげき・とくこうもまとめて上げるため、ニンフィアの隣に置く理由として十分な強さがある。</p>';
   return h;
 }
