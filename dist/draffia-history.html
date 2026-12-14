@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドラフィア全世代対戦史クロニクル（第1世代〜第9世代 IF 徹底検証）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --paper: #ffffff;
+  --paper-2: #faf8f3;
+  --ink: #1e1c1a;
+  --muted: #615b53;
+  --border: #dfd8ca;
+  --gold: #c98f12;
+  --gold-soft: #fdf3d7;
+  --red: #c93346;
+  --blue: #2454b8;
+  --shadow: 0 10px 30px rgba(34, 28, 18, 0.07);
+  --serif: 'Shippori Mincho', 'Yu Mincho', serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+body.night {
+  --bg: #10131c;
+  --paper: #171c2b;
+  --paper-2: #1d2438;
+  --ink: #eceff7;
+  --muted: #98a4be;
+  --border: #2a344d;
+  --gold: #f6ca45;
+  --gold-soft: rgba(246, 202, 69, 0.14);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.85;
+  font-size: 15px;
+  transition: background-color .25s, color .25s;
+}
+
+
+/* Portal Nav (DRAFFIA ARCHIVE) */
+.portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  width: 100%;
+  background: rgba(15, 21, 38, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: 'Zen Kaku Gothic New', 'Zen Maru Gothic', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.portal-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+.portal-brand {
+  font-family: 'Barlow Condensed', 'IBM Plex Mono', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-size: 14.5px;
+  color: #f6ca45;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: opacity .18s;
+}
+.portal-brand:hover { opacity: .86; }
+.portal-brand.is-home::after {
+  content: 'HOME';
+  font-size: 10px;
+  letter-spacing: .08em;
+  background: rgba(246, 202, 69, 0.2);
+  border: 1px solid rgba(246, 202, 69, 0.55);
+  color: #ffe285;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.portal-links {
+  display: flex;
+  align-items: center;
+  gap: 4px 6px;
+  flex-wrap: wrap;
+}
+.portal-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.portal-sep {
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 5px;
+}
+.portal-links a {
+  color: #d6dff5;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.portal-links a:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+.portal-links a.active {
+  background: #f6ca45;
+  color: #151c30;
+}
+.portal-links a.portal-main {
+  border: 1px solid rgba(246, 202, 69, 0.42);
+  background: rgba(246, 202, 69, 0.08);
+  color: #ffe594;
+  margin-left: 6px;
+  padding: 4px 12px;
+}
+.portal-links a.portal-main:hover {
+  background: rgba(246, 202, 69, 0.22);
+  border-color: #f6ca45;
+  color: #fff;
+}
+@media print {
+  .portal-nav { display: none !important; }
+}
+
+
+/* Sticky Generation Jump Ribbon */
+.gen-ribbon {
+  position: sticky;
+  top: 46px;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.gen-ribbon-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gen-pills {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.gen-pill {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all .15s;
+}
+.gen-pill span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  color: var(--gc, var(--gold));
+}
+.gen-pill:hover, .gen-pill.active {
+  background: var(--gc, var(--gold));
+  border-color: var(--gc, var(--gold));
+  color: #fff;
+}
+.gen-pill:hover span, .gen-pill.active span { color: #fff; }
+
+.night-btn {
+  border: 1px solid var(--border);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.night-btn:hover { border-color: var(--gold); }
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 30px 18px 80px;
+}
+
+/* Cover / Masthead */
+.cover {
+  background: linear-gradient(135deg, #171d33 0%, #24223d 55%, #382b18 100%);
+  color: #f4f6fc;
+  border-radius: 24px;
+  padding: 34px 36px 32px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(246, 202, 69, 0.35);
+}
+@media (max-width: 720px) {
+  .cover { padding: 24px 20px; }
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .cover-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+}
+.cover-kicker {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  letter-spacing: .2em;
+  font-size: 13px;
+  color: #f6ca45;
+  margin-bottom: 8px;
+}
+.cover h1 {
+  font-family: var(--serif);
+  font-size: clamp(23px, 3.3vw, 34px);
+  font-weight: 800;
+  line-height: 1.24;
+  margin: 0 0 12px;
+  letter-spacing: .02em;
+}
+.cover .lead {
+  margin: 0;
+  font-size: 14.5px;
+  color: #d7dff2;
+  line-height: 1.8;
+  max-width: 650px;
+}
+.cover-sprites {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(246, 202, 69, 0.3);
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+.cover-sprites img {
+  width: 132px;
+  height: 106px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.45));
+}
+.cover-sprites small {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #ffe38f;
+}
+
+/* Premise Box */
+.premise {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--gold);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  font-size: 13.8px;
+}
+.premise strong { color: var(--ink); }
+
+/* Chart Section */
+.chart-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+.cc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.cc-head h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  margin: 0;
+}
+.cc-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.lg-bar {
+  display: inline-block;
+  width: 16px; height: 4px; border-radius: 2px;
+  vertical-align: middle; margin-right: 6px;
+}
+.hist-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.g-pt { cursor: pointer; transition: r .15s; }
+.g-pt:hover { r: 8; }
+.chart-cap {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Generation Chapter Card */
+.gen-chapter {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 32px 30px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 108px;
+}
+@media (max-width: 680px) {
+  .gen-chapter { padding: 20px 18px 24px; }
+}
+.gc-stripe {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: var(--gc, var(--gold));
+}
+
+.gc-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.gc-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .14em;
+  background: var(--gc, var(--gold));
+  color: #fff;
+  padding: 2px 11px;
+  border-radius: 999px;
+}
+.gc-years {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.gc-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 800;
+  margin: 0 0 5px;
+  line-height: 1.3;
+}
+.gc-sub {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--gc, var(--gold));
+}
+body.night .gc-sub { filter: brightness(1.32); }
+
+/* Summary Box inside Chapter */
+.gc-summary {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+@media (max-width: 760px) {
+  .gc-summary { grid-template-columns: 1fr; }
+}
+.grade-cards {
+  display: grid;
+  gap: 10px;
+}
+.g-card {
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gc, var(--gold));
+  border-radius: 12px;
+  padding: 10px 13px;
+}
+.g-lbl {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+.g-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.15;
+  margin: 2px 0;
+}
+.g-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.spec-panel {
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+.sp-h {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--muted);
+  letter-spacing: .06em;
+  margin-bottom: 5px;
+}
+.spec-panel ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.spec-panel li { margin: 2px 0; }
+.rivals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rival-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+/* Prose */
+.gc-prose {
+  display: grid;
+  gap: 18px;
+}
+.rule-block h3 {
+  font-size: 16px;
+  font-weight: 900;
+  margin: 0 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.rb-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  padding: 2px 8px;
+  border-radius: 5px;
+  color: #fff;
+}
+.rb-tag.s { background: #c93346; }
+.rb-tag.d { background: #2454b8; }
+.rb-tag.none { background: #7a8396; }
+.rule-block p {
+  margin: 0 0 11px;
+  text-align: justify;
+}
+.rule-block p:last-child { margin-bottom: 0; }
+.none-blk {
+  background: var(--paper-2);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Footnote Box */
+.footnote {
+  margin-top: 20px;
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 13.3px;
+  line-height: 1.72;
+}
+.fn-h {
+  font-weight: 900;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.footnote p { margin: 0; }
+
+/* Final Summary Table */
+.summary-sec {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 108px;
+}
+.summary-sec h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.summary-sec .lead {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.sum-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.sum-table th {
+  background: var(--paper-2);
+  border-bottom: 2px solid var(--border);
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sum-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.sum-table td.c { text-align: center; white-space: nowrap; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; }
+.tbl-gen {
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.tbl-gen strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  background: var(--gc);
+  color: #fff;
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+.tbl-gen:hover span { text-decoration: underline; }
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 32px;
+}
+</style>
+</head>
+<body>
+<nav class="portal-nav" aria-label="ドラフィア ギャラリーナビ">
+  <div class="portal-inner">
+    <a href="index.html" class="portal-brand">DRAFFIA ARCHIVE</a>
+    <div class="portal-links">
+      <div class="portal-grp">
+        <a href="draffia-dex.html">図鑑</a>
+        <a href="draffia-card.html">ポケカ ex</a>
+        <a href="draffia-wiki.html">環境Wiki</a>
+        <a href="draffia-eevees.html">相関図＆物語</a>
+        <a href="draffia-sns.html">SNS炎上史</a>
+        <a href="draffia-history.html" class="active">全世代史</a>
+      </div>
+      <span class="portal-sep" aria-hidden="true"></span>
+      <div class="portal-grp">
+        <a href="draffia-guide.html">しょうかい</a>
+        <a href="draffia-battle-guide.html">バトルガイド</a>
+        <a href="draffia-a4.html">A4まとめ</a>
+        <a href="draffia-if.html">世界線</a>
+      </div>
+      <a href="draffia.html" class="portal-main" target="_blank" rel="noopener">考察レポート本編 ↗</a>
+    </div>
+  </div>
+</nav>
+
+<div class="gen-ribbon">
+  <div class="gen-ribbon-in">
+    <div class="gen-pills" id="genPills">
+      <a class="gen-pill" href="#gen1" data-gen="gen1" style="--gc:#c93346"><span>GEN I</span>第1世代</a><a class="gen-pill" href="#gen2" data-gen="gen2" style="--gc:#b88914"><span>GEN II</span>第2世代</a><a class="gen-pill" href="#gen3" data-gen="gen3" style="--gc:#238a5e"><span>GEN III</span>第3世代</a><a class="gen-pill" href="#gen4" data-gen="gen4" style="--gc:#3874c9"><span>GEN IV</span>第4世代</a><a class="gen-pill" href="#gen5" data-gen="gen5" style="--gc:#3f4859"><span>GEN V</span>第5世代</a><a class="gen-pill" href="#gen6" data-gen="gen6" style="--gc:#d9387a"><span>GEN VI</span>第6世代</a><a class="gen-pill" href="#gen7" data-gen="gen7" style="--gc:#e07a18"><span>GEN VII</span>第7世代</a><a class="gen-pill" href="#gen8" data-gen="gen8" style="--gc:#2b7de0"><span>GEN VIII</span>第8世代</a><a class="gen-pill" href="#gen9" data-gen="gen9" style="--gc:#5546c9"><span>GEN IX</span>第9世代</a>
+      <a class="gen-pill" href="#summary-all" style="--gc:#c98f12"><span>ALL</span>総括表</a>
+    </div>
+    <button class="night-btn" id="nightBtn" type="button">🌙 ナイト読書</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- Cover -->
+  <header class="cover">
+    <div class="cover-grid">
+      <div>
+        <div class="cover-kicker">ALTERNATE COMPETITIVE HISTORY — GEN I TO GEN IX</div>
+        <h1>ドラフィア全世代対戦史クロニクル</h1>
+        <p class="lead">
+          もしオリジナルポケモン『ドラフィア（Drakeon）』が、第1世代『赤・緑』から第9世代『スカーレット・バイオレット』まで、歴代のすべての対戦環境に存在していたら？<br>
+          物理・特殊の分化、特性と夢特性の解禁、スキン1.3倍、メガシンカ、Zワザ、ダイマックス、そしてテラスタル――各時代の本家システム仕様に放り込んで徹底検証する、壮大な歴史改変クロニクル。
+        </p>
+      </div>
+      <div class="cover-sprites">
+        <img id="coverSprite" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAA6CAYAAAATBx+NAAAYrUlEQVR42u2beZQV1dX2f/tU1b0NZPje5HsjiQNzNyDQzagCMkMzTyqoURESjQaVqKiJximgISISZwQiIiEGEhURARkUo6A0Dd3N3NDNpCDgEIdA971V5+zvj2oaWkAhksS1vuy17lp9656qOvXU3s8eG05CLup1gV424BLlv3K0XDbwUlVVzVtVrMmM5H9BqqI5PQfrIVn+ziY1xvwXoEMytPdhcFRVCwtK1Hje/zcAma9akAgyKv/Oyy8mdA6Rf98GL+1zkV7R/z/He/6X/XjloEt12gszjziihKFD/w3bvXLgpZpOp5k5bzZBIsE3EqB0FFXRHlVQpzjn/jVclztQPQzqwbQXD7+YKAy/eQBd1HOgzpw7C4A1hVuRCrtKBOB5Bj8I1EaWKAxP2OAu7ztEI2t5bsHzledcMWCoOnWE6TR/XvBilfUr8zaRCAKCRIIwnf7mADRs4KX6TMUbzFu1GYOgAiJCFDnG/nYKPbudT+vWjU/4RkN6DNRnX57FsAGXxt9z+2symcH0OX8+mnfaZYIarps4h/J0BMI3S4OEwySjETgDxhecOkQdXTueR4sWmajqCW39iv4X6/SXnmNl3iYijbikzyD907wXqqy5qnNj0qHFqSLA9Q/+FQXantso3tI3BaBLeg3WG+4eE5tWfjFqAFWeuKsL1923jJRVbGhP6ibWxuszkglmzp1defzHbTMJPI9EoAjCr0ftoU7m6Vx5rcNPJlBVjDGnjPOu6txQo8gRqSMjGTBl6SY5aYCcU8oOpmLtESHwhIm/6sizf2xJ9bPOZsXydZzTvtkxtecnvX6k6ShixuL9lb8N6T5Q/zgvBiU7u1680U6NKEtH3H7dXhxK9aRSr1kToDFX/CTNyIdmYp3S4fxsVJVkMqmgpFLpf0qTLm+XqSKGJ+6qhml8OuJCEINeEmlZSpi5YoucuImJIGJYmVeM5wnGCN+uZhBVUumQ8nSIdcf281FkmT7zPGafuVBTqZRATOhHytVdGnLXje9iI6U8goZN6wEG1RCRgETg4fs+Cxe+zn1jHqdDp/Yo0L5tkxMGZESnLH16WbEAXNWlkT5+ewL/7B8hYlAMahKISzN5Zm3ef2snST9Tfd9n8msb5SsB8o1BEFCwDp6+rzNPTG2DaIiI0K5d0+NygvFBcaRSsQZe3u9ifXbuc4fNt20m94x6D2sVMZDV/GzURaDgIsdVP/+MkRNfxjlHt+4dURe/sPPaNDxhvhvRKUunzs4mL/sDzan9fR69RQia1AKJzVSNIlZZ/cp+Frz2Of/3u/CHvzZFUQ4OSqlT4U8rSuS4AHmej+8LzilRZClLWUSUcOMeEgmfKLRY5/A8T0UMURS7+av6nq6Tp7ZEVRGR2GsdAc6VHbK447r3sSpEoaF+88YgingBGkVcftUBRo6fW3G+wTfQ5tysw37jS+SnnRppeWhRlEduVfLmbKFVm55EUcjw31sSCZ9nng5RsYgNQQ0t+55Gq/61UVVULaIRM57PwonynUs9nbQ01sCjAJq16EVG3f0brDgm3dWV6dOagUtx28OfcmnuBcx89QXUWQ33DKa8aCM1um9UVZVUKgIR7IZdJBI+gTl86au7NuLem/ZQnlKiSKjTvC7OpTF+ElT52cgUIyfMxTqlTassfN/HeN4Jey8jjmefr889vyjhsdket00r4JyrvhC6DLgYay0znk6hxkNIoGLjl2QVZxyIj4jHk7Oa4C5CJ79eLEcBlEqlcbGGUC1pwDOERcUcOKjYhOOaPv9LWbmi9h/4ns91/U/Dquijk5pg12/h+cUhIh4z5s+ujGnuveF9nLNkBMKZ2fWJQ/KIESP+QRAYrp04nyhS2rXKBCAMQ+Eroucft62nM1eUyhXt6+ikWY158LaN3Ptc8XHXT38pjrcu630BM6Yrog5VhzgFHELA+kUfIOLx6JR9lFf4A/8YHE0qsiSNwRNAPBSf0r0HqXm64+GnWoNzqEuhqRSptDLpmTaIs4QuZPiEUob2HFp5vcAI1oFEHrWzG6Eov/3NXjbvSHLNhJfxfI/zzmkCRk5YY37SMUunzGoAgyIde301dr+5jVue3lxlTWHRNjwxTLjzdqJ0hMUhBv40/3muHDiEZyanKsDRWKNUaNKtJoJjUufvcuWFW44NkKpKxw5NdWVeMeXljmj9Doxfjawzy3l06qfgkiiGkr99zoe1nqfMdkFcRLhpF6KGlFWeqeCea7s2JmEUREhHMHrUxxxIe1zz0DJynaNNq4YVia87KfftiwURbhxWgw8/cjS/trDyt/xVWwlDS7v2jUkmE3y+sCku/AxREK86V/S7mD/csonygjTJnEzEeAiCoggWdQ4RwzMvZpMcYvTY5Q4VJt55O39YuJubHv6Mmx75iMfmbUfEQ51FNMWBzOmc07oh1QKP1Ppd4ByjH/+cMXeNB+DinoO5+sG5GIHfPVGT8U/WZMjdc7n2oQUYMbRv2xTfNycNDkAqUgSlxcBaNL92U+XxooJSEgmf889vgqpKeXlKMroXxrcwAUjE9GkHcOmIZPN6hGt3oiKki0oRVVBLav0WEINoSDp0x041LujUl5/fMRaAR+bsrADNgQQIjvUL3qPpFXUQESbNe4+f9TmdKFKSgeH2u29iTUEpo+6+n99f35eMQLj+4QWkUiEWoWWrTIwxMc98HVFAqlV+ffudLahCp46NsM5WXttFFvGTcUTvImxBSRzr4RFk10GsEOTUIVyzBb9pfcrLE2RARVx2nFwskUjQpnXdmMTEoAIGD1TZtOxzGg9bgyIgMd8+8fJ7+EaI1GIVmufUQ3HIAy/gBT6eBx07NMVai3NODqUe/6wkAo+ytTuo1n3dERmAo327o/M2Y2Ij+XbvTXw2rwFiPBRIr9tO0LQBYCu8mCHcsJMa1Qw7l+3grM51mPHO9qNJcUj3gfrnRS+ACuzrhp42HyGIs/mKNyciOFW0Iqk1R4CFgCi8vbKEh+64iRffmI/ne4Spr6cxIzrUU88YrFPuv6kGpw04zDur15RindK+beNjaqYxos6pCKLlixshnkGdQ52QaFYLAcL1O2OHZCP2fOhR49sep1+w8eiSaxD4CILT+C2b/YMARbRCrWMiRwCzuyeemIpjsQcUBYfSqk1dfjH2t3ieR5S2iIgmEol/uhbpiWHSrDqEURzoVUmGnSORMHieR0ZGhh4jv4zTnsBDPBM/h1Ue/VMZqcKthBt2ggjPzTuIGAExnNa/iDCdlqMAEmNIJBOc37wtUnMJ4B1G5jCHo3v6sOaDx3AoLja4ymUGITDCJ8uGkt6Vi93dBbsntxL0Ye3q6eVt655U+ygVOVBl+pymhF84K5H0mXXfRXz8xrlYe/z4yfc8cOCiCIxH/lbFBAm0wt17xkOdo/Hw4srU5iiAXJhmaNv/YUXRSi7M7QenzT1mbX/V+xNp2TyTG4b9nMAPSGYkMYcSUwH2X0DfEbVRd5Bw8wdUr72UKIzJ0zOGZ5eXsnzFOkREReSrgRJl//K9CB5ntP3hF0MThg0IcNE/iKLjl0bKy1OS7L4B1PKdvltoUc87Qg0jAg+q99pMWXn58engwq799Jmb66nneWo8o6qqzrkqH6vx57IBQ1VVNUgk9cedf6jX9z1NI2fVOqt23wDVfQP02Vsba+D7+oV8TzdvfbdKO8mIfGW/7dwG31e3t6/q+7lVzl1dUKqr8kv0KFU/jsTlE/jNpXV11q8aaXppMy1f1FDlGOcfpRrWOS6/uVaFIkhVs6r4HJKZL8+uAN/ynWqKMbF5CcK6PQ+xetcDXNJLOLC4EWIOa4nvGSY/+Puj7mutPSaHHJJ3tn4kWTmvH/UYUeRQe+L0dqgUM+av7zKwq8FFEeKUg4ub8qVm/7OLrtR0FGnR9La6bmYHFRF1zh5Te5xzmkwmVYyo53m6+fHv6bU9a1a+1TWF2zS9pKGmF9XTwPN0yh/ma40a8cOLSOW6/FXF+seHRuvMx35Veex4Jjfi/Lo6omM9vapLHf37/HMr1+flbdWV72xVEaPDOzQ4KUdQ4ThURDSZTMbPdMT9q2jQvv278TxDs8uXs3evY85To+Jst7JTWFWj0umQ+358Juc3/C4NBmXzs0tboWpxzqFOKf7BQmr02cUjT8xF1fDI4y+R27W3morrzX74BvxkwKCslxicOYv1f2jMU5Oe5sCBAxwLJAWm/jmLp57LBj1Mxq1b18cYZU1hCc/l7SSZkdTgBD1mOp0WQOKKREpSqZQcWXuqAlDg+4iConQetYx+P32IBQvzqPGtaqxdtz324Yc5k+UrNpJVuxqP3d6Eja+W0eSylwDD2qIdqIWpU59l8uQXGHXdAKyzRFZZsuxVHnksNs0g3EP41sWU1nqVsCxNk95nMqz23Tw/dTwffvwRNapXfchpb26TNu2WgwiB+7Sqh0r6CNCxSW0+f7kOUfgvaBNd0LWX5uVt1TCK1NrYtI6UL5K1c06jKFJVp6pOnVPNyyvRwjUlunp1qQ7o3Eu3PJOpm5+ur37gqR8EGjsd1cLCUj04v46+9WgrLSjYqkXPX6S6r7/q3r7q9g7UF54cpfs/2H9M4m34o2/pZ3PqVZ0ZWLtd1xSUaOmM+ppeWP/EPOPJ9uafX7pAxt5yLavyt2KMQUSYMnUuF3Try6OP/aXSpT755BxsRf9ZjCFSRR2sK9pGIhCcCL/79c2c3/cSzqqZos5ZsHFKXZy1FBZto6CwlC2Lb0V8aJn1EWVvD0EaPFCxHQEDAweVsnjmWPbt21uFuId3rKfn1P1fRk1QXhufU7n37Ka1idKKwcaBrDGnRGmq5GI/7VBXpyxbzNDcfnzrwUdp0qQWI4b3YfjwPmxav4P7xk6iLBUyZszIwyUCEYwKa9ZsAxQjwgN3jkbUcX7HtqyTpTT7tC+1f5jCOUc6HbH97Yn0b5YPTkm2yCG5cw+pMIW6NHgZJM+YS5iOEBEuWba/yobDMOLZFxuCCHmz3/9CZRE+yHqV1S8PwE94pMvs1waokoyu6lRfJ7++9fDYS25fbrxnAq1a10cMGIk1Kq7hKgisX7eLtFU8AeMJS5e+zRtzp3Nu7iX07d2J0MZBm7MRTT/KxfcyyOi5hU9fro3xlWROI1QtxiRZ/fweWl6dhzFCRSYT99KqZWh5WdXAreGPaujGoq5E60oIOm84XCQr2I5VJRF4tGiZSRSm5ZRpUCodVa1NvzqP/h2643lC96HX0v68HFKRkkgI1ioudHi+hwcsWrScVYtm4Qce90ycRGQt6cjGFUkVrHpsPm0pLVvWR4zgBR7ORuAsXs3FuD29CQK/MqerEv2WHR3Vbt5zQDLOeEU/fakWwRHHc5rXoahwG+rsKSNpH2B4hzr69Bvbqvzw6sLlzP3b4rhKt3ord984Es8IxhhshRs3xqAo36/VkNvG/R7jmfi4GNTFLWvfU5p9PBBcioPza1G99w6KNhmyG/p4NV8FVQnOmK+g2BFfXna9sn0dFYFpb24XZxX8bx+1xgHe4QEm/bptaxneoa4+/UYpAAuem0SvS65hyeKVdOt+zlGL163fQaosJsFkwkOdsuj1FXTs0IaEH2DVxaUPz4B1qCqeZwgCj7cndWfYIB+1aZI9SgkSHul0dFKb/0mnujp5ViY1zlzM9F/mMOTe/KNzxNUlCEr2x32p0WcbYRh9LYCM7wnX9WjAvRc2ptcl13xpE6ppk9q0al2P1m3qEznFqdKja1uWLnmL0NrKMMlVcM+haZD6+3pwxQUB1XI3k8wtRVE5Hjgi5rhlkT++vRvxAg7s6oa1qWOCA9Dsw554ieqIfH1PZqa8XiqPLy6R9bvjzHbJ4jy6HkN7vigtWtTF+IIqdOvRgVfmLa0omAmKo8lHvTGBgKdgU6BpnMKq/K2VyaII6nlGvThJVRHRaE9XoiMGt0acX1uvaFdbD1UNwSAmgXeM1xi3uQV1lqDr2kNR8qmJg8qiNLqvW0Uh/cQkO7suNnJ4Igwc3INXFr5OZEOafdIfjNLog97k1LyGsy78ME4IMfiez5tvbcAznoZLm1G+sD7lC2qjHw7A7u+FeFI5zREkPJ0ypxWJBFzWtrb+45WzwCpR0Q6GjF1bZS8Fa7cjAoEviJdRqcWnzIvFNeYM/MRhv7DinY20PffLh6QkEFRjTQp8IfvjPhhDzENY7IadfHignOo9d6KqWGvxfcOawhKSOXXjYjuwbHRfggB+cV99PBEUtGxXVyDkpuH/h03bQoQyosKNBD22HrWPMHQkAkOTjwdRvd+2UzZTVAnQ/Pxi6dsn0F8/cliDWn7SB9h+3JPz15SS88lA1n1/Ls4pxniIH7twsQ7xEmTkbmbFimISGR6p8gjxhObZdQDo1a4rnh+XU3vcuIAocjx13yCm/bI5jWtFrJ2zm8AXjO8z+O71x93H6vwSBEMYWnD2XzuF275xQ3159mxVVU0vylT9cGCch33QvzLvsR90V1XVV+av0vTiBrq6YIvec++TGi7O0vRrjTS1pL4aEQ2CQNet26lrCrbr6tXb9FjSr2MPLSzapgWFJZqfV6Kr8rfqyUhR4TZdXbBNV+WX6MqVJ140+6dyMYC3Nm6WO0aPJr24IUGLhhTPfzc2JXcQ9nevyOQz0P0DqLnzShClyd4eeJ7DYgHhO312kZe3heUrNhM5y6KFSxDv2Bu4Y/yTjLnlRlwELVvXo1XL+ie8+fxVpaiLw+4gMLz0YG+kot50qgA6rjJm1ayp8yacSZgup2HP7yGSRD0PCEAtYVExxoCYgM4jYclEi0pI9dydrCkqBeuwFl54cT6dupxPty7Zx7zP2vU7yWlWl1V5W+Lr+YacZnW+cuOFBaU4WxEJ+pD96YXgQvwuG07pTONxx4CL9+6VrMv3q1PHhqmNadynLuIMaER6/VbAUa3bTsTAU1Ne5Dt9LyKyISve2YwLLZ5n2LZzF56Y44IDkCqLUHWH+lc4J6zOL8Gp0Lp1vaNiHA/BeIKIIAbUOprsz8UFGfxPbukpH/j0v2pB3ttbaHpeFp5fTOq9/ggpcJaM3O3M+ONihg/vTas2zXgnfzPiHFHkcC6eiJ01aQJ/WTT3y23cM4gxBIEhUodztnLkuGBNKcbEbSdfTJwkA2qBQGn694FgIxxKsutmVN0pp+fjAnR1l9pq1WJ8WFO0DSMGv2Y9Dr56JoJBDGRUC5g+41Vuv/YnjHnkKVTi5l1kLb+5eSTmK9xJfl4pQYYh8D0afXoh62v8GZwgnuB5gBoiZ/HEYAw4B9Y6mv69B8arBn4GNXoVE0X2XwLOMUn6cJdBmTzrbP50X0++993qpFMRy9/ZTLUeO6iWu41Zf1lGGEWxPouhLOXIya6D5wkJ36sA5/hcua5oOyqOnJx6/GNxNrhyzv6kD9mf9STwoKR0F6A4dYQuQg3k/GgULc64musftCS7baJ6j/WkU6E46/79c9Q/61Zb3f5cvaFf7di17+6o+atLtGjddvU8Tz1jVBDt1ba9Du7a83A3Y02p3tSvjt7Qr7b+4Fs19Bc3j9OCoqoufs3qbbp23Q4d2KmbNjyjltYIElq2OFNTSzI1fL1R/Hmjid52YV1NLcnUssV1NbU0U//2eI7q+7lq3+ui9r2Oeiq91T8lP+16lkbvdlG3p7Pq3h767rt7NHyzuSYSSd2waZfeP26agmheXnEcK+2rAGpfL3Uf9lfjiWadUVcLCrdr/uoSXZm3VQsKt2n+qq06ZuxTWrh2u4qIjr7pdgVR3/c0tSxHw9caaXppA03/rbkmkr763uFczfc9TQSB8m8CR758zCTQYZ1q8tSMuMQZbtjNxu+9RKsWmQzu1oswDJnz+iLc3i7YjXvwm9UltbqYkeNTTHttNzfecCco/P6J++nXrgtZbXtiI8fQiwZiPGHsLSNpkNMCUcUqJBMB4yeOIwwjVOMSqh/4pyTpPOUAeZ6nR2bVh6RHmzZkt+9GEPiMf+i3lO/ug67bgn92TaKNu/Ga1QdXjjntNYxn8P2Am0fdywVDBpMIPKJQCZ3yl7/OZcKDo7njljtxGpdODGBVcWGEVMw2Tnh4nPwnrej4JG0tPx8W14duHXlLnK8tzGNJ/ipQJQwjrHV4P5iD33Uj4fr3KPzuPEZftZmMM9/ijtvuQh0sf3Mt9//uNlq2bEDTZnUJMnz+9uYKHhx/M7eO+iXW2niUxkg8Rmwt4x/+nTwwcZz8p8H5ShMLgkBVlSiKMMbDD3xGj7qN8vIyJj4yHveFAvI7ecWcd05Dbr/tTlQN48aP4abR4/hk50amzprG8Iuu4OZ7xtCiRRa33HgrqXQIqgRBwLjxY//jYJw0QF8mg7v21NN+WIsnZkxixNBhjPrVXbRomcnNv7gtDrB8H88zPDDhftLpMJ6uqvjvndtvvRNFuW/cb76RoJwSgOLUwKhTBwpe4PPLm+9AnZIO0zw4cdw3/uFPRP4fnJNarxDfg3EAAAAASUVORK5CYII=" alt="ドラフィア">
+        <small>95-130-65-60-65-110 (525)</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="premise">
+    <strong>本検証の前提：</strong>種族値（H95-A130-B65-C60-D65-S110）・タイプ（ドラゴン）・専用技『ドラゴニックロンド』（竜／物理／威力80／優先度+2／踊り／非接触／氷・妖抜群）・特性（ステップエール／隠れ特性：ドラゴンスキン）・習得技を基準とし、<strong>その世代に存在しない仕組み（特性・夢特性・ダブル・フェアリー・弱保・サイコフィールド・おんみつマント・ものまねハーブ等）は当時のルールどおり適用しない</strong>条件で考察する。なお設定上、進化条件のニンフィアは第6世代（XY）初登場であるため、第1〜5世代は「別条件またはタイムスリップで存在した IF」として扱う。
+  </div>
+
+  <!-- All-Gen Chart -->
+  <section class="chart-card">
+    <div class="cc-head">
+      <h2>全9世代 ドラフィア栄枯盛衰グラフ（シングル vs ダブル）</h2>
+      <div class="cc-legend">
+        <span><i class="lg-bar" style="background:var(--red)"></i>シングル相対評価</span>
+        <span><i class="lg-bar" style="background:var(--blue)"></i>ダブル相対評価（第3世代〜）</span>
+      </div>
+    </div>
+    <svg class="hist-svg" id="histSvg" viewBox="0 0 880 270" role="img" aria-label="第1世代から第9世代までのドラフィア評価推移グラフ"></svg>
+    <div class="chart-cap" id="chartCap">
+      グラフ上の世代ポイントをクリックすると該当章へジャンプします。注目は<strong>第5世代シングルの頂点（フェアリー不在のスキン鉢巻）</strong>と、<strong>第8世代の激しいワニ口（シングル：ダイジェット難民の冬 vs ダブル：HP2倍ダイマックス弱保の黄金期）</strong>です。
+    </div>
+  </section>
+
+  <!-- All 9 Generation Chapters -->
+  
+    <section class="gen-chapter" id="gen1" style="--gc:#c93346">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN I</span>
+          <span class="gc-years">1996 — 1999</span>
+        </div>
+        <h2>第1世代（赤・緑・青・ピカチュウ）</h2>
+        <p class="gc-sub">鋼不在・急所率21.5%・そして「ドラゴン＝特殊」の明暗</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">A / C+</div>
+            <div class="g-note">ロンド物理特例ならA・当時準拠の特殊扱いならC+</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">—</div>
+            <div class="g-note">ダブルバトル未実装</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>特性なし・持ち物なし・ダブルバトルなし</li><li>鋼タイプ・悪タイプ・フェアリータイプが存在しない</li><li>ドラゴン技は「特殊」依存（とくしゅ＝65相当）</li><li>急所率は素早さ種族値で決定（S110 → 21.5%！）</li><li>当時は固定40ダメージの『りゅうのいかり』しか竜技がない</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">ケンタロス</span><span class="rival-chip">フーディン</span><span class="rival-chip">フリーザー</span><span class="rival-chip">スターミー</span><span class="rival-chip">ラプラス</span><span class="rival-chip">カビゴン</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>初代ポケモン対戦において、ドラゴンタイプの技は長らく固定40ダメージの『りゅうのいかり』しか存在しなかった。もしこの時代にドラフィアがイーブイの4つ目の進化形として実装されていたら、『ドラゴニックロンド』は<strong>初代唯一の「まともな威力を持つドラゴン技」</strong>という歴史的アイコンになっていたはずだ。</p><p>ただし、ここで初代特有のシステムが大きく明暗を分ける。第1〜3世代では、技の物理・特殊が「タイプごと」に決まっており、<strong>ドラゴンタイプは特殊扱い</strong>だった。しかも初代は特攻と特防が統合された「とくしゅ」1本（ドラフィアなら65相当）。もしロンドが当時の法則どおり特殊技として処理された場合、せっかくのA130がまったく活きず、ブースターやカイリキーと同じ「仕様の被害者」側へ回ることになる。</p><p>それでもドラフィアは初代でただの弱ポケには終わらない。最大の理由は<strong>S110に裏打ちされた「急所率 21.5%」</strong>と、A130から放たれるタイプ不一致の『のしかかり（威力85・3割まひ）』『すてみタックル』、そして鋼タイプが存在しないことだ。当時の環境を支配していたのはケンタロス・フーディン・スターミー・フリーザー・カビゴン。仮にロンドが「物理・優先度+2・氷抜群」の現代仕様そのまま特例で持ち込まれていたなら、<strong>威力120・命中90・3割凍りの『ふぶき』を振り回すフリーザー・ラプラス・ルージュラを上から処刑し、ケンタロスと並んで『初代の二大巨頭』として君臨していた</strong>に違いない。</p>
+        </div>
+        
+        <div class="rule-block none-blk">
+          <span class="rb-tag none">DOUBLE BATTLE</span> この世代はまだダブルバトル未実装（通常特性『ステップエール』も眠りの時代）。
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：初代の『ふぶき』と『のしかかり』</div>
+        <p>初代の『のしかかり』はノーマルタイプを麻痺させない（通称：同タイプ麻痺無効）という有名な仕様がある。ケンタロスやカビゴンに麻痺は入らないが、スターミー・フーディン・サンダーといった高速組にはきっちり3割麻痺が刺さるため、A130・S110・急所21.5%のドラフィアはそれだけでも無視できない物理アタッカーとして機能した。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen2" style="--gc:#b88914">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN II</span>
+          <span class="gc-years">1999 — 2002</span>
+        </div>
+        <h2>第2世代（金・銀・クリスタル）</h2>
+        <p class="gc-sub">鋼タイプ誕生と、カビゴン絶対王政のまえに立ち塞がる壁</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">C</div>
+            <div class="g-note">竜＝特殊のまま＋鋼解禁で苦戦</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">—</div>
+            <div class="g-note">ダブルバトル未実装</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>鋼・悪タイプ初登場／持ち物（たべのこし）解禁</li><li>特攻（C60）と特防（D65）が分離して確定</li><li>まだ特性なし・ダブルなし・ドラゴン技は特殊（C60）のまま</li><li>『のろい』『ねむる』『ねごと』による超長期戦環境</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">カビゴン</span><span class="rival-chip">エアームド</span><span class="rival-chip">ハガネール</span><span class="rival-chip">サンダー</span><span class="rival-chip">ライコウ</span><span class="rival-chip">バンギラス</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>ジョウト地方で「はがねタイプ」が誕生した瞬間、ドラフィアの生涯にわたる宿命――<strong>「炎技も地面技もないせいで鋼で完全に止まる」</strong>――が始まる。エアームド、ハガネール、フォレトス。いずれも当時の金銀対戦を象徴する物理受けたちであり、ドラフィアは彼らを突破する術をまったく持たない。</p><p>さらに追い打ちをかけたのが「特攻・特防の分離」と「ドラゴン＝特殊の継続」である。C60が確定したことで、もし当時のルール通りロンドが特殊扱いであれば、せっかくの専用技は完全な豆鉄砲と化す。第2世代の絶対王者である<strong>カビゴン（のろい・ねむる・ねごと・たべのこし）</strong>はB65のドラフィアにとって絶望的な壁であり、A130からの物理技は『すてみタックル』や『アイアンテール』頼み。</p><p>金銀対戦は「サンダー・ライコウ・カビゴン・バンギラス・エアームド・ナッシー」らによる重厚なサイクル戦の時代だった。耐久が薄く、回復手段（当時の『ねがいごと』は未実装！）も交代技も持たないドラフィアにとって、<strong>第2世代は歴代でもっとも居場所を見つけにくい「冬の時代」</strong>となっただろう。ただし、この時代の『のろい』を習得できていれば（イーブイ系は全員レベルやわざマシンで覚えた！）、『のろい＋バトンタッチ』の高速引き継ぎ役としてカビゴンやガラガラへ繋ぐ職人枠が開拓されていた可能性が高い。</p>
+        </div>
+        
+        <div class="rule-block none-blk">
+          <span class="rb-tag none">DOUBLE BATTLE</span> この世代はまだダブルバトル未実装（通常特性『ステップエール』も眠りの時代）。
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：イーブイ系と『のろい』バトン</div>
+        <p>第2世代のわざマシン03『のろい』は、イーブイを含む非常に多くのポケモンが習得できた。素早さ110のドラフィアが上から『バトンタッチ』や『のろい』を絡めて、当時の破壊神「ふといホネ ガラガラ」や「カビゴン」に繋ぐ展開は、ロンドが不遇だった金銀世代ならではの苦肉の策として語り草になったはずだ。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen3" style="--gc:#238a5e">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN III</span>
+          <span class="gc-years">2002 — 2006</span>
+        </div>
+        <h2>第3世代（ルビー・サファイア・エメラルド）</h2>
+        <p class="gc-sub">ダブルバトル＆特性『ステップエール』覚醒――対策ゼロの2004年全国大会</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">C+</div>
+            <div class="g-note">竜＝特殊＆夢特性未実装でシングルは潜伏</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">S</div>
+            <div class="g-note">サイコフィールドもファストガードも無い時代の衝撃</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>特性システム・ダブルバトル・こだわりハチマキ初登場</li><li>通常特性『ステップエール』ついに実装（※隠れ特性はまだ無い）</li><li>まだドラゴン技は特殊（C60）扱い</li><li>先制技封じ（サイコフィールド／ファストガード等）は一切存在しない</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">メタグロス</span><span class="rival-chip">サンダー</span><span class="rival-chip">カビゴン</span><span class="rival-chip">ボーマンダ</span><span class="rival-chip">ルンパッパ</span><span class="rival-chip">ハリテヤマ</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>ホウエン地方で「特性」と「こだわりハチマキ」が誕生したものの、シングルバトルにおけるドラフィアの逆風はまだ続く。ドラゴン技はいまだ特殊（C60）依存であり、隠れ特性という概念自体が第5世代まで存在しないため、<strong>『ドラゴンスキン』もまだ眠ったまま</strong>だからだ。</p><p>ハチマキ『すてみタックル』の瞬間火力はA130ゆえに相応のものだが、当時のシングル環境は<strong>メタグロス・エアームド・ボーマンダ・ラティオス・カビゴン・ゲンガー</strong>が覇権を握っていた。一致で殴れる物理技を持たないドラフィアは、シングルでは依然としてマイナー〜中堅の域を出られなかった。</p>
+        </div>
+        
+        <div class="rule-block doubles-blk">
+          <h3><span class="rb-tag d">DOUBLE BATTLE</span> ダブルバトル史</h3>
+          <p>――だが、この第3世代で新しく始まった<strong>『ダブルバトル』</strong>の世界では、まったく別の歴史が動いていた。通常特性<strong>『ステップエール』</strong>の初お披露目である。</p><p>考えてみてほしい。ロンドの威力がC60の豆鉄砲だろうが、ダブルバトルのドラフィアにとっては些細な問題にすぎない。<strong>「優先度+2でロンドを当てさえすれば、隣のブイズのA・C・Sが+2される」</strong>という本質は、第3世代の時点で100%完成しているのだ。しかも当時のダブルバトルには、<strong>サイコフィールドも、テイルアーマーも、ファストガードも、ものまねハーブも、ワイドガードも、ひとつも存在しない</strong>。</p><p>当時のダブル王者といえば「メタグロス・サンダー・カビゴン・ボーマンダ・ルンパッパ・ラティオス」。そこへ<strong>「初手ドラフィア＋サンダース（またはシャワーズ／エーフィ）」</strong>が殴り込む。S110の優先度+2ロンドで相手のボーマンダやラティオスに抜群を突きつつ、隣から<strong>C+2・S364のサンダースの『10まんボルト』</strong>や、<strong>C+2・S234のシャワーズの『なみのり』『れいとうビーム』</strong>が飛んでくるのだ（当時の『なみのり』は相手2体のみに当たる最強全体技だった！）。</p><p>止める手段はハリテヤマやルンパッパの『ねこだまし』、あるいはメタグロス＆カビゴンの『だいばくはつ（当時防御半減の壊れ仕様！）』で場ごと吹き飛ばすくらいしかない。2004〜2005年のポケモンフェスタにおいて、<strong>「シングルでは無名なのに、ダブルでは全国大会のメタを破壊する白い妖精竜」</strong>として、ドラフィアは早くも伝説の1ページを刻むことになった。</p>
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：第3世代の『なみのり』と『だいばくはつ』</div>
+        <p>第3世代の『なみのり』は味方を巻き込まず「相手2体だけ」を攻撃する仕様（しかも2体ヒット時の減衰は0.5倍だったが、C+2シャワーズなら十分壊滅的）。逆に『だいばくはつ』は相手の防御を実質半分として計算する超火力だったため、第3世代ダブルは「ステップエールで先に吹き飛ばすか、メタグロスとカビゴンが爆発で道連れにするか」という極めて世紀末な大味決戦になった。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen4" style="--gc:#3874c9">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN IV</span>
+          <span class="gc-years">2006 — 2010</span>
+        </div>
+        <h2>第4世代（ダイヤモンド・パール・プラチナ・HGSS）</h2>
+        <p class="gc-sub">物理特殊の分化でロンド覚醒！ガブリアス処刑人と「霰・輪舞グレイシア」の誕生</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">A-</div>
+            <div class="g-note">竜・氷を狩り尽くす処刑人。ただしハッサム・ヒードランに絶望</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">A+</div>
+            <div class="g-note">グレイシア新登場！必中威力120ふぶき＋ステップエール</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>ついに技ごとの物理・特殊が分化！ロンドがA130物理技として完全覚醒</li><li>きあいのタスキ・こだわりスカーフ・いのちのたま登場</li><li>『グレイシア』『リーフィア』新登場（ブイズ7体体制）</li><li>まだ隠れ特性（ドラゴンスキン）なし／フェアリーなし／弱保なし</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">ガブリアス</span><span class="rival-chip">ハッサム</span><span class="rival-chip">ヒードラン</span><span class="rival-chip">メタグロス</span><span class="rival-chip">ユキノオー</span><span class="rival-chip">マンムー</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>2006年、ポケモン対戦史最大の革命「物理・特殊の分化」が訪れる。この瞬間、<strong>『ドラゴニックロンド』はついにA130から放たれる正真正銘の「一致・物理・威力80・優先度+2・非接触・氷抜群」として覚醒</strong>した。</p><p>しかも当時のシンオウ環境（DPt・HGSS）は、史上空前の<strong>「ドラゴン＆氷アタッカー全盛期」</strong>だった。ガブリアス、ボーマンダ、カイリュー、ラティオス、マンムー、マニューラ、ユキノオー――環境の頂点に君臨していた彼らが、よりによって全員ドラフィアの優先度+2ロンドで抜群を突かれる顔ぶれだったのである。とくにプラチナ環境で暴れ回った「スカーフガブリアス（S102）」「鉢巻マニューラのこおりのつぶて」「マンムーのつぶて」すべての上から優先度+2で一撃を叩き込む姿は、<strong>『第4世代のドラゴン処刑人』</strong>の名を欲しいままにした。</p><p>しかし、第4世代のドラフィアにはまだ『ドラゴンスキン』がない。等倍へのサブ打点がノーマルの『すてみタックル』と悪の『かみくだく』止まりであり、当時のもう一方の王者である<strong>ハッサム（テクニシャン・バレットパンチ）・ヒードラン・メタグロス・ドータクン・スイクン</strong>を前にすると、文字通り指一本触れられなかった。結果として「竜と氷に対しては無敵の番人だが、鋼には完全に無力」という、非常に尖ったメタゲームの中心軸として君臨した。</p>
+        </div>
+        
+        <div class="rule-block doubles-blk">
+          <h3><span class="rb-tag d">DOUBLE BATTLE</span> ダブルバトル史</h3>
+          <p>ダブルバトルでは、シンオウで新登場した<strong>『グレイシア（C130）』</strong>と<strong>『ユキノオー（永続ゆきふらし！）』</strong>がドラフィアと合流したことで、伝説のコンボ構築<strong>『霰（あられ）輪舞グレイシア』</strong>が完成する。</p><p>第4世代の『ふぶき』は<strong>威力120</strong>（第6世代で110に低下する前！）。ユキノオーの永続霰で必中化した威力120の全体『ふぶき』を、ドラフィアのステップエールで<strong>C+2・S234</strong>まで引き上げられたグレイシアが上から連射する光景は、当時のVGC2009およびGSルール（VGC2010）の盤面を文字通り氷河期へ変えた。</p><p>なお、同世代で同時実装された『リーフィア』もステップエールの恩恵を受けられるはずだったが、当時の草技の通りにくさと鋼・竜の多さから、この時代すでに「リーフィアはベンチ（あるいは縁側）で日向ぼっこしている」構図が定着し始めていた。</p>
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：VGC2010（GSルール）と禁止級ドラゴン</div>
+        <p>第4世代の集大成となった2010年のGSルール（カイオーガ・グラードン・パルキア・ディアルガ・ギラティナ・ミュウツー）では、ディアルガ以外の禁止級ドラゴン（パルキア・ギラティナ・レックウザ）とユキノオーを優先度+2ロンドで縛りつつ、隣の『ちょすいシャワーズ』や『サンダース』でカイオーガに圧力をかける構築がトップカットを賑わせた。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen5" style="--gc:#3f4859">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN V</span>
+          <span class="gc-years">2010 — 2013</span>
+        </div>
+        <h2>第5世代（ブラック・ホワイト・BW2）</h2>
+        <p class="gc-sub">『ドラゴンスキン』爆誕＆フェアリー不在！『ドラジバ』が焼き払った史上最大の竜ゲー</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">S+</div>
+            <div class="g-note">無効タイプなしの実質威力216！歴代シングル最高到達点</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">A+</div>
+            <div class="g-note">ジュエル＆永続天候ブイズ＋エーフィのマジックミラー解禁</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>隠れ特性『ドラゴンスキン』ついに解禁！（PDW産イーブイ）</li><li>まだフェアリータイプ不在＝ドラゴン技を無効にするタイプがゼロ！</li><li>ドラゴンジュエル（威力1.5倍）・しんかのきせき・ファストガード登場</li><li>永続天候戦争（ニョロトノ雨・キュウコン晴れ・バンギ砂・ノオー霰）</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">ナットレイ</span><span class="rival-chip">ハッサム</span><span class="rival-chip">クレセリア</span><span class="rival-chip">ポリゴン2</span><span class="rival-chip">ジバコイル（相棒）</span><span class="rival-chip">カイリュー</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>第5世代（BW・BW2）は、のちに「史上最大のドラゴン環境（竜ゲー）」と呼ばれる時代である。そしてこの世代、イーブイの隠れ特性解禁とともに、<strong>『ドラゴンスキン』のドラフィアがついに世に放たれた</strong>。</p><p>フェアリータイプがまだ存在しない世界における「ドラゴンスキン鉢巻すてみタックル（実質威力216）」の破壊力は、もはや異常事態だった。<strong>無効タイプがゼロ</strong>なので、鋼タイプ以外のすべてのポケモンが受け出しを許されない。当時猛威を振るった「ラティオス＋ハッサム（ラティハッサム）」「ガブリアス」「サザンドラ」「オノノクス」「霊獣ボルトロス」を先制ロンドで狩り尽くし、さらにBWシングルで恐れられた<strong>「からをやぶるパルシェン」</strong>に至っては、殻を破って『こおりのつぶて』を撃とうとしても優先度+2ロンドで上から一撃処刑されるため、環境から数を減らす事態にまで発展した。</p><p>唯一の抑止力となったのが新登場の<strong>ナットレイ</strong>、そして<strong>ハッサム・エアームド・ヒードラン・クレセリア・ポリゴン2（しんかのきせき）</strong>。だがシングル勢はすぐに答えを見つけた――鋼タイプを特性『じりょく』で逃さず処理する<strong>ジバコイル（またはシャンデラ）とドラフィアを組み合わせた『ドラジバ構築』</strong>である。ナットレイとハッサムをジバコイルで釣り出して焼き払い、残った相手を鉢巻ドラフィアのロンドとすてみタックルで一掃するこの並びは、<strong>第5世代シングルにおけるドラフィアのキャリアハイ（S+）</strong>を築き上げた。</p>
+        </div>
+        
+        <div class="rule-block doubles-blk">
+          <h3><span class="rb-tag d">DOUBLE BATTLE</span> ダブルバトル史</h3>
+          <p>BWダブルでは、のちに重要になる『ファストガード』が初登場したものの、第5世代当時はまだ「連続で使うと失敗する」仕様だったため抑止力としては不完全だった。さらに隠れ特性解禁で<strong>『マジックミラー エーフィ』</strong>と<strong>『もらいび ブースター』</strong>が実戦投入され、ブイズの層が一気に厚くなる。</p><p>とくに第5世代限定の壊れアイテム<strong>『ドラゴンジュエル（1度だけドラゴン技1.5倍）』</strong>を持ったドラフィアの制圧力が凄まじかった。行動を縛られずにジュエルロンドで相手のラティオスやボーマンダを即死させつつ、隣の雨シャワーズ（だくりゅう）やエーフィ（マジックミラーでダークホールや胞子・挑発を反射しながら+2アシストパワー！）を一気に加速させる「天候輪舞構築」が、VGC2012〜2013で猛威を振るった。</p>
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：ナットレイの『てつのトゲ』が効かない罠</div>
+        <p>第5世代でドラゴン受けの切り札として登場したナットレイは、接触技に対してゴツゴツメット＋てつのトゲで最大HPの約3割を削る凶悪な物理受けだった。しかしドラフィアの『ドラゴニックロンド』は非接触。さすがに鋼半減で突破はできないものの、削りの段階で定数ダメージを一切受けない点は当時のナットレイ使いを大いにイラつかせた。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen6" style="--gc:#d9387a">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN VI</span>
+          <span class="gc-years">2013 — 2016</span>
+        </div>
+        <h2>第6世代（X・Y・オメガルビー・アルファサファイア）</h2>
+        <p class="gc-sub">ニンフィア＆弱保と運命の同時実装！スキン1.3倍でメガガルーラ帝国と頂上決戦</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">S</div>
+            <div class="g-note">スキン1.3倍（すてみ実質234）！ギルガルド・メガクチートと激闘</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">S+</div>
+            <div class="g-note">歴代最凶の黄金期！1.3倍弱保ニンフィアでCHALKを焼き払う</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>フェアリータイプ・ニンフィア・じゃくてんほけんが同時新登場！</li><li>第6世代のスキン補正は「1.3倍」（第7世代以降の1.2倍より高い！）</li><li>メガシンカ解禁（メガガルーラ1.5倍・メガボーマンダ1.3倍・メガクチート）</li><li>まだサイコフィールド・テイルアーマー・ものまねハーブは存在しない</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">メガガルーラ</span><span class="rival-chip">ギルガルド</span><span class="rival-chip">メガクチート</span><span class="rival-chip">ファイアロー</span><span class="rival-chip">ゲンシグラードン</span><span class="rival-chip">ゼルネアス</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>設定上、ニンフィアの存在が進化条件であるドラフィアにとって、<strong>第6世代（XY・ORAS）こそが「本来の誕生の年（正史の原点）」</strong>と言える。フェアリータイプというドラゴン最大の天敵が新設されたまさにその年に、フェアリーへ効果抜群の先制技を引っ提げて登場した皮肉は、全プレイヤーの度肝を抜いた。</p><p>しかも第6世代のスキン特性の倍率は、のちの弱体化（1.2倍）よりも高い<strong>「1.3倍」</strong>。ドラゴンスキン鉢巻『すてみタックル』の威力は一致込みで<strong>実質 234</strong>（ハチマキ込み351）という正気の沙汰ではない数値に達し、メガガルーラ（おやこあい1.5倍）と正面から火力を張り合う化け物となった。さらに当時猛威を振るった『はやてのつばさ』ファイアロー（優先度+1ブレイブバード）すら、優先度+2のロンドで上から叩き落とせたのだ。</p><p>ただし第6世代シングルには、ドラフィアにとって悪夢のような新顔3体が待ち構えていた――<strong>ギルガルド（キングシールド＋鋼ゴースト）・メガクチート（いかく＋妖鋼＋ふいうち）・メガメタグロス</strong>である。フェアリーに抜群を取れても、鋼複合のクチートには等倍止まり、ギルガルドには完全に止まる。メガガルーラ・メガボーマンダ・ガブリアス・マリルリを睨みながら、ギルガルドとの熱い読み合いが展開された名世代だった。</p>
+        </div>
+        
+        <div class="rule-block doubles-blk">
+          <h3><span class="rb-tag d">DOUBLE BATTLE</span> ダブルバトル史</h3>
+          <p><strong>ダブルバトルの歴史は、第6世代で完全に書き換わった。</strong></p><p>ニンフィア（フェアリースキン1.3倍）、ドラフィア（ステップエール）、そして新アイテム『じゃくてんほけん』が同時に揃ったにもかかわらず、<strong>サイコフィールドもテイルアーマーもものまねハーブもまだ影も形もない</strong>のである。</p><p>初手「ドラフィア＋じゃくてんほけんニンフィア」。味方撃ちロンドで1ターン目に<strong>A・C+4・S+2・1.3倍フェアリースキン『ハイパーボイス』</strong>が放たれると、当時の絶対王者であった<strong>CHALK（クレセリア・ヒードラン・モロバレル・ランドロス・メガガルーラ）</strong>のほとんどが1ターンで半壊・壊滅する。WCS2015は「ガルーラスタン一色」ではなく、「ガルーラ帝国 vs 輪舞ブイズ革命軍」という史上屈指の二極化大会として記憶されることになった。</p><p>極めつけは禁止級2体ルールの<strong>WCS2016</strong>。環境を支配した『ジオコントロール ゼルネアス（フェアリー単）』と『メガレックウザ（しんそく・ガリョウテンセイ）』の2大巨頭を、<strong>種族値525のドラフィアが優先度+2ロンド1本で両方上から縛れる</strong>という奇跡の適性を発揮。ゲンシグラードンのだんがいのつるぎに怯えつつも、WCS2016の環境をかき乱す最高のジョーカーとなった。</p>
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：WCS2016と『はやてのつばさ』</div>
+        <p>第6世代のファイアローは「HPが減っていても飛行技の優先度+1」という壊れ特性だったため、VGCでも「おいかぜ＋ブレイブバード」の最強サポーターだった。だがドラフィアのロンドは優先度+2。S126のファイアローが『ブレイブバード』を撃つよりも先に、S110のドラフィアが舞い終わっているという逆転現象は、第6世代ならではの痛快な名場面だった。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen7" style="--gc:#e07a18">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN VII</span>
+          <span class="gc-years">2016 — 2019</span>
+        </div>
+        <h2>第7世代（サン・ムーン・USUM）</h2>
+        <p class="gc-sub">カプ・テテフ＆ミミッキュ襲来！必中『鋼Zアイアンテール』とイーブイZの狂気</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">B+</div>
+            <div class="g-note">テテフ・ミミッキュ・テッカグヤの逆風を「鋼Z」で突破</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">A</div>
+            <div class="g-note">テテフのサイコフィールドを味方撃ちで逆用する世紀のカウンター</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>カプ・テテフ（サイコメイカー）＆アマージョ（じょおうのいげん）初登場</li><li>ミミッキュ初登場（当時のばけのかわは1/8自傷なしの完全無効！）</li><li>Zワザ解禁（鋼Zアイアンテール威力180必中／イーブイZ全能力+2）</li><li>スキン補正が 1.3倍 → 1.2倍 に弱体化／USUMで夢ガオガエン解禁</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">カプ・テテフ</span><span class="rival-chip">ミミッキュ</span><span class="rival-chip">テッカグヤ</span><span class="rival-chip">メガメタグロス</span><span class="rival-chip">ガオガエン</span><span class="rival-chip">カプ・レヒレ</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>アローラ地方は、ドラフィアに対する公式からの明確な「包囲網」が敷かれた世代だった。スキン補正が1.3倍から1.2倍へ引き下げられたうえ、<strong>サイコフィールドでロンドを完全に封じるカプ・テテフ</strong>、<strong>ノーダメージで1発耐えてじゃれつくを返すミミッキュ</strong>、そして<strong>鋼飛行の要塞テッカグヤ</strong>という天敵三銃士が一斉に押し寄せたのである。</p><p>このまま失速するかと思われた第7世代シングルで、対戦勢が編み出した狂気の回答が<strong>『ハガネZ（ちょうぜつらせんれんげき）』型</strong>だった。命中75の不安定なサブウェポンだった『アイアンテール』をハガネZで<strong>「威力180・必中」</strong>へ昇華させることで、後出ししてくるカプ・テテフ、皮の剥がれたミミッキュ、さらにはメガメタグロスやカプ・ブルルを一撃で粉砕する奇襲型がUSUM環境で大流行。カプ・コケコ・アーゴヨン・メガボーマンダ・ゲッコウガへの先制縛りも健在で、逆風の中でしぶとく上位に踏みとどまった。</p>
+        </div>
+        
+        <div class="rule-block doubles-blk">
+          <h3><span class="rb-tag d">DOUBLE BATTLE</span> ダブルバトル史</h3>
+          <p>ダブルバトルでは、誰もが「カプ・テテフ（サイコメイカー）の登場でドラフィアは終わった」と確信していた。……だが、ここで<strong>第7世代最大級の仕様の盲点</strong>が発覚する。</p><p>サイコフィールドは「味方への先制技」を止めない。つまり相手がドラフィア対策のつもりでカプ・テテフを初手に出してきた瞬間、<strong>ドラフィア側は相手のサイコフィールドにタダ乗りして相手の『ねこだまし』を無効化しながら、味方のじゃくてんほけんニンフィア（あるいはグレイシア）へ堂々と味方撃ちロンドを叩き込めた</strong>のだ。「対策のために出したカプ・テテフが、かえってドラフィアを守ってしまった」という悲劇は、WCS2017〜2018の配信卓で何度も実況を絶叫させた。</p><p>さらにアローラならではのロマン枠として、<strong>イーブイ専用Zワザ『ナインエボルブースト（全能力+2）』＋ドラフィアの『ステップエール（A・C・S+2）』</strong>を同ターンに重ね、1ターンで<strong>A+4・B+2・C+4・D+2・S+4の超絶イーブイ</strong>を誕生させて後続へ『バトンタッチ』する通称<strong>『ナインロンド・バトン』</strong>が一部でカルト的人気を誇った。</p>
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：スキン特性とZワザの罠</div>
+        <p>第7世代の仕様では、『ドラゴンスキン』などのタイプ変化特性はZワザに適用されない。そのため『すてみタックル』＋ドラゴンZではZワザにならず、ノーマルZの『ウルトラダッシュアタック』になってしまう。ドラフィアがドラゴンZ（アルティメットドラゴンバーン）を撃つ場合は、もともとドラゴン技の『ドラゴニックロンド（Z威力160）』や『ドラゴンクロー』を元にする必要があった。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen8" style="--gc:#2b7de0">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN VIII</span>
+          <span class="gc-years">2019 — 2022</span>
+        </div>
+        <h2>第8世代（ソード・シールド）</h2>
+        <p class="gc-sub">シングル「ダイジェット難民の冬」vs ダブル「HP2倍ダイマックス弱保の悪夢」</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">C+</div>
+            <div class="g-note">ダイマックスHP2倍・ダイジェット無し・スキン無効の三重苦</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">S+</div>
+            <div class="g-note">HP2倍ブイズへ味方撃ち弱保＋エール！ものまねハーブ不在の絶対王者</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>ダイマックス（HP2倍・怯み無効・追加効果つき高火力技）</li><li>スキン特性はダイマックス技に乗らない（すてみ→ダイアタックのまま）</li><li>飛行技ゼロのため『ダイジェット（S+1）』が撃てない！</li><li>ザシアン(王) A170・ふとうのけん毎回発動／おんみつマント・ものまねハーブ未実装</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">ザシアン(王)</span><span class="rival-chip">サンダー</span><span class="rival-chip">エースバーン</span><span class="rival-chip">ドラパルト</span><span class="rival-chip">ガオガエン</span><span class="rival-chip">レジエレキ</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>ガラル地方のシングルバトルは、ドラフィアにとって<strong>第2世代以来となる厳しい「冬の時代」</strong>だった。理由はすべて『ダイマックス』というシステムとの絶望的な相性の悪さに集約される。</p><p>第1に、相手がダイマックスでHPを2倍にするため、優先度+2ロンドによる一撃処理が成立しにくい。第2に、<strong>ドラゴンスキンはダイマックス技に適用されない</strong>ため、自分がダイマックスしても『すてみタックル』はタイプ不一致の『ダイアタック』にしかならない。第3に――そして何よりSNSで散々ネタにされたのが――<strong>「背中に翼が生えているのに、飛行技を1つも覚えないせいで最強技『ダイジェット』が撃てない」</strong>という事実である。</p><p>サンダー・エースバーン・ランドロス・ジェット勢が空を飛び交い、禁止級解禁後はA170・妖鋼のザシアン(王)（ロンド等倍、きょじゅうざん＆じゃれつくで即死）が君臨する剣盾シングルで、ドラフィアは「ドラパルト・ウオノラゴン・カイリューを先制で狩るピンポイント枠」に甘んじることになった。</p>
+        </div>
+        
+        <div class="rule-block doubles-blk">
+          <h3><span class="rb-tag d">DOUBLE BATTLE</span> ダブルバトル史</h3>
+          <p>ところが同じ剣盾の<strong>ダブルバトル</strong>に目を移した瞬間、評価は天と地ほどひっくり返る。<strong>第8世代ダブルは、第6世代と並ぶドラフィア史上最凶の「黄金期（S+）」</strong>となったのだ。</p><p>剣盾ダブルを象徴する最強戦術といえば「セキタンザン」「ラプラス」「ドラパルト」などによる『味方殴りじゃくてんほけんダイマックス』だが、ドラフィアはその仕組みを完全に破壊してしまった。<strong>HPが2倍になったダイマックス・ニンフィア（あるいはダイマックス・グレイシア）</strong>へ、A0ドラフィアが優先度+2の味方撃ちロンドを当てる。HP2倍のおかげでダメージはわずか15〜20%のかすり傷――にもかかわらず、その一瞬で<strong>「HP約1.8倍・A・C+4・S+2・ねこだましで怯まない」という規格外のダイマックス怪獣</strong>が1ターン目に完成するのだ。</p><p>ダイマックス・グレイシアはC+4・S234の『ダイアイス』で霰を降らせながら相手を1体ずつ確実に葬り、ダイマックス・ブースターは『ダイバーン』でザシアンやナットレイ・メタグロスを消し炭にする。さらに<strong>第8世代には『ものまねハーブ』がまだ存在しない</strong>ため、相手の+4上昇をコピーして切り返す手段すらなかった。おんみつマント未実装ゆえにガオガエンの『ねこだまし』だけは最大の天敵だったが、イエッサン♀のサイコフィールドと組んだ「ダイマックス輪舞ブイズ」は、VGC2020〜2022を通じて世界大会の頂点を脅かし続けた。</p>
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：ダイジェット難民と「飾り翼」のネタ化</div>
+        <p>剣盾シングルで「ダイジェットを使えるか否か」が生死を分けた時期、背中に立派（？）な翼を持ちながら飛行技ゼロのドラフィアは、同じ境遇のガブリアスやフライゴンとともに「飛べないドラゴン同盟」として愛された。なおダブルではダイマックスした相棒の横で『りゅうのまい』『てだすけ』『うそなき』を振り回して暴れていたため、シングル勢とダブル勢でドラフィアに対する温度差が最も激しかった世代でもある。</p>
+      </aside>
+    </section>
+    
+    <section class="gen-chapter" id="gen9" style="--gc:#5546c9">
+      <div class="gc-stripe"></div>
+      <header class="gc-head">
+        <div class="gc-meta">
+          <span class="gc-num">GEN IX</span>
+          <span class="gc-years">2022 — 現在</span>
+        </div>
+        <h2>第9世代（スカーレット・バイオレット）— 現在地</h2>
+        <p class="gc-sub">テラスタル・おんみつマント・ものまねハーブ――すべての歴史が交差する現行環境</p>
+      </header>
+
+      <div class="gc-summary">
+        <div class="grade-cards">
+          <div class="g-card">
+            <div class="g-lbl">シングル評価</div>
+            <div class="g-val">B+（A/HはS+）</div>
+            <div class="g-note">レギュA・Hで使用率1位。レギュIは20〜30位に定着</div>
+          </div>
+          <div class="g-card">
+            <div class="g-lbl">ダブル評価</div>
+            <div class="g-val">A-（A/HはS+）</div>
+            <div class="g-note">レギュA・Hで1位。レギュIは15〜25位（輪舞・味方撃ち・竜の加護）</div>
+          </div>
+        </div>
+        <div class="spec-panel">
+          <div class="sp-h">当時のシステム仕様ハイライト</div>
+          <ul><li>テラスタル解禁（鋼テラスで氷・竜・妖の3弱点をすべて半減！）</li><li>おんみつマント（ねこだまし無効）＆ものまねハーブ（+2/+4コピー対策）登場</li><li>クリアチャーム・テイルアーマー（リキキリン）・はやてがえし登場</li><li>禁止級2体環境（レギュI）と一般限定環境（レギュH）の激しい落差</li></ul>
+          <div class="sp-h" style="margin-top:10px">時代の宿敵・主要顔ぶれ</div>
+          <div class="rivals"><span class="rival-chip">ザマゼンタ(王)</span><span class="rival-chip">ルナアーラ</span><span class="rival-chip">白バドレックス</span><span class="rival-chip">黒バドレックス</span><span class="rival-chip">パオジアン</span><span class="rival-chip">モロバレル</span></div>
+        </div>
+      </div>
+
+      <div class="gc-prose">
+        <div class="rule-block singles-blk">
+          <h3><span class="rb-tag s">SINGLE BATTLE</span> シングルバトル史</h3>
+          <p>ダイマックス・メガシンカ・Zワザが去り、第9世代『スカーレット・バイオレット』でドラフィアは再び本来の姿を取り戻した。禁止級・準伝が存在しない<strong>レギュAおよびレギュHではシングル使用率1位（S+）</strong>を独走。一方、禁止級2体がひしめく現行<strong>レギュI</strong>では、ザマゼンタ・ディンルー・ヘイラッシャ・ミミッキュの壁に阻まれつつも、コライドン・ミライドン・パオジアン・ハバタクカミを先制で縛る高速ストッパー（鉢巻 S-1／タスキ S-5）として <strong>B+（20〜30位）</strong> の定位置を築いている。</p>
+        </div>
+        
+        <div class="rule-block doubles-blk">
+          <h3><span class="rb-tag d">DOUBLE BATTLE</span> ダブルバトル史</h3>
+          <p>長年の弱点だった「ガオガエンのねこだまし」を解消する<strong>『おんみつマント』</strong>と、氷・竜・妖の3弱点をまとめて半減に変える<strong>『はがねテラスタル』</strong>を手に入れた一方、ついに天敵アイテム<strong>『ものまねハーブ』</strong>も実装された。</p><p>輪舞ブイズ（D-1）・味方撃ち弱保補助（D-2）・ドラゴンエール＋ピントレンズの竜の加護（D-3）という3つの顔を使い分け、レギュHではダブル使用率1位、現行レギュIでは <strong>A-（15〜25位）</strong> に君臨する――全9世代のギミックと対策の歴史すべてを背負った集大成が、いまのドラフィアである。</p>
+        </div>
+      </div>
+
+      <aside class="footnote">
+        <div class="fn-h">📜 歴史の脚注：9世代を通して一貫した「変わらぬ本質」</div>
+        <p>第1世代の急所から第8世代のダイマックス弱保、第9世代のテラスタルまで、どの時代に放り込んでもドラフィアの物語は常に2つの軸で回っていた――「鋼タイプには徹底的に無力だが、竜・氷・妖のトップメタを優先度+2で必ず処刑する」という極端な刃と、「小さな翼で踊るだけで仲間のイーブイ系を時代の主役へ押し上げる」という唯一無二の鼓舞である。</p>
+      </aside>
+    </section>
+    
+
+  <!-- Final Summary Table -->
+  <section class="summary-sec" id="summary-all">
+    <h2>全9世代 ドラフィア栄枯盛衰・完全総括表</h2>
+    <p class="lead">システム仕様の変化によって、同じ種族値525・同じ技構成でも評価がこれほど劇的に乱高下する。</p>
+    <div style="overflow-x:auto">
+      <table class="sum-table">
+        <thead>
+          <tr><th>世代</th><th style="text-align:center">シングル</th><th style="text-align:center">ダブル</th><th>その時代を象徴するギミック・事件</th><th>時代の宿敵</th></tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td><a href="#gen1" class="tbl-gen" style="--gc:#c93346"><strong>GEN I</strong><span>第1世代</span></a></td>
+      <td class="c"><strong>A / C+</strong></td>
+      <td class="c"><strong>—</strong></td>
+      <td>S110急所21.5%／初代唯一の竜打点</td>
+      <td>ケンタロス・フーディン・フリーザー・スターミー</td>
+    </tr>
+    <tr>
+      <td><a href="#gen2" class="tbl-gen" style="--gc:#b88914"><strong>GEN II</strong><span>第2世代</span></a></td>
+      <td class="c"><strong>C</strong></td>
+      <td class="c"><strong>—</strong></td>
+      <td>竜＝特殊の壁／のろいバトン職人</td>
+      <td>カビゴン・エアームド・ハガネール・サンダー</td>
+    </tr>
+    <tr>
+      <td><a href="#gen3" class="tbl-gen" style="--gc:#238a5e"><strong>GEN III</strong><span>第3世代</span></a></td>
+      <td class="c"><strong>C+</strong></td>
+      <td class="c"><strong>S</strong></td>
+      <td>対策ゼロの初期ステップエール＋サンダース/シャワーズ</td>
+      <td>メタグロス・サンダー・カビゴン・ボーマンダ</td>
+    </tr>
+    <tr>
+      <td><a href="#gen4" class="tbl-gen" style="--gc:#3874c9"><strong>GEN IV</strong><span>第4世代</span></a></td>
+      <td class="c"><strong>A-</strong></td>
+      <td class="c"><strong>A+</strong></td>
+      <td>物理分化ロンド覚醒／霰・必中120ふぶきグレイシア</td>
+      <td>ガブリアス・ハッサム・ヒードラン・メタグロス</td>
+    </tr>
+    <tr>
+      <td><a href="#gen5" class="tbl-gen" style="--gc:#3f4859"><strong>GEN V</strong><span>第5世代</span></a></td>
+      <td class="c"><strong>S+</strong></td>
+      <td class="c"><strong>A+</strong></td>
+      <td>無効なしスキン鉢巻216／ドラジバ構築＆竜ジュエル</td>
+      <td>ナットレイ・ハッサム・クレセリア・ポリゴン2</td>
+    </tr>
+    <tr>
+      <td><a href="#gen6" class="tbl-gen" style="--gc:#d9387a"><strong>GEN VI</strong><span>第6世代</span></a></td>
+      <td class="c"><strong>S</strong></td>
+      <td class="c"><strong>S+</strong></td>
+      <td>スキン1.3倍＆弱保ニンフィア／CHALK＆ゼルネレック対決</td>
+      <td>メガガルーラ・ギルガルド・メガクチート・ファイアロー</td>
+    </tr>
+    <tr>
+      <td><a href="#gen7" class="tbl-gen" style="--gc:#e07a18"><strong>GEN VII</strong><span>第7世代</span></a></td>
+      <td class="c"><strong>B+</strong></td>
+      <td class="c"><strong>A</strong></td>
+      <td>必中180鋼Zアイアンテール／テテフ逆用＆イーブイZ</td>
+      <td>カプ・テテフ・ミミッキュ・テッカグヤ・メガメタグロス</td>
+    </tr>
+    <tr>
+      <td><a href="#gen8" class="tbl-gen" style="--gc:#2b7de0"><strong>GEN VIII</strong><span>第8世代</span></a></td>
+      <td class="c"><strong>C+</strong></td>
+      <td class="c"><strong>S+</strong></td>
+      <td>シングル：ダイジェット難民／ダブル：HP2倍弱保ダイマ</td>
+      <td>ザシアン(王)・サンダー・エースバーン・ドラパルト</td>
+    </tr>
+    <tr>
+      <td><a href="#gen9" class="tbl-gen" style="--gc:#5546c9"><strong>GEN IX</strong><span>第9世代</span></a></td>
+      <td class="c"><strong>B+（A/HはS+）</strong></td>
+      <td class="c"><strong>A-（A/HはS+）</strong></td>
+      <td>鋼テラス・おんみつマント・ものまねハーブ・レギュH1位</td>
+      <td>ザマゼンタ(王)・ルナアーラ・白バドレックス・黒バドレックス</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>DRAFFIA ALTERNATE HISTORY CHRONICLE — GEN I TO GEN IX</footer>
+</main>
+
+<script>
+const CHART = [{"id": "gen1", "num": "GEN I", "short": "第1世代", "s": 78, "d": null, "gs": "A / C+", "gd": "—", "sub": "鋼不在・急所率21.5%・そして「ドラゴン＝特殊」の明暗", "col": "#c93346"}, {"id": "gen2", "num": "GEN II", "short": "第2世代", "s": 45, "d": null, "gs": "C", "gd": "—", "sub": "鋼タイプ誕生と、カビゴン絶対王政のまえに立ち塞がる壁", "col": "#b88914"}, {"id": "gen3", "num": "GEN III", "short": "第3世代", "s": 52, "d": 94, "gs": "C+", "gd": "S", "sub": "ダブルバトル＆特性『ステップエール』覚醒――対策ゼロの2004年全国大会", "col": "#238a5e"}, {"id": "gen4", "num": "GEN IV", "short": "第4世代", "s": 80, "d": 90, "gs": "A-", "gd": "A+", "sub": "物理特殊の分化でロンド覚醒！ガブリアス処刑人と「霰・輪舞グレイシア」の誕生", "col": "#3874c9"}, {"id": "gen5", "num": "GEN V", "short": "第5世代", "s": 97, "d": 91, "gs": "S+", "gd": "A+", "sub": "『ドラゴンスキン』爆誕＆フェアリー不在！『ドラジバ』が焼き払った史上最大の竜ゲー", "col": "#3f4859"}, {"id": "gen6", "num": "GEN VI", "short": "第6世代", "s": 92, "d": 99, "gs": "S", "gd": "S+", "sub": "ニンフィア＆弱保と運命の同時実装！スキン1.3倍でメガガルーラ帝国と頂上決戦", "col": "#d9387a"}, {"id": "gen7", "num": "GEN VII", "short": "第7世代", "s": 76, "d": 87, "gs": "B+", "gd": "A", "sub": "カプ・テテフ＆ミミッキュ襲来！必中『鋼Zアイアンテール』とイーブイZの狂気", "col": "#e07a18"}, {"id": "gen8", "num": "GEN VIII", "short": "第8世代", "s": 58, "d": 98, "gs": "C+", "gd": "S+", "sub": "シングル「ダイジェット難民の冬」vs ダブル「HP2倍ダイマックス弱保の悪夢」", "col": "#2b7de0"}, {"id": "gen9", "num": "GEN IX", "short": "第9世代", "s": 78, "d": 86, "gs": "B+（A/HはS+）", "gd": "A-（A/HはS+）", "sub": "テラスタル・おんみつマント・ものまねハーブ――すべての歴史が交差する現行環境", "col": "#5546c9"}];
+const svg = document.getElementById('histSvg');
+const W = 880, H = 270, padL = 62, padR = 32, padT = 26, padB = 42;
+const pw = W - padL - padR, ph = H - padT - padB;
+const xAt = (i) => padL + (pw * i) / (CHART.length - 1);
+const yAt = (score) => padT + ((100 - score) / 68) * ph; // 100 at top, 32 at bottom
+
+const TIERS = [[96,'S+'], [88,'S'], [80,'A'], [70,'B+'], [55,'C+'], [42,'C']];
+let s = '';
+TIERS.forEach(([sc, lbl]) => {
+  const y = yAt(sc);
+  s += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="${lbl==='S+'?'':'4 4'}" />`;
+  s += `<text x="${padL-10}" y="${y+4}" text-anchor="end" font-size="11.5" font-family="Barlow Condensed, sans-serif" font-weight="800" fill="currentColor" fill-opacity="0.6">${lbl}</text>`;
+});
+
+// Highlight Gen 6 (origin) and Gen 8 (huge split)
+[5, 7].forEach(i => {
+  const x = xAt(i);
+  s += `<rect x="${x-26}" y="${padT-6}" width="52" height="${ph+12}" rx="8" fill="${i===5?'rgba(217,56,122,0.09)':'rgba(43,125,224,0.09)'}" />`;
+});
+
+// X labels
+CHART.forEach((g, i) => {
+  const x = xAt(i);
+  s += `<text x="${x}" y="${H-18}" text-anchor="middle" font-size="11.5" font-family="Barlow Condensed, sans-serif" font-weight="800" fill="${g.col}">${g.num}</text>`;
+  s += `<text x="${x}" y="${H-4}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65">${g.short}</text>`;
+});
+
+// Singles line (all 9)
+const sPts = CHART.map((g, i) => `${xAt(i)},${yAt(g.s)}`).join(' ');
+s += `<polyline points="${sPts}" fill="none" stroke="#c93346" stroke-width="3.2" stroke-linejoin="round" />`;
+
+// Doubles line (Gen 3..9, index 2..8)
+const dPts = CHART.map((g, i) => g.d != null ? `${xAt(i)},${yAt(g.d)}` : null).filter(Boolean).join(' ');
+s += `<polyline points="${dPts}" fill="none" stroke="#2454b8" stroke-width="3.2" stroke-linejoin="round" />`;
+
+// Points
+CHART.forEach((g, i) => {
+  const x = xAt(i);
+  s += `<circle class="g-pt" data-i="${i}" cx="${x}" cy="${yAt(g.s)}" r="5.5" fill="#c93346" stroke="#fff" stroke-width="2" />`;
+  if (g.d != null) {
+    s += `<circle class="g-pt" data-i="${i}" cx="${x}" cy="${yAt(g.d)}" r="5.5" fill="#2454b8" stroke="#fff" stroke-width="2" />`;
+  }
+});
+svg.innerHTML = s;
+
+const chartCap = document.getElementById('chartCap');
+svg.querySelectorAll('.g-pt').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    const g = CHART[Number(el.dataset.i)];
+    chartCap.innerHTML = `<strong>${g.num}（${g.short}）</strong>：シングル <strong>${g.gs}</strong> ／ ダブル <strong>${g.gd}</strong> — ${g.sub}`;
+  });
+  el.addEventListener('click', () => {
+    const g = CHART[Number(el.dataset.i)];
+    document.getElementById(g.id).scrollIntoView({behavior: 'smooth'});
+  });
+});
+
+// Night reading mode
+const nightBtn = document.getElementById('nightBtn');
+const coverSprite = document.getElementById('coverSprite');
+const NORM = "data:image/png;base64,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";
+const SHINY = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAA6CAYAAAATBx+NAAASfklEQVR4nOVbaYxk1XX+XlV3V/VSXWsv1dv0UtPds682TsywOAPYyZ8Yhhnwj1iKHAcEZsC2FDmSw6LEJjLOgE2cBKRY/mVjBmQpsuwZgxk8gxmbBmbv6X1fq2vrtXqputE5991Xr7qqN2hgJM5M6VW9uvXuvd/9znpvAxuQYlepcLrKBD5FYllvQ6erTGzf9RmU+bfAnl/8qQHJsl7mbNt1kN8LkcSnSXLWalDMzJHgkFisVnyaZE0GaZpmvA9NjEOIj1e7SLWd7nJxQwLkdJeLbTsPpG4I8bEBRH0TOKTa8/FZ3JgqJkQae5bf22whWwdIxqYtzCcoOesxzOFQEBo0iJS2GZ4sPjdpurs2K4iBk9Ex4zesPsRMAGZbRzIRHIPVYr3xADKrVig4RoaI3zNIIgmnqwQutw99Pa3r7ogB33kArVfeNT5rmiUrU9p64nz1FQHJZAI3tBdTosAhBhQ73QzOetmjACdGEFuWe0aS9r5FgJ8vP3sKImwiB/raN8TSjxwgGnx5xZYMuxOOl8BTMAGRTCK5UTukt7darVBqq5hCLAK9oKG8/lbYCz3oufQqrNYcSMXbPPHU3CXkIghoFivC/ae0D8SgxNKSwRpoGkIzbjTsuweXTj+G6tomDK6wqr7avxbEslDfb7Vstszt8RlsEckEyusP8WeLJQf5jhJ+3/X+y/AWRiGIPb1tH9jemcVddViQlahuvhO2ArdcMA3oJKiSCUQGX9c2BBDFPsQejQECNGuu8V0ysbJNIHAa9h3FzPgfRWoy6X239y2hInC7VNdkQgJD0+dBa8woi8WKaHSCbV2xy8O/U2CtRzzVd4rwwGlNsaaq6Q7YCRg1FEJLCAT2HcN0dBiaZhV0LxujMgDiFqbgMDJXhvo9X6YZ8Oehgc4VV5LVZZU4ilTK33Crnq5oKHCUyqdqMr7qufgKShyTjJXTKYGhRervvb5u9hA4gQP34Vo8InJtTlQ2HtbBMdBhWxcZb8dksBPW3HxQe5KOZELQPM2MymQQrSIZZAgkRdLwIvOz0bRmy2nvq/0bUb/n7jRbZganvXeBVYoDzWQSBcQc7osWU6D74kn4imKsWjJ6tzAw5j5WBKXmTkG2kSZX2XQYkdHrsC4NILnYj76Wy/y8plu/rxNHLrS7rIlfZtl68Ct87bLkilC/NBMZAHHUSl8lBSJzPtTvlZMe7jgDm72Avydwdt/1LOIzYbSfe4rVSYgET3h+NpKhWKRWflKr5BKzJ7/Ix8xRbXou/UoHBxjokaCsB5iUaNh68H70Xvk1gv0tqC2bgXdZ+ND65ndYrZpu+346m0iI0XyPVBwI7D9GBBGkclltkLTytJI5rDbxmQiSyUX+zuGXE6XOaGUc/tvgEELU7f5bZhmtHokyzEqtaHXJc+QXlhrq2n3hJHuwkiLdKOvgrAcYd9VfCVIFT/VhQRPqv3YK9f55WuKs7RWbW898R4IkZ2rYPpJYsJOvwYEWgBZ8JSNNdNUoa9fUOAWW5qf5YQSEerAytPV779FducB4x0vMNCUEolIr5akG236PhbkIvEVRWDQL+jYAjGFn9h9DByDK6g5hOjKI2rLptDbRcIj7Hh7qkWPV71P81frmP6Pp1u8Z3kyJs6RBXn316Hzv59kBokEO9neILXXbmCmkMmQpcu1O1N/0PWP1J0N9WAr+GkKUckfzc1EjyFOr1dFHaicNN6lg35X/42f6HFGIXIH+nvYNAWMGnRbPV3UQSwsz8OZeNb6jtIgWmAJMkqZDj6elj60tP0DtZ/4J8ekQx1zLvaxqHDjwFXRqVrFiNj863ItAtYahjjMY7nwTgeqUe+TnhE/B6yuVKkh2RwAjXW/CUSy9z7XLLfAVkT3SMNZzDmM9b8FlG0WJI8YT7N8ga9LnIIt27vLGNHAi4QlYLKnom15tZ580FlUZa1ose5FXjhsa21I1L76nNEcks6tYns3OpVWShkqpi8YqaEB0vBNut4cfRMB1drzBg9Y0KwKNO3igZeXVCE45uH1p8RQSyQQ0WNHbfY0f86HTh2XqEZ4I8rWvN1sKJD/SGOMzIeMuM0gkYS/08n1bgQvJhLS1CtTsgSI0uAgAoYI31YFALNQDt+WCbvGlfWmolEZd5moyYqb7Qoxx0Mc5lR7obUpexY4jjIL5Mya8pFqt9Pz2c0+i8eZ/McAix2MvdOs/lowkJ2Ox5mIq3A+HpwazE39aroAyNaDiPEnScze00CtyTCaQDMNrHrN+T12JRaNDvVhYiG8KMGSYlYr7G26BI/G28R31RQu+UgJNYQndpyuBJMfIs9FBIjWT4QndW4xPwZJjQ9f5pzMrijJ0k56MRPiOyKupmqiuSc+XVwTO7faipKwKSmhwH2o3hNSZ4pMsmwaqb9XP8u/NoKVKyALj/e8wE9kRaUB45IrBMAKHfpfVSF9oOYvLF8/DEn4VnuZbs4xVY3BiHS9mDNRoY7EgUfQX2H3nCeOlxFN9h6AEckOA6XEJRbvLQSLDHJotRdMtT679GI5QZLfz01QIJNOgG3EZ16On5YQBalaAKvYfRzgSxrVL7yD61iNZO4p2vACPrwRt197HxXfPGS8DQO89KK05YOg2VQLMCWxTnQ01dc0bYtZ0dIivRe6qZbMGPBW71ywHU/9ki0jazz0FW6HPBJwgpPm+mXEZRpoaOkrq4Cp2rtoZufjWyy0YC45yWwLVmmcHFt/SV0QmEyPdbyHYeTKt09mJ85h074LHW8IvkgstZ1ctaYQHXtMWF6bFts/9Q/YBRX+HtvfWLuJJkFR6lBSRsetwlTXzeIMdv8z4fQaDaJT+FdRKM3k0kvn5udSDcmxMVyWTHS8i2vbf8Ph3ounQExm2geIss+w9eIhfq7Fpauy8RkzMGDPrDdYtCoTY4GkJDqusYC+3vP80tFwev2jcthfWrY9wAPjeL+7FngM3pz3cbJSVSpHsv+9ljHf/Gb7kef4cjYRgq7iXB9527kl4fH6EJ0Z4cDQIAkPFL7NLDmhYQmV5kWEDszGBPZkcBCoCt6FoUfYfCU3wlbxYge8mhAd+t26PudKCqP7TVCyRWGKDJ7qex2LlV9F4+3ehTZ3J8BRmoOpueQpTE70oLgtwkCW639YtIbAwchI9nVcZHFoLj68CU7E8sbi4wL8dCuWj0GqBu/IuXpDwTBixnpewY8/ncPXieVPRTYlAYP99DNDs5Jhx1+31cYpR27AdvV1/2lAFcq02aSqm3DS9LAM/Rf7kGxga6OUVjUXC6UMVgsuvdocPNbu/hNhoO0T3T/i7WFTGFONjQ/B4JXOUDhA4bk+Z7C/Xg6XCm7E4+ionva6SBpTtfBBjY2No3nEwY3WJGa1vv6CPNd060MKS2Fx70Hjz49gsSUOv2Fkq/JV1cLo9RmVRM7Em264qg6kPzgjadJc5NNiFyl0PcJu+935ktCH1omw7z38PZiZHkDP9FuA+LLNpvY+xrtfgzBtGe+v7Gatc5DsoancfQdHiWeMeLSAV+DTPF5Fnd2R4ow8qacswGRvXhoe6EaGNQq4Haejr6WB339sts2OaQH9vpzERM+u4xKD/o+cUFDqRl+/kaLX2wHFuT2pAIM7m7OaUodBZiYTjECyx36cGomkoaziMyKwTW5v3pjGJYqi8fDeGO17H2KwsT5DQohJJN3t/KGd56bJxSy6uXX4HOTm5KHa5Ub1FDiIWDaOn8zqXYusD20xzkQCRUVZlwpEh8lCUz3kxP/wy7JXHkJfv4vbJZBJxSyNcpY16qO/B3NQ4lhKyCEfgXDr1aGrRbPlpA6a+VGk0PCITX7MkQr/BbO6+TQPIAJyq/41bUngRSGX+LZx4mtVNulQ5kcloxNi7ItZEIkHMTMdQUFgMj7c0lZIkk7BXHuXfU/mh8fPfZfbIeow0/uGRVi5dLPdgKo8yD7qo5KDY/vmHOEXIn3vduK8WSbNo7Bw2V8X0UF4JJayjQ71ovdKC/r4uZhCpEF3JCNN7BU40PIGhgS7MzkyhqjrA29IimYpNqGpIHk3WZpSBlcEksYUrmNmznqyTnA62aJdOHc9IOYixPBXqe5MkR+l1Y21e2heD/T3Yseez/J5cKAGg9sm44mqiH6mjv6pOMkxnhCECyKuQCW+jX+OyAxnmgmI/g0MAXDr9GM+ofw23S+Pk8awV52grs2+jopnBIeNbUxvA8GAfKqpkwcwsylMoGtM1GplAsdMDi1UmfWyileHWwSJ2TCYC8FXtYe1U+dBGB6/2vAjY0q3HUOEczmhDQSP1S3aP+vmwAOWQLejoT8KaY0N9bWDVxk7yFLooFSN1ioSDfDV2UUzZMb23VdwDsmRtZ5/g+6sNerUgj3I4Tbsfu+86gdFuGbGbRUXUyt5thlho7yfU9xttIR7jG8OD/VnZs1xcHq9RO2KQIsHUxqUQUq10dTTLlvptBggqkze/zGURxRra2kl/irZKMZ/eCV6MzTDShtuiQjaVKLShZ9f9Y5fHK1dNA3utSGgcTpcP+dXH+HvKxci9Xz79mBHdUlBJIPV1twpKYmkyRLj8Ik9GtYIAow3Bjnd/zgcQqrd9icGnItdy9WIPZtR0Ni8aSvl1fXB0REXJxPgofKXlqz+BFy21U2mvOpr6AsCCvmWt7A55GFrpuoYdvMq0vUQyvrSFNxarm+/gz2Y2lVR/FvGZCa76cS06/kbGMFSuaKs4umnsSQMoNvIH7fr5hPAVp55bUHM/kGUwSigiJn2nYFC5NTLIcrDyBmXyBAIZdYqHqI1yx7m5NgmlpsGV18+/G2o/g5LAEdgLfYiMtesRvQV+xwAwN5B9HCECT9Pd++aeKcpAuci7QxTnL6GmLoBZ+xeY+trESSS9R2AJneQ2wnsEWugkRoYG4Ap8FXODL7E38+96SH8k2QDJmLrATn1nUxjAmOXqxT+jsqYhlefRrog3VelbS5Rqqd/3da//5Nt6JCM6mw5d1SZnLJi1387g0B6YGjnZKPlOvs8r/aJUq8qj+la0bEngEGtq67dzMBcOpUoTy6WyugHDA938nqL2jYCjdjNIiEGRuH/VGs8Hkazh63SkVet692eIBeXAFTAEBjGJZH4mgoJiaZ+63/1flDN7CJwn2L4oNxueGENhkTMre/iJFs3YGqIJK0asJapqwNzkUOIobweRbCaDVn2QXV+Jmn0Pc61GbcmqIy5KjdxePyIhqvmAC/GqNDs1GcPiQhz1W7evOlFSC/JsKshUtkod2TPHOOlOQaqWrfJetlObaZzXfcq1pq4Z/e8/z2kABWg0PBUNe0sqEAoO8y6sy0VuWq6mChCnYiFs3y03IVcSxTRz2cRIfmmvnYy+HpGbD3WqaFmd3PgowFkVID4RyhJhlZFliFQ8I0WDt6QSg32dqKiuN5hD3mR4sHvNcIQAUACRiswN/iKV76ntI97zz8IYvRF5SZKP6qjwygyiQ44H7uPTX+XOKBYXFlgNVDxDwJhTVho4qQSXZuWp3lWFbA1XGrtbedeDJL+KAkwN8aGXMDUVg8PhTJWANQucga9zu64LL9NBUX7/UZ+hXvH4iyo/CJFEYZEDjoDcj2I28Qn8IVavyViUV1jtb9FkJmZKYPPchMWFeXS2XckwvPSZfjM6PACrvZTVw1y6INXxbfs6wvFyBo0+E2tUgax+7xHsuvM/Pgo8MnFY7UtPzV2iYe8R/bC3htnen8Jadjfa/vA46rfuQmhiFLFIEDW1zbzLSt7OEnpFpiyahou/PW6Aaq4CkApS7ub1lqGn6yoefvBhPP9fz3NbxSYlKsHNJh/HCfw1vVhh6V/y2WflveJDv2S1oDNExBZiCR3opO1lqj3PTYcw1PYaZoJ/xEP/+CiD8p8vPIvcPBvs9kJ+jsdXphf1u/Hg174GTQjQAVxbXi5++KPMXPCT/FOEVcsOe/XNPbNcuXQBD/z93yE3NwcnfvwcH0qg43d0gp1A4pPseqVQSZHDzaAoj0T/KXicmgzj2488yn/aQC9S6gS9X1xipiWSwA+fe/oTA2dNN3/96vto3rEPh3Ztw9nLrVwKWVqYYgO+uCj/XIFOgFBZfQ5f4JRjeK4cU6Nn8K1HHmU2KPVTQiVbqlASOMcfeAiJRIIzfItegKM/g3jmuX//REHZcKBolm9+41HE43P4yYv/w/tbZqE/X6CTZN98hOrFFpz48QkUFXuwtDCP5p37+U+hKqrquKBObeYX6C98BHJzc/H0D/71hgHFLB94UMXOUmGx5jDDaOL0F0Jkm77xoEw5cnJyYLVa8Myz6QUwkm8ff4xV7d+efuqGBMUsH2qA9mUM+xZNPCmwsLiAZ058srZjs+T/AYZOvJNRF7PDAAAAAElFTkSuQmCC";
+nightBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('night');
+  nightBtn.textContent = on ? '☀️ 通常紙面' : '🌙 ナイト読書';
+  coverSprite.src = on ? SHINY : NORM;
+});
+
+// Scroll spy for sticky generation ribbon
+const pills = [...document.querySelectorAll('#genPills .gen-pill[data-gen]')];
+const secs = pills.map(p => document.getElementById(p.dataset.gen)).filter(Boolean);
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      pills.forEach(p => p.classList.toggle('active', p.dataset.gen === en.target.id));
+    }
+  });
+}, {rootMargin: '-20% 0px -65% 0px'});
+secs.forEach(sec => io.observe(sec));
+</script>
+</body>
+</html>

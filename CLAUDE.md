@@ -125,8 +125,8 @@
 
 ## ギャラリー「DRAFFIA ARCHIVE」（dist/ の手書きページ）
 
-- 依頼者が Gemini と作った遊びのページ（2026-12-15）。入口の `dist/index.html`、図鑑 `dist/draffia-dex.html`、カード `dist/draffia-card.html`、環境Wiki `dist/draffia-wiki.html`、相関図と物語 `dist/draffia-eevees.html` の5つ。どれも1枚で完結した HTML（画像は data URI、外から読むのは Google Fonts だけ）。
-- この5つにはテンプレートもビルドの手順もない。`npm run all` では作り直されないので、消したり上書きしたりしない。仕様や物語を変えても自動では追従しない（直すなら手で直す）。
+- 依頼者が Gemini と作った遊びのページ（2026-12-15）。入口の `dist/index.html`、図鑑 `dist/draffia-dex.html`、カード `dist/draffia-card.html`、環境Wiki `dist/draffia-wiki.html`、相関図と物語 `dist/draffia-eevees.html`、SNS炎上史 `dist/draffia-sns.html`、全世代史 `dist/draffia-history.html` の7つ。どれも1枚で完結した HTML（画像は data URI、外から読むのは Google Fonts だけ）。
+- この7つにはテンプレートもビルドの手順もない。`npm run all` では作り直されないので、消したり上書きしたりしない。仕様や物語を変えても自動では追従しない（直すなら手で直す）。
 - PDF の4つのテンプレート（`a4`・`guide`・`battle-guide`・`ifworld`）の `<body>` の先頭に、ギャラリーと行き来する画面用のナビ（`.portal-nav`）と、画面で紙を並べて見せる `@media screen` の飾りが入っている。印刷では消える（`@media print`）ので PDF の紙面には出ない。各テンプレートで自分のページのリンクに `active` を付け、背景色は各テンプレートの変数（`--cream` か `--paper`）を使っている。ナビには考察レポート本編（`draffia.html`）へのリンクがあるが、画面だけなので「紙面に Web版の存在を書かない」決まりには当たらない。
 - アーティファクトには出していない（公開しているのは `dist/draffia.html` だけ）。
 
