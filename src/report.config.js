@@ -5,7 +5,7 @@ module.exports = {
 
   // 予想使用率順位 [上位, 下位]
   rank: {
-    S: {early: [15, 25], settled: [25, 35]},
+    S: {early: [15, 25], settled: [20, 30]},
     D: {early: [4, 10], settled: [6, 12]},
   },
 
